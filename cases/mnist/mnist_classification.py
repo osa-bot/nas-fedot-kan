@@ -389,7 +389,7 @@ def build_mnist_cls(save_path, dataset_cls, conv_is_kan=False, linear_is_kan=Fal
 
 if __name__ == '__main__':
     for dataset_cls in [
-        # CachedMNIST,
+        CachedMNIST,
         CachedFashionMNIST,
         # MNIST,
         # FashionMNIST
@@ -397,4 +397,4 @@ if __name__ == '__main__':
     ]:
         path = f'./_results/unnamed-runs/{datetime.datetime.now().strftime("%Y-%m-%d_%H-%M-%S")}'
         print(f"Save path: {path}")
-        build_mnist_cls(path, dataset_cls=dataset_cls, linear_is_kan=False, conv_is_kan=False)
+        build_mnist_cls(path, dataset_cls=dataset_cls, linear_is_kan=True, conv_is_kan=True)
