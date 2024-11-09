@@ -232,7 +232,13 @@ class KANConvRequirements(KANSplineRequirements):
     # Padding would be computed automatically form kernel size to maintain the feature map size:
     # padding: List[int] = field(default_factory=lambda: [0, 1])
 
-    filter_size_factor: int = 3
+    is_dense: bool = False
+
+    """
+    Will be overwritten at post_init of ModelRequirements as it has more info on color.
+    Is just 1 for dense kans in any case.
+    """
+    filter_size_factor: int = -1
 
     def __post_init__(self):
         if self.max_number_of_neurons < self.min_number_of_neurons:
@@ -285,7 +291,8 @@ class ModelRequirements:
 
         # Regular convs can work with any dimensions:
         # self.conv_requirements.filter_size_factor = _get_image_channels_num(self.color_mode)
-        self.kan_conv_requirements.filter_size_factor = _get_image_channels_num(self.color_mode)
+        self.kan_conv_requirements.filter_size_factor = _get_image_channels_num(
+            self.color_mode) if not self.kan_conv_requirements.is_dense else 1
 
         if self.epochs < 1:
             raise ValueError(f'{self.epochs} is unacceptable number of train epochs.')

@@ -5,6 +5,7 @@ import pathlib
 import sys
 import time
 import traceback
+from enum import Enum
 
 from golem.core.optimisers.opt_history_objects.opt_history import OptHistory
 from typing import NamedTuple, Type, Optional, Union
@@ -116,7 +117,7 @@ def generate_basic_kkan(starting_value, factor) -> NasGraph:
     return graph
 
 
-def build_mnist_cls(save_path, dataset_cls, conv_is_kan=False, linear_is_kan=False, repetitions_for_final_choices=1,
+def build_mnist_cls(save_path, dataset_cls, conv_layer_architecture, linear_is_kan, repetitions_for_final_choices=1,
                     history_path_instead_of_evolution=None):
     visualize = False
     cv_folds = None
@@ -187,7 +188,7 @@ def build_mnist_cls(save_path, dataset_cls, conv_is_kan=False, linear_is_kan=Fal
         min_fc_layers = 2
         max_fc_layers = 3
 
-    if conv_is_kan:
+    if conv_layer_architecture in [ConvLayerArchitecture.kan, ConvLayerArchitecture.dense_kan]:
         conv_layers_pool = [LayersPoolEnum.kan_conv2d, ]
         min_conv_layers = 2
         max_conv_layers = 3
@@ -213,7 +214,7 @@ def build_mnist_cls(save_path, dataset_cls, conv_is_kan=False, linear_is_kan=Fal
                                                                      max_number_of_neurons=128)
     kan_conv_requirements = nas_requirements.KANConvRequirements(
         min_number_of_neurons=3, max_number_of_neurons=24,
-        pooling_prob=0.7
+        pooling_prob=0.7, is_dense=conv_layer_architecture == ConvLayerArchitecture.dense_kan
     )
 
     model_requirements = nas_requirements.ModelRequirements(input_data_shape=[image_side_size, image_side_size],
@@ -387,10 +388,16 @@ def build_mnist_cls(save_path, dataset_cls, conv_is_kan=False, linear_is_kan=Fal
                 json.dump(final_results, f, indent=4)
 
 
+class ConvLayerArchitecture(Enum):
+    linear = "cnn"
+    kan = "kan"
+    dense_kan = "dense-kan"
+
+
 class RunConfiguration(NamedTuple):
     dataset_cls: Type
     linear_is_kan: bool
-    conv_is_kan: bool
+    conv_layer_architecture: ConvLayerArchitecture
     repetitions_for_final_choices: int
     history_path_instead_of_evolution: Optional[Union[os.PathLike, str]]
 
@@ -404,12 +411,14 @@ class RunConfiguration(NamedTuple):
         else:
             raise ValueError("Unknown-dataset")
 
-        if self.linear_is_kan and self.conv_is_kan:
+        if self.linear_is_kan and self.conv_layer_architecture == ConvLayerArchitecture.kan:
             arch_name = "kan"
-        elif self.linear_is_kan and not self.conv_is_kan:
+        elif self.linear_is_kan and self.conv_layer_architecture == ConvLayerArchitecture.linear:
             arch_name = "cnn-kan"
-        elif not self.linear_is_kan and not self.conv_is_kan:
+        elif not self.linear_is_kan and self.conv_layer_architecture == ConvLayerArchitecture.linear:
             arch_name = "cnn"
+        elif self.linear_is_kan and self.conv_layer_architecture == ConvLayerArchitecture.dense_kan:
+            arch_name = "dense-kan"
         else:
             ValueError("Unknown arch")
 
@@ -442,14 +451,20 @@ def get_canonical_history_dir(cfg: RunConfiguration, full_name: Optional[str] = 
 def run_with_configuration(cfg: RunConfiguration, dir_name: Union[str, os.PathLike]):
     print(f"Save path: {dir_name}")
 
-    build_mnist_cls(dir_name, dataset_cls=cfg.dataset_cls, linear_is_kan=cfg.linear_is_kan, conv_is_kan=cfg.conv_is_kan,
+    build_mnist_cls(dir_name, dataset_cls=cfg.dataset_cls, linear_is_kan=cfg.linear_is_kan,
+                    conv_layer_architecture=cfg.conv_layer_architecture,
                     repetitions_for_final_choices=cfg.repetitions_for_final_choices,
                     history_path_instead_of_evolution=cfg.history_path_instead_of_evolution
                     )
 
 
 def supported_linear_conv_configurations():
-    return [(True, True), (False, False), (True, False)]
+    return [
+        (True, ConvLayerArchitecture.kan),
+        (False, ConvLayerArchitecture.linear),
+        (True, ConvLayerArchitecture.linear),
+        (True, ConvLayerArchitecture.dense_kan)
+    ]
 
 
 if __name__ == '__main__':
@@ -458,15 +473,15 @@ if __name__ == '__main__':
     basic_config = RunConfiguration(
         dataset_cls=CachedMNIST,
         linear_is_kan=True,
-        conv_is_kan=True,
+        conv_layer_architecture=ConvLayerArchitecture.kan,
         repetitions_for_final_choices=12,
         history_path_instead_of_evolution=None
     )
 
-    for (linear_is_kan, conv_is_kan) in supported_linear_conv_configurations():
+    for (linear_is_kan, conv_layer_arch) in supported_linear_conv_configurations():
         run_config = (basic_config
                       ._replace(linear_is_kan=linear_is_kan)
-                      ._replace(conv_is_kan=conv_is_kan)
+                      ._replace(conv_layer_architecture=conv_layer_arch)
                       )
         run_config = run_config._replace(
             history_path_instead_of_evolution=get_canonical_history_dir(run_config, name_prefix=input_run_prefix,

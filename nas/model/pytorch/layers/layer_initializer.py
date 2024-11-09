@@ -20,11 +20,17 @@ def conv2d(node: NasNode, **inputs_dict):
 def kan_conv2d(node: NasNode, **inputs_dict):
     input_dim = inputs_dict.get('input_dim')
     out_shape = node.parameters.get('out_shape')
-    # Check the out_shape % input_dim == 0:
-    # print(input_dim, out_shape, out_shape % input_dim == 0)
-    if out_shape % input_dim != 0:
-        print("FAIL")
-        raise ValueError(f'out_shape must be divisible by input_dim')
+
+    connection_density_key = "dense_connections"
+    is_dense = node.parameters.get(connection_density_key, inputs_dict.get(connection_density_key, False))
+
+    if not is_dense:
+        # Check the out_shape % input_dim == 0:
+        # print(input_dim, out_shape, out_shape % input_dim == 0)
+        if out_shape % input_dim != 0:
+            print("FAIL")
+            raise ValueError(f'out_shape must be divisible by input_dim')
+        # Dense kans can work with arbitrary (in → out) pairs
 
     kernel_size = node.parameters.get('kernel_size')
     # stride = node.parameters.get('stride', 1)
@@ -37,8 +43,7 @@ def kan_conv2d(node: NasNode, **inputs_dict):
     grid_size = node.parameters.get('grid_size')
     spline_order = node.parameters.get('spline_order')
 
-    return KAN_Convolutional_Layer(
-        n_convs=out_shape // input_dim,
+    common_params = dict(
         kernel_size=(kernel_size, kernel_size),
         stride=(1, 1),
         padding=(padding, padding),
@@ -46,16 +51,19 @@ def kan_conv2d(node: NasNode, **inputs_dict):
         grid_size=grid_size,
         spline_order=spline_order
     )
-    # return KAN_CrossConvolution(
-    #     in_channels=input_dim,
-    #     out_channels=out_shape,
-    #     kernel_size=(kernel_size, kernel_size),
-    #     stride=(1, 1),
-    #     padding=(padding, padding),
-    # 
-    #     grid_size=grid_size,
-    #     spline_order=spline_order
-    # )
+    if not is_dense:
+        return KAN_Convolutional_Layer(
+            n_convs=out_shape // input_dim,
+
+            **common_params
+        )
+    else:
+        return KAN_CrossConvolution(
+            in_channels=input_dim,
+            out_channels=out_shape,
+
+            **common_params
+        )
 
 
 def linear(node: NasNode, **inputs_dict):
