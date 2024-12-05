@@ -124,8 +124,8 @@ def build_mnist_cls(save_path, dataset_cls, conv_is_kan=False, linear_is_kan=Fal
     num_classes = 10
     image_side_size = 64 if dataset_cls == EuroSAT else 28
     batch_size = 16
-    epochs = 2
-    optimization_epochs = 2
+    epochs = 1
+    optimization_epochs = 1
     num_of_generations = 7
     initial_population_size = 8
     max_population_size = 8
@@ -476,11 +476,11 @@ if __name__ == '__main__':
         dataset_cls=CachedMNIST,
         linear_is_kan=True,
         conv_is_kan=True,
-        repetitions_for_final_choices=2,
+        repetitions_for_final_choices=1,
         history_path_instead_of_evolution=None
     )
 
-    for (linear_is_kan, conv_is_kan) in [(True, True)]:
+    for (linear_is_kan, conv_is_kan) in supported_linear_conv_configurations():
         run_config = (basic_config
                       ._replace(linear_is_kan=linear_is_kan)
                       ._replace(conv_is_kan=conv_is_kan)
