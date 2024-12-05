@@ -124,8 +124,8 @@ def build_mnist_cls(save_path, dataset_cls, conv_is_kan=False, linear_is_kan=Fal
     num_classes = 10
     image_side_size = 64 if dataset_cls == EuroSAT else 28
     batch_size = 16
-    epochs = 20 if dataset_cls == EuroSAT else 10
-    optimization_epochs = 20 if dataset_cls == EuroSAT else 10
+    epochs = 2
+    optimization_epochs = 2
     num_of_generations = 7
     initial_population_size = 8
     max_population_size = 8
@@ -470,13 +470,13 @@ def supported_linear_conv_configurations():
 
 
 if __name__ == '__main__':
-    # input_run_prefix = "ltr"
-    output_run_prefix = "test-eurosat"
+    input_run_prefix = "ltr"
+    output_run_prefix = "test-ci"
     basic_config = RunConfiguration(
         dataset_cls=EuroSAT,
         linear_is_kan=True,
         conv_is_kan=True,
-        repetitions_for_final_choices=12,
+        repetitions_for_final_choices=2,
         history_path_instead_of_evolution=None
     )
 
@@ -485,10 +485,10 @@ if __name__ == '__main__':
                       ._replace(linear_is_kan=linear_is_kan)
                       ._replace(conv_is_kan=conv_is_kan)
                       )
-        # run_config = run_config._replace(
-        #     history_path_instead_of_evolution=get_canonical_history_dir(run_config, name_prefix=input_run_prefix,
-        #                                                                 deduplicate=False) + "/history.json"
-        # )
+        run_config = run_config._replace(
+            history_path_instead_of_evolution=get_canonical_history_dir(run_config, name_prefix=input_run_prefix,
+                                                                        deduplicate=False) + "/history.json"
+        )
 
         print(f"Running with run configuration {run_config}")
         try:
