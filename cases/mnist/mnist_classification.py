@@ -124,8 +124,8 @@ def build_mnist_cls(save_path, dataset_cls, conv_is_kan=False, linear_is_kan=Fal
     num_classes = 10
     image_side_size = 64 if dataset_cls == EuroSAT else 28
     batch_size = 16
-    epochs = 2
-    optimization_epochs = 2
+    epochs = 1
+    optimization_epochs = 1
     num_of_generations = 7
     initial_population_size = 8
     max_population_size = 8
@@ -314,6 +314,10 @@ def build_mnist_cls(save_path, dataset_cls, conv_is_kan=False, linear_is_kan=Fal
     final_results = {}
     for final_choice_i, final_choice in enumerate(final_choices):
         optimized_network = composer.optimizer.graph_generation_params.adapter.restore(final_choice.graph)
+        # final_choice.graph.show()
+        if final_choice_i != 4:
+            continue
+        optimized_network.show()
         for repetition in range(repetitions_for_final_choices):
             trainer = model_trainer.build([image_side_size, image_side_size, input_channels], num_classes,
                                           optimized_network)
@@ -476,7 +480,7 @@ if __name__ == '__main__':
         dataset_cls=CachedMNIST,
         linear_is_kan=True,
         conv_is_kan=True,
-        repetitions_for_final_choices=2,
+        repetitions_for_final_choices=1,
         history_path_instead_of_evolution=None
     )
 
