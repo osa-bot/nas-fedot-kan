@@ -473,7 +473,7 @@ if __name__ == '__main__':
     input_run_prefix = "ltr"
     output_run_prefix = "test-ci"
     basic_config = RunConfiguration(
-        dataset_cls=EuroSAT,
+        dataset_cls=CachedMNIST,
         linear_is_kan=True,
         conv_is_kan=True,
         repetitions_for_final_choices=2,
