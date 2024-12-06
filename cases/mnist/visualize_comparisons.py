@@ -81,9 +81,11 @@ dataset_results_dir = dir_dict_with_grid(
     "ltr",
     [
         ("MNIST", "mnist"), ("FashionMNIST", "fashion-mnist"),
-        # ("EuroSAT", "eurosat")
+        ("EuroSAT", "eurosat")
     ],
-    ["cnn", "dense-kan", "cnn-kan", "kan"],
+    ["cnn", "dense-kan", "cnn-kan",
+     # "kan"
+     ],
     False
 )
 
@@ -327,7 +329,6 @@ def plot_all_pareto_fronts():
         plt.legend()
         plt.show()
         reset_next_color_index()
-        exit()
 
 
 def plot_parameter_numbers():

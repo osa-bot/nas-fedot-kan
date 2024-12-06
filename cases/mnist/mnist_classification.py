@@ -468,25 +468,26 @@ def supported_linear_conv_configurations():
 
 
 if __name__ == '__main__':
-    # input_run_prefix = "ltr"
-    output_run_prefix = "test-eurosat"
+    input_run_prefix = "ltr"
+    output_run_prefix = "ltr-re-eval"
     basic_config = RunConfiguration(
-        dataset_cls=EuroSAT,
+        dataset_cls=CachedMNIST,
         linear_is_kan=True,
         conv_is_kan=True,
-        repetitions_for_final_choices=10,
+        repetitions_for_final_choices=15,
         history_path_instead_of_evolution=None
     )
 
-    for (linear_is_kan, conv_is_kan) in supported_linear_conv_configurations():
+    for (linear_is_kan, conv_is_kan) in [(True, True), (False, False)]:
         run_config = (basic_config
                       ._replace(linear_is_kan=linear_is_kan)
                       ._replace(conv_is_kan=conv_is_kan)
                       )
-        # run_config = run_config._replace(
-        #     history_path_instead_of_evolution=get_canonical_history_dir(run_config, name_prefix=input_run_prefix,
-        #                                                                 deduplicate=False) + "/history.json"
-        # )
+        if (linear_is_kan, conv_is_kan) == (True, True):
+            run_config = run_config._replace(
+                history_path_instead_of_evolution=get_canonical_history_dir(run_config, name_prefix=input_run_prefix,
+                                                                            deduplicate=False) + "/history.json"
+            )
 
         print(f"Running with run configuration {run_config}")
         try:
