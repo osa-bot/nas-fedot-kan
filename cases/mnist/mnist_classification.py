@@ -420,7 +420,7 @@ class RunConfiguration(NamedTuple):
             raise ValueError("Unknown-dataset")
 
         if self.linear_is_kan and self.conv_is_kan:
-            arch_name = "dense-kan"
+            arch_name = "kan"
         elif self.linear_is_kan and not self.conv_is_kan:
             arch_name = "cnn-kan"
         elif not self.linear_is_kan and not self.conv_is_kan:
@@ -469,7 +469,7 @@ def supported_linear_conv_configurations():
 
 if __name__ == '__main__':
     # input_run_prefix = "ltr"
-    output_run_prefix = "test-eurosat"
+    output_run_prefix = "ltr-re-eval"
     basic_config = RunConfiguration(
         dataset_cls=EuroSAT,
         linear_is_kan=True,
@@ -478,7 +478,7 @@ if __name__ == '__main__':
         history_path_instead_of_evolution=None
     )
 
-    for (linear_is_kan, conv_is_kan) in supported_linear_conv_configurations():
+    for (linear_is_kan, conv_is_kan) in (True, True):
         run_config = (basic_config
                       ._replace(linear_is_kan=linear_is_kan)
                       ._replace(conv_is_kan=conv_is_kan)
