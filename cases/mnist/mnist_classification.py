@@ -123,12 +123,12 @@ def build_mnist_cls(save_path, dataset_cls, conv_is_kan=False, linear_is_kan=Fal
     cv_folds = None
     num_classes = 10
     image_side_size = 64 if dataset_cls == EuroSAT else 28
-    batch_size = 16
+    batch_size = 32
     epochs = 20 if dataset_cls == EuroSAT else 10
-    optimization_epochs = 20 if dataset_cls == EuroSAT else 10
-    num_of_generations = 7
-    initial_population_size = 8
-    max_population_size = 8
+    optimization_epochs = 20 if dataset_cls == EuroSAT else 5
+    num_of_generations = 5
+    initial_population_size = 5
+    max_population_size = 5
     color_mode = 'color' if dataset_cls == EuroSAT else 'grayscale'
 
     set_root(project_root())
@@ -170,11 +170,11 @@ def build_mnist_cls(save_path, dataset_cls, conv_is_kan=False, linear_is_kan=Fal
         supplementary_pooling_prob=0.5
     )
 
-    kan_linear_requirements = nas_requirements.KANLinearRequirements(min_number_of_neurons=32,
-                                                                     max_number_of_neurons=128)
+    kan_linear_requirements = nas_requirements.KANLinearRequirements(min_number_of_neurons=8,
+                                                                     max_number_of_neurons=32)
     kan_conv_requirements = nas_requirements.KANConvRequirements(
         min_number_of_neurons=3, max_number_of_neurons=24,
-        pooling_prob=0.7
+        pooling_prob=0.7,
     )
 
     model_requirements = nas_requirements.ModelRequirements(input_data_shape=[image_side_size, image_side_size],
@@ -469,12 +469,12 @@ def supported_linear_conv_configurations():
 
 if __name__ == '__main__':
     # input_run_prefix = "ltr"
-    output_run_prefix = "ltr-re-eval"
+    output_run_prefix = "small"
     basic_config = RunConfiguration(
-        dataset_cls=EuroSAT,
+        dataset_cls=CachedFashionMNIST,
         linear_is_kan=True,
         conv_is_kan=True,
-        repetitions_for_final_choices=10,
+        repetitions_for_final_choices=3,
         history_path_instead_of_evolution=None
     )
 

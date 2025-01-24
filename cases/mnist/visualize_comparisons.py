@@ -85,7 +85,7 @@ dataset_results_dir = dir_dict_with_grid(
     "ltr",
     [
         ("MNIST", "mnist"), ("FashionMNIST", "fashion-mnist"),
-        # ("EuroSAT", "eurosat")
+        ("EuroSAT", "eurosat")
     ],
     ["cnn", "dense-kan", "cnn-kan",
      "kan"
@@ -95,6 +95,8 @@ dataset_results_dir = dir_dict_with_grid(
         # ("mnist", "dense-kan"): "ltr-re-eval",
         ("mnist", "cnn-kan"): "ltr-re-eval",
         # ("mnist", "cnn"): "ltr-re-eval",
+
+        ("eurosat", "kan"): "ltr-re-eval"
     }
 )
 
@@ -304,8 +306,8 @@ def plot_final_pareto_front(history, final_results, case_name: str, label: str, 
 
             metric_sum += final_metric
         model_averages.append(metric_sum / len(this_results))
-        if len(model_averages) >= 2 and model_averages[-1] < model_averages[-2]:
-            continue
+        # if len(model_averages) >= 2 and model_averages[-1] < model_averages[-2]:
+        #     continue
 
         for this_run in this_results:
             final_metric = this_run[final_metric_name]
