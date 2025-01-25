@@ -123,7 +123,7 @@ def build_mnist_cls(save_path, dataset_cls, conv_is_kan=False, linear_is_kan=Fal
     cv_folds = None
     num_classes = 10
     image_side_size = 64 if dataset_cls == EuroSAT else 28
-    batch_size = 256
+    batch_size = 2048
     epochs = 20 if dataset_cls == EuroSAT else 10
     optimization_epochs = 20 if dataset_cls == EuroSAT else 10
     num_of_generations = 10
