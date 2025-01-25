@@ -471,7 +471,7 @@ def supported_linear_conv_configurations():
 
 if __name__ == '__main__':
     # input_run_prefix = "ltr"
-    output_run_prefix = "small"
+    output_run_prefix = "moderate"
     basic_config = RunConfiguration(
         dataset_cls=CachedMNIST,
         linear_is_kan=True,
