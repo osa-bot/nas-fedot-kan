@@ -126,10 +126,12 @@ def build_mnist_cls(save_path, dataset_cls, conv_is_kan=False, linear_is_kan=Fal
     batch_size = 64
     epochs = 20 if dataset_cls == EuroSAT else 10
     optimization_epochs = 20 if dataset_cls == EuroSAT else 5
-    num_of_generations = 8
+    num_of_generations = 10
     initial_population_size = 8
     max_population_size = 8
     color_mode = 'color' if dataset_cls == EuroSAT else 'grayscale'
+
+    param_constraint = {CachedFashionMNIST: 200_000, CachedMNIST: 200_000}[dataset_cls]
 
     set_root(project_root())
     task = Task(TaskTypesEnum.classification)
@@ -164,7 +166,7 @@ def build_mnist_cls(save_path, dataset_cls, conv_is_kan=False, linear_is_kan=Fal
     fc_requirements = nas_requirements.BaseLayerRequirements(min_number_of_neurons=16,
                                                              max_number_of_neurons=128)
     conv_requirements = nas_requirements.ConvRequirements(
-        min_number_of_neurons=4, max_number_of_neurons=32,
+        min_number_of_neurons=4, max_number_of_neurons=64,
         conv_strides=[1],
         pool_size=[2], pool_strides=[2],
         supplementary_pooling_prob=0.5
@@ -239,7 +241,7 @@ def build_mnist_cls(save_path, dataset_cls, conv_is_kan=False, linear_is_kan=Fal
 
         model_has_dim_mismatch([image_side_size, image_side_size, input_channels]),
 
-        has_too_much_parameters(100_000, parameter_count_complexity_metric),
+        has_too_much_parameters(param_constraint, parameter_count_complexity_metric),
         # has_too_much_flops(3_000_000, flops_complexity_metric)
         has_too_much_time(basic_graph_time * 2.5, time_complexity_metric)
     ]
@@ -478,24 +480,26 @@ if __name__ == '__main__':
         history_path_instead_of_evolution=None
     )
 
-    for (linear_is_kan, conv_is_kan) in [(False, False)]:
-        run_config = (basic_config
-                      ._replace(linear_is_kan=linear_is_kan)
-                      ._replace(conv_is_kan=conv_is_kan)
-                      )
-        # run_config = run_config._replace(
-        #     history_path_instead_of_evolution=get_canonical_history_dir(run_config, name_prefix=input_run_prefix,
-        #                                                                 deduplicate=False) + "/history.json"
-        # )
+    for dataset in [CachedMNIST, CachedFashionMNIST]:
+        for (linear_is_kan, conv_is_kan) in [(False, False)]:
+            run_config = (basic_config
+                          ._replace(linear_is_kan=linear_is_kan)
+                          ._replace(conv_is_kan=conv_is_kan)
+                          ._replace(dataset_cls=dataset)
+                          )
+            # run_config = run_config._replace(
+            #     history_path_instead_of_evolution=get_canonical_history_dir(run_config, name_prefix=input_run_prefix,
+            #                                                                 deduplicate=False) + "/history.json"
+            # )
 
-        print(f"Running with run configuration {run_config}")
-        try:
-            run_with_configuration(run_config,
-                                   dir_name=get_canonical_history_dir(run_config, name_prefix=output_run_prefix,
-                                                                      deduplicate=True)
-                                   )
-        except Exception:
-            print(f"FAILED run with run configuration {run_config} with the following traceback:", file=sys.stderr)
-            # sys.stdout.flush()
-            traceback.print_exc()
-            # sys.stderr.flush()
+            print(f"Running with run configuration {run_config}")
+            try:
+                run_with_configuration(run_config,
+                                       dir_name=get_canonical_history_dir(run_config, name_prefix=output_run_prefix,
+                                                                          deduplicate=True)
+                                       )
+            except Exception:
+                print(f"FAILED run with run configuration {run_config} with the following traceback:", file=sys.stderr)
+                # sys.stdout.flush()
+                traceback.print_exc()
+                # sys.stderr.flush()
