@@ -123,12 +123,12 @@ def build_mnist_cls(save_path, dataset_cls, conv_is_kan=False, linear_is_kan=Fal
     cv_folds = None
     num_classes = 10
     image_side_size = 64 if dataset_cls == EuroSAT else 28
-    batch_size = 32
+    batch_size = 64
     epochs = 20 if dataset_cls == EuroSAT else 10
     optimization_epochs = 20 if dataset_cls == EuroSAT else 5
-    num_of_generations = 5
-    initial_population_size = 5
-    max_population_size = 5
+    num_of_generations = 8
+    initial_population_size = 8
+    max_population_size = 8
     color_mode = 'color' if dataset_cls == EuroSAT else 'grayscale'
 
     set_root(project_root())
@@ -161,10 +161,10 @@ def build_mnist_cls(save_path, dataset_cls, conv_is_kan=False, linear_is_kan=Fal
     mutations = [MutationTypesEnum.single_add, MutationTypesEnum.single_drop, MutationTypesEnum.single_edge,
                  MutationTypesEnum.single_change]
 
-    fc_requirements = nas_requirements.BaseLayerRequirements(min_number_of_neurons=32,
+    fc_requirements = nas_requirements.BaseLayerRequirements(min_number_of_neurons=16,
                                                              max_number_of_neurons=128)
     conv_requirements = nas_requirements.ConvRequirements(
-        min_number_of_neurons=16, max_number_of_neurons=64,
+        min_number_of_neurons=4, max_number_of_neurons=32,
         conv_strides=[1],
         pool_size=[2], pool_strides=[2],
         supplementary_pooling_prob=0.5
@@ -239,7 +239,7 @@ def build_mnist_cls(save_path, dataset_cls, conv_is_kan=False, linear_is_kan=Fal
 
         model_has_dim_mismatch([image_side_size, image_side_size, input_channels]),
 
-        has_too_much_parameters(300_000, parameter_count_complexity_metric),
+        has_too_much_parameters(100_000, parameter_count_complexity_metric),
         # has_too_much_flops(3_000_000, flops_complexity_metric)
         has_too_much_time(basic_graph_time * 2.5, time_complexity_metric)
     ]
@@ -474,11 +474,11 @@ if __name__ == '__main__':
         dataset_cls=CachedFashionMNIST,
         linear_is_kan=True,
         conv_is_kan=True,
-        repetitions_for_final_choices=3,
+        repetitions_for_final_choices=5,
         history_path_instead_of_evolution=None
     )
 
-    for (linear_is_kan, conv_is_kan) in [(True, True)]:
+    for (linear_is_kan, conv_is_kan) in [(False, False)]:
         run_config = (basic_config
                       ._replace(linear_is_kan=linear_is_kan)
                       ._replace(conv_is_kan=conv_is_kan)
