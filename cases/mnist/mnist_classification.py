@@ -471,10 +471,10 @@ if __name__ == '__main__':
     # input_run_prefix = "ltr"
     output_run_prefix = "small"
     basic_config = RunConfiguration(
-        dataset_cls=CachedFashionMNIST,
+        dataset_cls=CachedMNIST,
         linear_is_kan=True,
         conv_is_kan=True,
-        repetitions_for_final_choices=5,
+        repetitions_for_final_choices=8,
         history_path_instead_of_evolution=None
     )
 
