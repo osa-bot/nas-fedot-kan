@@ -124,11 +124,11 @@ def build_mnist_cls(save_path, dataset_cls, conv_is_kan=False, linear_is_kan=Fal
     num_classes = 10
     image_side_size = 64 if dataset_cls == EuroSAT else 28
     batch_size = 2048
-    epochs = 20 if dataset_cls == EuroSAT else 10
-    optimization_epochs = 20 if dataset_cls == EuroSAT else 10
-    num_of_generations = 10
-    initial_population_size = 8
-    max_population_size = 8
+    epochs = 20 if dataset_cls == EuroSAT else 20
+    optimization_epochs = 20 if dataset_cls == EuroSAT else 20
+    num_of_generations = 20
+    initial_population_size = 40
+    max_population_size = 40
     color_mode = 'color' if dataset_cls == EuroSAT else 'grayscale'
 
     param_constraint = {CachedFashionMNIST: 200_000, CachedMNIST: 200_000}[dataset_cls]
@@ -198,7 +198,7 @@ def build_mnist_cls(save_path, dataset_cls, conv_is_kan=False, linear_is_kan=Fal
 
     requirements = nas_requirements.NNComposerRequirements(opt_epochs=optimization_epochs,
                                                            model_requirements=model_requirements,
-                                                           timeout=datetime.timedelta(hours=10.),
+                                                           timeout=datetime.timedelta(hours=5.),
                                                            num_of_generations=num_of_generations,
                                                            early_stopping_iterations=None,
                                                            early_stopping_timeout=10000000000000000000000000000000000.,
@@ -476,7 +476,7 @@ if __name__ == '__main__':
         dataset_cls=CachedMNIST,
         linear_is_kan=True,
         conv_is_kan=True,
-        repetitions_for_final_choices=8,
+        repetitions_for_final_choices=20,
         history_path_instead_of_evolution=None
     )
 
