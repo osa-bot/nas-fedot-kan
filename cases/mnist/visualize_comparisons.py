@@ -96,8 +96,8 @@ dataset_results_dir = dir_dict_with_grid(
         ("fashion-mnist", "kan"): "small",  # @ba51a28d977a6a518e2acc357e81289ec77bb1d3
         ("fashion-mnist", "cnn"): "small",  # @1f8815e20dc854c80e319f8d0935e8bee9d16544
 
-        ("mnist", "cnn"): "small",  # @2b4221f1a519ef9800138853181ea7c99e1c17ea
-        ("fashion-mnist", "cnn"): "small",  # @2b4221f1a519ef9800138853181ea7c99e1c17ea
+        ("mnist", "cnn"): "moderate",  # @cfbf75b0ae4bd9f550440e17501c465ac7d51d77
+        ("fashion-mnist", "cnn"): "moderate",  # @cfbf75b0ae4bd9f550440e17501c465ac7d51d77
 
         ("mnist", "cnn-kan"): "ltr-re-eval",
         # ("mnist", "cnn"): "ltr-re-eval",
