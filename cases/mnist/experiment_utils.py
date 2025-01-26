@@ -47,7 +47,7 @@ class RunConfiguration(NamedTuple):
         if dataset_cls in [EuroSAT, ]:
             dataset_train, dataset_test = random_split(
                 EuroSAT(root=dataset_path, transform=transform, target_transform=one_hot_encode, eager=eager,
-                        cache_before_transform=True, download=True),
+                        cache_before_transform=True),
                 [.7, .3]
             )
             assert num_classes == len(dataset_train.dataset.classes)
