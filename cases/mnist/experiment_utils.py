@@ -83,7 +83,7 @@ class RunConfiguration(NamedTuple):
             raise ValueError("Unknown-dataset")
 
         if self.linear_is_kan and self.conv_is_kan:
-            arch_name = "dense-kan"
+            arch_name = "kan"
         elif self.linear_is_kan and not self.conv_is_kan:
             arch_name = "cnn-kan"
         elif not self.linear_is_kan and not self.conv_is_kan:

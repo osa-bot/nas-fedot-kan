@@ -24,7 +24,17 @@ from nas.graph.node.adapter import NasNodeOperatorAdapter
 from nas.graph.node.nas_graph_node import NasNode
 from nas.utils.utils import project_root
 
-dataset_results_dir = {
+
+def make_dict_listed(d):
+    res = {}
+    for dataset in d:
+        res[dataset] = {}
+        for model in d[dataset]:
+            res[dataset][model] = [d[dataset][model]]
+    return res
+
+
+dataset_results_dir = make_dict_listed({
     "MNIST": {
         # Less iterations:
         # "less-iter-kan": r"C:\dev\aim\nas_kan_results\_results\smaller-kans-mnist",
@@ -60,7 +70,7 @@ dataset_results_dir = {
         "cnn-kan": r"C:\dev\aim\nas_kan_results\_results\cnn-kan-eurosat-many-epochs",
         "cnn": r"C:\dev\aim\nas_kan_results\_results\eurosat-cnn",
     },
-}
+})
 
 
 def dir_dict_with_grid(root_dir, modification, dataset_names: List[Tuple[str, str]], algorithm_names,
@@ -448,5 +458,5 @@ def plot_parameter_numbers(merge_groups=False, relative=True):
 
 
 if __name__ == '__main__':
-    plot_all_pareto_fronts(remove_domniated=False, merge_runs=False)
+    plot_all_pareto_fronts(remove_domniated=False, merge_runs=True)
     # plot_parameter_numbers(merge_groups=True, relative=True)
