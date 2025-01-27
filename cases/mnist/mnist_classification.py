@@ -8,7 +8,7 @@ import traceback
 
 import torch.utils.data
 from golem.core.optimisers.opt_history_objects.opt_history import OptHistory
-from typing import NamedTuple, Type, Optional, Union
+from typing import NamedTuple, Type, Optional, Union, List
 
 project_root_path = pathlib.Path(__file__).parent.parent.parent.absolute()
 sys.path.append(str(project_root_path))
@@ -120,7 +120,7 @@ def generate_basic_kkan(starting_value, factor) -> NasGraph:
 
 
 def build_mnist_cls(save_path, dataset_cls, conv_is_kan=False, linear_is_kan=False, repetitions_for_final_choices=1,
-                    history_path_instead_of_evolution=None):
+                    history_path_instead_of_evolution=None, ignoring_models_of_front=None):
     visualize = False
     cv_folds = None
     num_classes = 10
@@ -313,6 +313,9 @@ def build_mnist_cls(save_path, dataset_cls, conv_is_kan=False, linear_is_kan=Fal
 
     final_results = {}
     for final_choice_i, final_choice in enumerate(final_choices):
+        if final_choice_i in ignoring_models_of_front:
+            print(f"Model {final_choice_i} skipped")
+            continue
         optimized_network = composer.optimizer.graph_generation_params.adapter.restore(final_choice.graph)
         for repetition in range(repetitions_for_final_choices):
             trainer = model_trainer.build([image_side_size, image_side_size, input_channels], num_classes,
@@ -350,12 +353,14 @@ def build_mnist_cls(save_path, dataset_cls, conv_is_kan=False, linear_is_kan=Fal
                 json.dump(final_results, f, indent=4)
 
 
-def run_with_configuration(cfg: RunConfiguration, dir_name: Union[str, os.PathLike]):
+def run_with_configuration(cfg: RunConfiguration, dir_name: Union[str, os.PathLike],
+                           ignoring_models_of_front: List[int]):
     print(f"Save path: {dir_name}")
 
     build_mnist_cls(dir_name, dataset_cls=cfg.dataset_cls, linear_is_kan=cfg.linear_is_kan, conv_is_kan=cfg.conv_is_kan,
                     repetitions_for_final_choices=cfg.repetitions_for_final_choices,
-                    history_path_instead_of_evolution=cfg.history_path_instead_of_evolution
+                    history_path_instead_of_evolution=cfg.history_path_instead_of_evolution,
+                    ignoring_models_of_front=ignoring_models_of_front
                     )
 
 
@@ -370,7 +375,7 @@ if __name__ == '__main__':
         dataset_cls=EuroSAT,
         linear_is_kan=True,
         conv_is_kan=True,
-        repetitions_for_final_choices=10,
+        repetitions_for_final_choices=5,
         history_path_instead_of_evolution=None
     )
 
@@ -388,7 +393,8 @@ if __name__ == '__main__':
         try:
             run_with_configuration(run_config,
                                    dir_name=get_canonical_history_dir(run_config, name_prefix=output_run_prefix,
-                                                                      deduplicate=True)
+                                                                      deduplicate=True),
+                                   ignoring_models_of_front=[0, 1] if (linear_is_kan, conv_is_kan) == (True, True) else []
                                    )
         except Exception:
             print(f"FAILED run with run configuration {run_config} with the following traceback:", file=sys.stderr)
