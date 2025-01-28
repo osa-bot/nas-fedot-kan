@@ -46,7 +46,7 @@ from nas.model.constructor import ModelConstructor
 from nas.model.pytorch.base_model import compute_total_graph_parameters, get_flops_from_graph, get_time_from_graph
 from nas.operations.validation_rules.cnn_val_rules import *
 from nas.optimizer.objective.nas_cnn_optimiser import NNGraphOptimiser
-from nas.repository.layer_types_enum import LayersPoolEnum
+from nas.repository.layer_types_enum import LayersPoolEnum, ActivationTypesIdsEnum
 from nas.utils.utils import set_root, project_root
 from nas.composer.requirements import _get_image_channels_num
 
@@ -129,6 +129,7 @@ def build_ice_forcaster(save_path, sea_name, conv_is_kan=False, repetitions_for_
         _batch_norm_prob=0.,
         _dropout_prob=0.,
         _max_dropout_val=0.,
+        activation_types=[ActivationTypesIdsEnum.relu],
     )
 
     kan_conv_requirements = nas_requirements.KANConvRequirements(

@@ -17,10 +17,11 @@ class NNNodeFactory(OptNodeFactory):
         self._pool_fc_nodes = self.requirements.secondary
 
     def _get_possible_candidates(self, node: NasNode) -> List[LayersPoolEnum]:
-        if 'conv' in node.content['name']:
-            return self._pool_conv_nodes
-        else:
-            return self._pool_fc_nodes
+        return self._pool_conv_nodes
+        # if 'conv' in node.content['name']:
+        #     return self._pool_conv_nodes
+        # else:
+        #     return self._pool_fc_nodes
         # …well, anyway, the incorrect variants would be filtered out by validation rules
 
     def exchange_node(self, node: NasNode) -> Optional[NasNode]:
