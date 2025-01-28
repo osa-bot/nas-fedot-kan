@@ -27,7 +27,7 @@ from golem.core.optimisers.genetic.operators.crossover import CrossoverTypesEnum
 from golem.core.optimisers.genetic.operators.inheritance import GeneticSchemeTypesEnum
 from golem.core.optimisers.genetic.operators.mutation import MutationTypesEnum
 from golem.core.optimisers.genetic.operators.regularization import RegularizationTypesEnum
-from golem.core.optimisers.optimizer import GraphGenerationParams
+from golem.core.optimisers.optimizer import GraphGenerationParams, AlgorithmParameters
 from sklearn.metrics import log_loss, roc_auc_score, f1_score, accuracy_score
 from torch.nn import CrossEntropyLoss
 from torch.optim import AdamW
@@ -50,149 +50,107 @@ from nas.repository.layer_types_enum import LayersPoolEnum
 from nas.utils.utils import set_root, project_root
 from nas.composer.requirements import _get_image_channels_num
 
+from golem.core.adapter import register_native
+from golem.core.optimisers.genetic.operators.base_mutations import single_add_mutation, single_drop_mutation
+from golem.core.optimisers.graph import OptGraph
+
+from golem.core.optimisers.optimization_parameters import GraphRequirements
+
+from nas.data.ts_dataset import create_test_train_sea_dataset
+
 from experiment_utils import *
 
 set_root(project_root())
 
 
-class FixedGraphGenerator(GraphGenerator):
+def combined_mutation(m1, m2):
+    """ Remember: should be done in both orders """
 
-    def __init__(self, graph: NasGraph):
-        self.graph = graph
+    @register_native
+    def combined_mutation(graph: OptGraph,
+                          requirements: GraphRequirements,
+                          graph_gen_params: GraphGenerationParams,
+                          parameters: AlgorithmParameters,
+                          ) -> OptGraph:
+        graph = m1(graph, requirements, graph_gen_params, parameters)
+        return m2(graph, requirements, graph_gen_params, parameters)
 
-    def _add_node(self, *args, **kwargs):
-        raise NotImplementedError()
-
-    def build(self, *args, **kwargs) -> NasGraph:
-        return self.graph
-
-
-def generate_basic_kkan(starting_value, factor) -> NasGraph:
-    conv_layer_type = LayersPoolEnum.kan_conv2d
-    node_types = [
-        conv_layer_type,
-        LayersPoolEnum.pooling2d,
-
-        conv_layer_type,
-        LayersPoolEnum.pooling2d,
-
-        # LayersPoolEnum.adaptive_pool2d,
-        LayersPoolEnum.flatten
-    ]
-
-    graph = NasGraph()
-    parent_node = None
-    shape = starting_value
-    for node_type in node_types:
-        if node_type == conv_layer_type:
-            shape *= factor
-
-        param_variants = {
-            'kan_conv2d': {
-                'out_shape': shape,
-                'kernel_size': 3,
-                'activation': 'tanh',
-                'stride': 1,
-                'padding': 1,
-                'grid_size': 5,
-                'spline_order': 3,
-                'output_node_grid_size': 10,
-                'output_node_spline_order': 3
-            },
-            'pooling2d': {
-                'pool_size': 2,
-                'pool_stride': 2,
-                'mode': "max"
-            },
-            'adaptive_pool2d': {'mode': 'max', 'out_shape': 1},
-            'flatten': {}
-        }
-
-        node = NasNode(
-            content={'name': node_type.value, 'params': param_variants[node_type.value]},
-            nodes_from=[parent_node] if parent_node is not None else None
-        )
-
-        graph.add_node(node)
-        parent_node = node
-
-    return graph
+    return combined_mutation
 
 
-def build_mnist_cls(save_path, dataset_cls, conv_is_kan=False, linear_is_kan=False, repetitions_for_final_choices=1,
-                    history_path_instead_of_evolution=None):
+def build_ice_forcaster(save_path, sea_name, conv_is_kan=False, repetitions_for_final_choices=1,
+                        history_path_instead_of_evolution=None):
     visualize = False
-    cv_folds = None
-    num_classes = 10
-    image_side_size = 64 if dataset_cls == EuroSAT else 28
     batch_size = 16
-    epochs = 20 if dataset_cls == EuroSAT else 10
-    optimization_epochs = 20 if dataset_cls == EuroSAT else 10
+    epochs = 20
+    optimization_epochs = 20
     num_of_generations = 7
     initial_population_size = 8
     max_population_size = 8
-    color_mode = 'color' if dataset_cls == EuroSAT else 'grayscale'
 
     set_root(project_root())
+
     task = Task(TaskTypesEnum.classification)
     objective_function = MetricsRepository().metric_by_id(ClassificationMetricsEnum.accuracy)
 
-    input_channels = _get_image_channels_num(color_mode)
+    # input_channels = None
 
-    dataset_train, dataset_test = RunConfiguration.construct_dataset(dataset_cls)
-
-    if linear_is_kan:
-        fc_layers_pool = [LayersPoolEnum.kan_linear, ]
-        min_fc_layers = 1
-        max_fc_layers = 2 if dataset_cls == EuroSAT else 1
-    else:
-        fc_layers_pool = [LayersPoolEnum.linear, ]
-        min_fc_layers = 2
-        max_fc_layers = 3
+    dataset_train, dataset_test = create_test_train_sea_dataset(rf"C:\dev\aim\datasets\sea\{sea_name}")
+    print(dataset_train.tensors[0].shape)
+    _, input_channels, image_h, image_w = dataset_train.tensors[0].shape
+    _, output_channels, _, _ = dataset_train.tensors[1].shape
+    input_shape = [image_h, image_w, input_channels]
+    output_shape = [image_h, image_w, output_channels]
 
     if conv_is_kan:
         conv_layers_pool = [LayersPoolEnum.kan_conv2d, ]
-        min_conv_layers = 2
-        max_conv_layers = 4 if dataset_cls == EuroSAT else 3
+        min_conv_layers = 4
+        max_conv_layers = 8
     else:
         conv_layers_pool = [LayersPoolEnum.conv2d, ]
 
-        min_conv_layers = 2
-        max_conv_layers = 8 if dataset_cls == EuroSAT else 6
+        min_conv_layers = 4
+        max_conv_layers = 10
 
-    mutations = [MutationTypesEnum.single_add, MutationTypesEnum.single_drop, MutationTypesEnum.single_edge,
+    mutations = [combined_mutation(single_add_mutation, single_drop_mutation),
+                 combined_mutation(single_add_mutation, single_add_mutation),
+                 combined_mutation(single_drop_mutation, single_add_mutation),
+                 combined_mutation(single_drop_mutation, single_drop_mutation),
+                 MutationTypesEnum.single_edge,
                  MutationTypesEnum.single_change]
 
-    fc_requirements = nas_requirements.BaseLayerRequirements(min_number_of_neurons=32,
-                                                             max_number_of_neurons=128)
     conv_requirements = nas_requirements.ConvRequirements(
         min_number_of_neurons=16, max_number_of_neurons=64,
         conv_strides=[1],
-        pool_size=[2], pool_strides=[2],
-        supplementary_pooling_prob=0.5
+        pool_size=[], pool_strides=[],
+        supplementary_pooling_prob=0.,
+        kernel_size=[3],
+
+        _batch_norm_prob=0.,
+        _dropout_prob=0.,
+        _max_dropout_val=0.,
     )
 
-    kan_linear_requirements = nas_requirements.KANLinearRequirements(min_number_of_neurons=32,
-                                                                     max_number_of_neurons=128)
     kan_conv_requirements = nas_requirements.KANConvRequirements(
-        min_number_of_neurons=3, max_number_of_neurons=24,
-        pooling_prob=0.7
+        min_number_of_neurons=2, max_number_of_neurons=24,
+        pooling_prob=0.,
+        kernel_size=[3]
     )
 
-    model_requirements = nas_requirements.ModelRequirements(input_data_shape=[image_side_size, image_side_size],
-                                                            color_mode=color_mode,
-                                                            num_of_classes=num_classes,
+    model_requirements = nas_requirements.ModelRequirements(input_data_shape=[image_h, image_w],
+                                                            color_mode=None,
+                                                            num_of_classes=None,
                                                             conv_requirements=conv_requirements,
-                                                            fc_requirements=fc_requirements,
+                                                            fc_requirements=None,
                                                             primary=conv_layers_pool,
                                                             kan_conv_requirements=kan_conv_requirements,
-                                                            kan_linear_requirements=kan_linear_requirements,
-                                                            secondary=fc_layers_pool,
+                                                            kan_linear_requirements=None,
+                                                            secondary=[],
                                                             epochs=epochs,
                                                             batch_size=batch_size,
-                                                            min_nn_depth=min_fc_layers,
+                                                            min_nn_depth=-100000000001,
                                                             # Fc layers including last, output layer
-                                                            max_nn_depth=max_fc_layers,
+                                                            max_nn_depth=-10000000000,
                                                             min_num_of_conv_layers=min_conv_layers,
                                                             max_num_of_conv_layers=max_conv_layers)
 
@@ -205,7 +163,7 @@ def build_mnist_cls(save_path, dataset_cls, conv_is_kan=False, linear_is_kan=Fal
                                                            # TODO: fix datatype bug in GOLEM
                                                            parallelization_mode='sequential',
                                                            n_jobs=1,
-                                                           cv_folds=cv_folds,
+                                                           cv_folds=None,
                                                            min_arity=1,  # Number of parents which data flow comes from
                                                            max_arity=2  # For the shortcut case
                                                            )
@@ -213,23 +171,11 @@ def build_mnist_cls(save_path, dataset_cls, conv_is_kan=False, linear_is_kan=Fal
     device = 'cuda' if torch.cuda.is_available() else 'cpu'
     model_trainer = ModelConstructor(model_class=NASTorchModel, trainer=NeuralSearchModel,
                                      device=device,
-                                     loss_function=CrossEntropyLoss(), optimizer=AdamW,
+                                     loss_function=torch.nn.L1Loss(), optimizer=AdamW,
                                      metrics=[lambda *args: -accuracy_score(*args)])
 
-    basic_graph_time = get_time_from_graph(generate_basic_kkan(input_channels, 4 if dataset_cls == EuroSAT else 5),
-                                           [image_side_size, image_side_size, input_channels],
-                                           num_classes, device, batch_size)
-    print("Basic graph time: ", basic_graph_time)
-
     def parameter_count_complexity_metric(graph: NasGraph):
-        return compute_total_graph_parameters(graph, [image_side_size, image_side_size, input_channels], num_classes)
-
-    def flops_complexity_metric(graph: NasGraph):
-        return get_flops_from_graph(graph, [image_side_size, image_side_size, input_channels], num_classes)
-
-    def time_complexity_metric(graph: NasGraph):
-        return get_time_from_graph(graph, [image_side_size, image_side_size, input_channels], num_classes, device,
-                                   batch_size)
+        return compute_total_graph_parameters(graph, input_shape, output_shape)
 
     validation_rules = [
         model_has_several_starts, model_has_no_conv_layers, model_has_wrong_number_of_flatten_layers,
@@ -239,11 +185,7 @@ def build_mnist_cls(save_path, dataset_cls, conv_is_kan=False, linear_is_kan=Fal
         filter_size_increases_monotonically,
         no_linear_layers_before_flatten,
 
-        model_has_dim_mismatch([image_side_size, image_side_size, input_channels]),
-
-        has_too_much_parameters(1_500_000, parameter_count_complexity_metric),
-        # has_too_much_flops(3_000_000, flops_complexity_metric)
-        has_too_much_time(basic_graph_time * 2.5, time_complexity_metric)
+        model_has_dim_mismatch(input_shape, output_shape),
     ]
 
     optimizer_parameters = GPAlgorithmParameters(genetic_scheme_type=GeneticSchemeTypesEnum.steady_state,
@@ -315,7 +257,7 @@ def build_mnist_cls(save_path, dataset_cls, conv_is_kan=False, linear_is_kan=Fal
     for final_choice_i, final_choice in enumerate(final_choices):
         optimized_network = composer.optimizer.graph_generation_params.adapter.restore(final_choice.graph)
         for repetition in range(repetitions_for_final_choices):
-            trainer = model_trainer.build([image_side_size, image_side_size, input_channels], num_classes,
+            trainer = model_trainer.build(input_shape, output_shape,
                                           optimized_network)
             trainer.fit_model(final_train_dataloader, final_val_dataloader, epochs, timeout_seconds=60 * 20)
             predictions, targets = trainer.predict(final_test_dataloader)
@@ -350,48 +292,15 @@ def build_mnist_cls(save_path, dataset_cls, conv_is_kan=False, linear_is_kan=Fal
                 json.dump(final_results, f, indent=4)
 
 
-def run_with_configuration(cfg: RunConfiguration, dir_name: Union[str, os.PathLike]):
-    print(f"Save path: {dir_name}")
-
-    build_mnist_cls(dir_name, dataset_cls=cfg.dataset_cls, linear_is_kan=cfg.linear_is_kan, conv_is_kan=cfg.conv_is_kan,
-                    repetitions_for_final_choices=cfg.repetitions_for_final_choices,
-                    history_path_instead_of_evolution=cfg.history_path_instead_of_evolution
-                    )
-
-
 def supported_linear_conv_configurations():
     return [(False, False), (True, True), (True, False)]
 
 
 if __name__ == '__main__':
-    # input_run_prefix = "ltr"
-    output_run_prefix = "test-eurosat"
-    basic_config = RunConfiguration(
-        dataset_cls=EuroSAT,
-        linear_is_kan=True,
-        conv_is_kan=True,
-        repetitions_for_final_choices=10,
-        history_path_instead_of_evolution=None
-    )
-
-    for (linear_is_kan, conv_is_kan) in supported_linear_conv_configurations():
-        run_config = (basic_config
-                      ._replace(linear_is_kan=linear_is_kan)
-                      ._replace(conv_is_kan=conv_is_kan)
-                      )
-        # run_config = run_config._replace(
-        #     history_path_instead_of_evolution=get_canonical_history_dir(run_config, name_prefix=input_run_prefix,
-        #                                                                 deduplicate=False) + "/history.json"
-        # )
-
-        print(f"Running with run configuration {run_config}")
-        try:
-            run_with_configuration(run_config,
-                                   dir_name=get_canonical_history_dir(run_config, name_prefix=output_run_prefix,
-                                                                      deduplicate=True)
-                                   )
-        except Exception:
-            print(f"FAILED run with run configuration {run_config} with the following traceback:", file=sys.stderr)
-            # sys.stdout.flush()
-            traceback.print_exc()
-            # sys.stderr.flush()
+    is_kan = False
+    for sea_name in [
+        "laptev",
+    ]:
+        path = f'./_results/_ice_{"dense-kan" if is_kan else "cnn"}_{sea_name}_{datetime.datetime.now().strftime("%Y-%m-%d_%H-%M-%S")}'
+        print(f"Save path: {path}")
+        build_ice_forcaster(path, sea_name="laptev", conv_is_kan=False)

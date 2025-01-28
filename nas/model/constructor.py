@@ -1,4 +1,4 @@
-from typing import Type, Union, Callable, Optional, List, Tuple
+from typing import Type, Union, Callable, Optional, List, Tuple, Sequence
 
 from torch.nn import Module
 from torch.optim import Optimizer, AdamW
@@ -30,7 +30,7 @@ class ModelConstructor:
         self._additional_model_parameters = additional_model_parameters
         self._metrics = metrics
 
-    def build(self, input_shape: Union[Tuple[int], List[int]], output_shape: int, graph: NasGraph):
+    def build(self, input_shape: Union[Tuple[int], List[int]], output_shape: Sequence[int], graph: NasGraph):
         """
         Builds the actual model with all its layers based on graph structure and compiles it for training/evaluation.
 

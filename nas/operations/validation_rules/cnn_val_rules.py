@@ -56,14 +56,14 @@ def model_has_no_conv_layers(graph: NasGraph):
         raise ValueError(f'{ERROR_PREFIX} model has no convolutional layers.')
 
 
-def model_has_dim_mismatch(input_shape: list):
+def model_has_dim_mismatch(input_shape: list, output_shape: list):
     def validate(graph: NasGraph):
         try:
             with torch.no_grad():
-                m = NeuralSearchModel(NASTorchModel).compile_model(graph, input_shape, 10).model
-                m.to('cpu')
+                m = NeuralSearchModel(NASTorchModel).compile_model(graph, input_shape, output_shape).model
+                # m.to('cpu')
                 try:
-                    m.forward(torch.rand([2, *input_shape[::-1]]))
+                    m.forward(torch.rand([2, *input_shape[::-1]], device=m.device))
                 except IndexError:
                     raise ValueError(f'{ERROR_PREFIX} graph has dimension conflict.')
         except Exception as e:

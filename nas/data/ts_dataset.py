@@ -17,6 +17,10 @@ def create_test_train_sea_dataset(root, train_size=0.8):
     train_dataset = multi_output_tensor(train_pictures, pre_history_len=104, forecast_len=52)
     test_dataset = multi_output_tensor(test_pictures, pre_history_len=104, forecast_len=52)
 
+    # for d in [train_dataset, test_dataset]:
+    #     # Move to GPU
+    #     d.tensors = [t.cuda() for t in d.tensors]
+       
     return train_dataset, test_dataset
 
 

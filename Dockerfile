@@ -16,7 +16,7 @@ RUN apt install -y tmux
 
 # Copy the rest of the application code into the container
 COPY . /app
-#CMD ["python", "cases/mnist/mnist_classification.py"]
+#CMD ["python", "cases/mnist/ice_prediction.py"]
 CMD ["git", "pull", "origin", "kan"]
 
 # Hang the container

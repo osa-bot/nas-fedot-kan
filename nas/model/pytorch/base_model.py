@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 import timeit
-from typing import Union, Optional, Tuple, List, Dict, Any
+from typing import Union, Optional, Tuple, List, Dict, Any, Sequence
 
 import numpy as np
 import torch
@@ -70,7 +70,9 @@ def present_node_dim_info(input_shape, weighted_layer_output_shape, output_shape
     def present_2d_shape_dim_info(shape) -> dict:
         return {
             "channels": shape[0],
-            "side_size": shape[1],
+            "side_size": shape[1],  # Only valid if h == w
+            "h": shape[1],
+            "w": shape[2]
         }
 
     if dim_kind == "2d":
@@ -167,7 +169,7 @@ class NASTorchModel(torch.nn.Module):
     def set_device(self, device):
         self.to(device)
 
-    def init_model(self, in_shape: Union[Tuple[int], List[int]], out_shape: int, graph: NasGraph, **kwargs):
+    def init_model(self, in_shape: Union[Tuple[int], List[int]], out_shape: Sequence[int], graph: NasGraph, **kwargs):
         self._graph = graph
         visited_nodes = set()
         visited_node_outputs = {}

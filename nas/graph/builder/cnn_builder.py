@@ -80,18 +80,13 @@ class ConvGraphMaker(GraphGenerator):
         graph_nodes.append(LayersPoolEnum.flatten)
         return graph_nodes
 
-    def _generate_from_scratch(self, conv_layer, fc_layer):
-        total_conv_nodes = random.randint(self.requirements.min_num_of_conv_layers,
-                                          self.requirements.max_num_of_conv_layers)
-        total_fc_nodes = random.randint(self.requirements.min_nn_depth,
-                                        self.requirements.max_nn_depth)
+    def _generate_from_scratch(self, conv_layer):
+        total_conv_nodes = random.randint(self.requirements.min_num_of_conv_layers // 2,
+                                          self.requirements.max_num_of_conv_layers // 2) * 2
         zero_node = conv_layer
         graph_nodes = [zero_node]
         for i in range(1, total_conv_nodes):
             graph_nodes.append(conv_layer)
-        graph_nodes.append(LayersPoolEnum.flatten)
-        for i in range(total_fc_nodes - 1):  # One is put by default and is converting to num_classes neurons
-            graph_nodes.append(fc_layer)
         return graph_nodes
 
     def _add_node(self, node_to_add: LayersPoolEnum, parent_node: List[NasNode], node_name=None):
@@ -106,7 +101,6 @@ class ConvGraphMaker(GraphGenerator):
         #                                                                                    LayersPoolEnum.linear))
         generation_function = lambda: self._generate_from_scratch(
             LayersPoolEnum.kan_conv2d if self.requirements.conv_is_kan() else LayersPoolEnum.conv2d,
-            LayersPoolEnum.kan_linear if self.requirements.linear_is_kan() else LayersPoolEnum.linear
         )
         for _ in range(self._generation_attempts):
             graph = NasGraph()

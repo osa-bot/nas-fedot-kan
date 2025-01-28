@@ -86,7 +86,7 @@ class NasNodeFactory:
         if requirements is not None:
             out_shape = random.choice(requirements.conv_requirements.neurons_num)
             kernel_size = random.choice(requirements.conv_requirements.kernel_size)
-            activation = random.choice(requirements.fc_requirements.activation_types).value
+            activation = random.choice(requirements.conv_requirements.activation_types).value
             stride = random.choice(requirements.conv_requirements.conv_strides)
             padding = _get_padding(random.choice(requirements.conv_requirements.padding), kernel_size)
         else:
