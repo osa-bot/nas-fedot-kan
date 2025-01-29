@@ -316,5 +316,5 @@ if __name__ == '__main__':
         path = f'./_results/_ice_{"dense-kan" if is_kan else "cnn"}_{sea_name}_{datetime.datetime.now().strftime("%Y-%m-%d_%H-%M-%S")}'
         print(f"Save path: {path}")
         build_ice_forcaster(path, sea_name="laptev", conv_is_kan=is_kan,
-                            history_path_instead_of_evolution="_ice_cnn_laptev_2025-01-29_19-49-49", repetitions_for_final_choices=10
+                            history_path_instead_of_evolution="./_results/_ice_cnn_laptev_2025-01-29_19-49-49", repetitions_for_final_choices=10
                             )
