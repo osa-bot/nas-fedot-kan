@@ -83,12 +83,12 @@ def combined_mutation(m1, m2):
 def build_ice_forcaster(save_path, sea_name, conv_is_kan=False, repetitions_for_final_choices=1,
                         history_path_instead_of_evolution=None):
     visualize = False
-    batch_size = 2
+    batch_size = 1
     epochs = 10
     optimization_epochs = 3
     num_of_generations = 3
-    initial_population_size = 3
-    max_population_size = 3
+    initial_population_size = 1
+    max_population_size = 2
 
     set_root(project_root())
 

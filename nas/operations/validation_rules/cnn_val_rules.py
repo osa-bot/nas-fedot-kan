@@ -63,7 +63,7 @@ def model_has_dim_mismatch(input_shape: list, output_shape: list):
                 m = NeuralSearchModel(NASTorchModel).compile_model(graph, input_shape, output_shape).model
                 m.to('cuda')
                 try:
-                    batch_size = 2
+                    batch_size = 1
                     res = m.forward(
                         torch.rand([batch_size, *input_shape[::-1]], device=m.parameters().__next__().device))
                     if list(res.shape)[1:] != output_shape[::-1]:
