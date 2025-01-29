@@ -45,5 +45,5 @@ class ModelConstructor:
         trainer.set_loss(self._loss_function)
         trainer.set_optimizer(self._optimizer)
         trainer.set_callbacks(self._callbacks)
-        trainer.add_metric(*self._metrics)
+        # trainer.add_metric(*self._metrics)
         return trainer

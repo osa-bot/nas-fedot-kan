@@ -60,7 +60,8 @@ class ConvGraphMaker(GraphGenerator):
             try:
                 rule(graph)
             except ValueError as e:
-                print(e)
+                if "monotonically" not in str(e):
+                    print(e)
                 return False
         return True
 
@@ -123,6 +124,7 @@ class ConvGraphMaker(GraphGenerator):
         graphs = []
         for _ in range(initial_population_size):
             graphs.append(self.build_one_graph())
+            print("SUCCESS")
         return graphs
 
     @staticmethod

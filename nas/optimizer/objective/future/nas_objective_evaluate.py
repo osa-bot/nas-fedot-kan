@@ -66,7 +66,7 @@ class NASObjectiveEvaluate(ObjectiveEvaluate):
              Fitted model object
         """
         shuffle_flag = True
-        classes = self._requirements.model_requirements.num_of_classes
+        # classes = self._requirements.model_requirements.num_of_classes
         batch_size = self._requirements.model_requirements.batch_size
         opt_epochs = self._requirements.opt_epochs
 
@@ -75,7 +75,8 @@ class NASObjectiveEvaluate(ObjectiveEvaluate):
         # val_dataset = DataLoader(self._dataset_builder.build(val_data), batch_size=batch_size, shuffle=shuffle_flag)
 
         input_shape = self._requirements.model_requirements.input_shape
-        trainer = self._model_trainer_builder.build(input_shape=input_shape, output_shape=classes, graph=graph)
+        output_shape = self._requirements.model_requirements.output_shape
+        trainer = self._model_trainer_builder.build(input_shape=input_shape, output_shape=output_shape, graph=graph)
         # NOTE: COMMENT OUT TO SKIP TRAINING IN DEBUG PURPOSES
         trainer.fit_model(train_data=opt_dataset,
                           # val_data=debug_test_data,
@@ -96,5 +97,5 @@ class NASObjectiveEvaluate(ObjectiveEvaluate):
                                   batch_size=self._requirements.model_requirements.batch_size,
                                   shuffle=False, num_workers=0)
         eval_metrics = fitted_model.validate(test_dataset)
-        eval_metrics = [m for m in eval_metrics.values()]
-        return to_fitness([*eval_metrics, *complexity_metrics], self._objective.is_multi_objective)
+        # eval_metrics = [m for m in eval_metrics.values()]
+        return to_fitness([eval_metrics["val_loss"], *complexity_metrics], self._objective.is_multi_objective)

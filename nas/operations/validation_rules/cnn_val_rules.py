@@ -58,12 +58,14 @@ def model_has_no_conv_layers(graph: NasGraph):
 
 def model_has_dim_mismatch(input_shape: list, output_shape: list):
     def validate(graph: NasGraph):
+        m = NeuralSearchModel(NASTorchModel).compile_model(graph, input_shape, output_shape).model
+        m.forward(torch.rand([2, *input_shape[::-1]], device=m.parameters().__next__().device))
         try:
             with torch.no_grad():
                 m = NeuralSearchModel(NASTorchModel).compile_model(graph, input_shape, output_shape).model
-                # m.to('cpu')
+                m.to('cuda')
                 try:
-                    m.forward(torch.rand([2, *input_shape[::-1]], device=m.device))
+                    m.forward(torch.rand([2, *input_shape[::-1]], device=m.parameters().__next__().device))
                 except IndexError:
                     raise ValueError(f'{ERROR_PREFIX} graph has dimension conflict.')
         except Exception as e:
@@ -104,7 +106,7 @@ def filter_size_changes_monotonically(increases: bool = True):
                         node.content['params']['out_shape'] > last_filter_size if increases else
                         node.content['params']['out_shape'] < last_filter_size):
                     # print("Filter size must increase monotonically.")
-                    raise ValueError(f'{ERROR_PREFIX} filter size must increase monotonically.')
+                    raise ValueError(f'{ERROR_PREFIX} filter size must change monotonically.')
                 last_filter_size = node.content['params']['out_shape']
             for n in node.nodes_from:
                 dfs(n, last_filter_size)
@@ -122,6 +124,7 @@ def output_node_has_channels(output_channels):
             raise ValueError(f'{ERROR_PREFIX} output node must have {output_channels} channels.')
 
         return True
+    return rule
 
 
 def no_transposed_layers_before_conv(graph: NasGraph):

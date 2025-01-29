@@ -162,7 +162,7 @@ class NASTorchModel(torch.nn.Module):
     def __init__(self, **kwargs):
         super().__init__()
         self.model_layers = None
-        self.output_layer = None
+        # self.output_layer = None
 
         self._graph = None
 
@@ -173,7 +173,7 @@ class NASTorchModel(torch.nn.Module):
         self._graph = graph
         visited_nodes = set()
         visited_node_outputs = {}
-        out_shape = out_shape if out_shape > 2 else 1
+        # out_shape = out_shape if out_shape > 2 else 1
 
         def _init_layer(node: Union[GraphNode, NasNode]) -> torch.Tensor:
             if node.nodes_from:
@@ -222,23 +222,23 @@ class NASTorchModel(torch.nn.Module):
 
         # Use root node to extract output layer parameters (a dirty hack)
         # All nodes have this parameter in KAN case but only for the root they are applied
-        node_with_output_parameters = graph.get_input_node()
-        if "output_node_grid_size" in node_with_output_parameters.parameters:
-            # It's a parameters for KAN output node → mode is KAN
-            grid_size = node_with_output_parameters.parameters["output_node_grid_size"]
-            spline_order = node_with_output_parameters.parameters["output_node_spline_order"]
-            self.output_layer = KANLinear(
-                in_features=graph.root_node.content["dims"]["output_dim"],
-                out_features=out_shape,
-                grid_size=grid_size,
-                spline_order=spline_order
-            )
-        else:
-            self.output_layer = torch.nn.Linear(graph.root_node.content["dims"]["output_dim"], out_shape)
+        # node_with_output_parameters = graph.get_input_node()
+        # if "output_node_grid_size" in node_with_output_parameters.parameters:
+        #     # It's a parameters for KAN output node → mode is KAN
+        #     grid_size = node_with_output_parameters.parameters["output_node_grid_size"]
+        #     spline_order = node_with_output_parameters.parameters["output_node_spline_order"]
+        #     self.output_layer = KANLinear(
+        #         in_features=graph.root_node.content["dims"]["output_dim"],
+        #         out_features=out_shape,
+        #         grid_size=grid_size,
+        #         spline_order=spline_order
+        #     )
+        # else:
+        #     self.output_layer = torch.nn.Linear(graph.root_node.content["dims"]["output_dim"], out_shape)
 
         # Cache the total number of parameters to the flatten node of the graph:
-        flatten_node = self._graph.get_singleton_node_by_name('flatten')
-        flatten_node.content["total_model_parameter_count"] = count_parameters(self)
+        # flatten_node = self._graph.get_singleton_node_by_name('flatten')
+        # flatten_node.content["total_model_parameter_count"] = count_parameters(self)
 
         # Cache the total number of flops to the flatten node of the graph:
         # flop_stat = get_flops_obj_from_model(self, in_shape)
@@ -285,7 +285,8 @@ class NASTorchModel(torch.nn.Module):
 
         out = _forward_pass_one_layer_recursive(self._graph.root_node)
         del node_to_save
-        return self.output_layer(out)
+        # return self.output_layer(out)
+        return out
 
     def _one_epoch_train(self, train_data: DataLoader, optimizer, loss_fn, device):
         running_loss = 0
@@ -308,24 +309,21 @@ class NASTorchModel(torch.nn.Module):
         # if metrics_to_calc is None:
         #     metrics_to_calc = {"loss": loss_fn}
 
-        if metrics_to_calc is None:
-            metrics = {'val_loss': 0}
-        else:
-            metrics = {}
+        metrics = {'val_loss': 0}
 
         for batch_id, (features_batch, targets_batch) in enumerate(val_data):
             features_batch, targets_batch = features_batch.to(device), targets_batch.to(device)
             outputs = self.__call__(features_batch)
             major_outputs = torch.argmax(outputs, dim=-1)  # Softmax is omitted
             loss = loss_fn(outputs, targets_batch)
-            if metrics_to_calc is None:
-                metrics['val_loss'] += loss.detach().cpu().item()
-            if metrics_to_calc:
-                for metric_name, metric_func in metrics_to_calc.items():
-                    if metrics.get(f'val_{metric_name}') is None:
-                        metrics[f'val_{metric_name}'] = 0
-                    metrics[f'val_{metric_name}'] += metric_func(major_outputs.detach().cpu().numpy(),
-                                                                 torch.argmax(targets_batch, dim=-1).detach().cpu().numpy())
+            # if metrics_to_calc is None:
+            metrics['val_loss'] += loss.detach().cpu().item()
+            # if metrics_to_calc:
+            #     for metric_name, metric_func in metrics_to_calc.items():
+            #         if metrics.get(f'val_{metric_name}') is None:
+            #             metrics[f'val_{metric_name}'] = 0
+            #         metrics[f'val_{metric_name}'] += metric_func(major_outputs.detach().cpu().numpy(),
+            #                                                      torch.argmax(targets_batch, dim=-1).detach().cpu().numpy())
 
         metrics = {key: val / len(val_data) for key, val in metrics.items()}
         return metrics
@@ -372,11 +370,11 @@ class NASTorchModel(torch.nn.Module):
         self.eval()
         results = []
         targets_lst = []
-        activation = torch.nn.Softmax(-1)
+        # activation = torch.nn.Softmax(-1)
         with torch.no_grad():
             for features, targets in test_data:
                 features, targets = features.to(device), targets.to(device)
                 predictions = self.__call__(features)
-                results.extend(activation(predictions).detach().cpu().tolist())
-                targets_lst.extend(torch.argmax(targets, dim=-1).detach().cpu().tolist())
+                results.extend(predictions.detach())
+                targets_lst.extend(targets.detach())
         return np.array(results), np.array(targets_lst)

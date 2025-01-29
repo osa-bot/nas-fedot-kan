@@ -275,7 +275,8 @@ class KANConvRequirements(KANSplineRequirements):
 
 @dataclass
 class ModelRequirements:
-    input_data_shape: List[int]
+    input_shape: List[int]
+    output_shape: List[int]
 
     conv_requirements: ConvRequirements = None
     fc_requirements: BaseLayerRequirements = None
@@ -309,28 +310,28 @@ class ModelRequirements:
 
         # Regular convs can work with any dimensions:
         # self.conv_requirements.filter_size_factor = _get_image_channels_num(self.color_mode)
-        self.kan_conv_requirements.filter_size_factor = _get_image_channels_num(self.color_mode)
+        # self.kan_conv_requirements.filter_size_factor = _get_image_channels_num(self.color_mode)
 
         if self.epochs < 1:
             raise ValueError(f'{self.epochs} is unacceptable number of train epochs.')
-        if not all([side_size >= 3 for side_size in self.input_data_shape]):
-            raise ValueError(f'Specified image size {self.input_data_shape} is unacceptable.')
-        if not self.channels_num:
-            raise ValueError(f'{self.color_mode} if unacceptable')
-        if not self.primary:
-            self.primary = [LayersPoolEnum.conv2d]
-        if not self.secondary:
-            self.secondary = [LayersPoolEnum.dropout, LayersPoolEnum.linear,
-                              LayersPoolEnum.pooling2d, LayersPoolEnum.adaptive_pool2d]
+        # if not all([side_size >= 3 for side_size in self.input_data_shape]):
+        #     raise ValueError(f'Specified image size {self.input_data_shape} is unacceptable.')
+        # if not self.channels_num:
+        #     raise ValueError(f'{self.color_mode} if unacceptable')
+        # if not self.primary:
+        #     self.primary = [LayersPoolEnum.conv2d]
+        # if not self.secondary:
+        #     self.secondary = [LayersPoolEnum.dropout, LayersPoolEnum.linear,
+        #                       LayersPoolEnum.pooling2d, LayersPoolEnum.adaptive_pool2d]
 
-    @property
-    def channels_num(self) -> int:
-        color_mode = str.lower(self.color_mode)
-        return _get_image_channels_num(color_mode)
+    # @property
+    # def channels_num(self) -> int:
+    #     color_mode = str.lower(self.color_mode)
+    #     return _get_image_channels_num(color_mode)
 
-    @property
-    def input_shape(self) -> List[Union[int, int], Union[int, int], int]:
-        return [*self.input_data_shape, self.channels_num]
+    # @property
+    # def input_shape(self) -> List[Union[int, int], Union[int, int], int]:
+    #     return [*self.input_data_shape, self.channels_num]
 
     @property
     def has_skip_connection(self) -> bool:
@@ -349,7 +350,7 @@ class ModelRequirements:
             return True
         elif LayersPoolEnum.conv2d in self.primary:
             return False
-        raise ValueError('No linear layer in the primary list')
+        raise ValueError('No conv layer in the primary list')
 
 
 @dataclass

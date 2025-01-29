@@ -10,6 +10,8 @@ import torch.utils.data
 from golem.core.optimisers.opt_history_objects.opt_history import OptHistory
 from typing import NamedTuple, Type, Optional, Union
 
+from torch import nn
+
 project_root_path = pathlib.Path(__file__).parent.parent.parent.absolute()
 sys.path.append(str(project_root_path))
 sys.path.append(str(project_root_path / "cases/mnist"))
@@ -131,7 +133,7 @@ def build_ice_forcaster(save_path, sea_name, conv_is_kan=False, repetitions_for_
         _max_dropout_val=0.,
         activation_types=[ActivationTypesIdsEnum.relu],
 
-        filter_log_scale_n_steps=10,
+        filter_log_scale_n_steps=5,
     )
 
     kan_conv_requirements = nas_requirements.KANConvRequirements(
@@ -139,10 +141,11 @@ def build_ice_forcaster(save_path, sea_name, conv_is_kan=False, repetitions_for_
         pooling_prob=0.,
         kernel_size=[3],
 
-        filter_log_scale_n_steps=10,
+        filter_log_scale_n_steps=5,
     )
 
-    model_requirements = nas_requirements.ModelRequirements(input_data_shape=[image_h, image_w],
+    model_requirements = nas_requirements.ModelRequirements(input_shape=input_shape,
+                                                            output_shape=output_shape,
                                                             color_mode=None,
                                                             num_of_classes=None,
                                                             conv_requirements=conv_requirements,
@@ -177,7 +180,7 @@ def build_ice_forcaster(save_path, sea_name, conv_is_kan=False, repetitions_for_
     model_trainer = ModelConstructor(model_class=NASTorchModel, trainer=NeuralSearchModel,
                                      device=device,
                                      loss_function=torch.nn.L1Loss(), optimizer=AdamW,
-                                     metrics=[lambda *args: -accuracy_score(*args)])
+                                     metrics=None)
 
     def parameter_count_complexity_metric(graph: NasGraph):
         return compute_total_graph_parameters(graph, input_shape, output_shape)
@@ -211,7 +214,7 @@ def build_ice_forcaster(save_path, sea_name, conv_is_kan=False, repetitions_for_
     # builder = ResNetBuilder(model_requirements=requirements.model_requirements, model_type='resnet_18')
 
     builder = ConvGraphMaker(requirements=requirements.model_requirements, rules=validation_rules,
-                             max_generation_attempts=500)
+                             max_generation_attempts=5000)
 
     # builder = FixedGraphGenerator(graph=generate_kkan_from_paper())
 
@@ -269,25 +272,26 @@ def build_ice_forcaster(save_path, sea_name, conv_is_kan=False, repetitions_for_
             trainer.fit_model(final_train_dataloader, final_val_dataloader, epochs, timeout_seconds=60 * 20)
             predictions, targets = trainer.predict(final_test_dataloader)
 
-            loss = log_loss(targets, predictions)
-            roc = roc_auc_score(targets, predictions, multi_class='ovo')
-            major_predictions = np.argmax(predictions, axis=-1)
-            f1 = f1_score(targets, major_predictions, average='weighted')
-            accuracy = accuracy_score(targets, major_predictions)
+            # loss = log_loss(targets, predictions)
+            # roc = roc_auc_score(targets, predictions, multi_class='ovo')
+            # major_predictions = np.argmax(predictions, axis=-1)
+            # f1 = f1_score(targets, major_predictions, average='weighted')
+            # accuracy = accuracy_score(targets, major_predictions)
+
+            # Uniform across batch
+            l1_loss = nn.L1Loss(predictions, targets).cpu().detach().numpy()
 
             print(f"=== Trained final choice {final_choice_i + 1}/{len(final_choices)},"
                   f"repetition {repetition + 1}/{repetitions_for_final_choices}")
 
-            print(f'Composed ROC AUC of {final_choice.uid} is {round(roc, 3)}')
-            print(f'Composed LOG LOSS of {final_choice.uid} is {round(loss, 3)}')
-            print(f'Composed F1 of {final_choice.uid} is {round(f1, 3)}')
-            print(f'Composed accuracy of {final_choice.uid} is {round(accuracy, 3)}')
+            # print(f'Composed ROC AUC of {final_choice.uid} is {round(roc, 3)}')
+            # print(f'Composed LOG LOSS of {final_choice.uid} is {round(loss, 3)}')
+            # print(f'Composed F1 of {final_choice.uid} is {round(f1, 3)}')
+            # print(f'Composed accuracy of {final_choice.uid} is {round(accuracy, 3)}')
+            print(f'Composed L1 loss of {final_choice.uid} is {round(l1_loss, 3)}')
 
             repetition_results = {
-                'roc_auc': roc,
-                'log_loss': loss,
-                'f1': f1,
-                'accuracy': accuracy
+                'l1': l1_loss
             }
             if final_choice.uid in final_results:
                 final_results[final_choice.uid].append(repetition_results)
@@ -297,10 +301,6 @@ def build_ice_forcaster(save_path, sea_name, conv_is_kan=False, repetitions_for_
             # Save json:
             with open(f'{save_path}/final_results.json', 'w') as f:
                 json.dump(final_results, f, indent=4)
-
-
-def supported_linear_conv_configurations():
-    return [(False, False), (True, True), (True, False)]
 
 
 if __name__ == '__main__':
