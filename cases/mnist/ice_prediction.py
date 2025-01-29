@@ -84,11 +84,11 @@ def build_ice_forcaster(save_path, sea_name, conv_is_kan=False, repetitions_for_
                         history_path_instead_of_evolution=None):
     visualize = False
     batch_size = 16
-    epochs = 50
-    optimization_epochs = 3
-    num_of_generations = 2
-    initial_population_size = 1
-    max_population_size = 1
+    epochs = 25
+    optimization_epochs = 12
+    num_of_generations = 4
+    initial_population_size = 5
+    max_population_size = 5
 
     set_root(project_root())
 
@@ -108,13 +108,13 @@ def build_ice_forcaster(save_path, sea_name, conv_is_kan=False, repetitions_for_
 
     if conv_is_kan:
         conv_layers_pool = [LayersPoolEnum.kan_conv2d, ]
-        min_conv_layers = 4
+        min_conv_layers = 2
         max_conv_layers = 4
     else:
         conv_layers_pool = [LayersPoolEnum.conv2d, ]
 
-        min_conv_layers = 10
-        max_conv_layers = 10
+        min_conv_layers = 2
+        max_conv_layers = 8
 
     mutations = [combined_mutation(single_add_mutation, single_drop_mutation),
                  combined_mutation(single_add_mutation, single_add_mutation),
