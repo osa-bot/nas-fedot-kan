@@ -83,12 +83,12 @@ def combined_mutation(m1, m2):
 def build_ice_forcaster(save_path, sea_name, conv_is_kan=False, repetitions_for_final_choices=1,
                         history_path_instead_of_evolution=None):
     visualize = False
-    batch_size = 16
-    epochs = 35
-    optimization_epochs = 20
-    num_of_generations = 4
-    initial_population_size = 5
-    max_population_size = 5
+    batch_size = 1
+    epochs = 30
+    optimization_epochs = 0
+    num_of_generations = 1
+    initial_population_size = 1
+    max_population_size = 1
 
     filter_scale_steps = 10
 
@@ -110,8 +110,8 @@ def build_ice_forcaster(save_path, sea_name, conv_is_kan=False, repetitions_for_
 
     if conv_is_kan:
         conv_layers_pool = [LayersPoolEnum.kan_conv2d, ]
-        min_conv_layers = 2
-        max_conv_layers = 6
+        min_conv_layers = 4
+        max_conv_layers = 4
     else:
         conv_layers_pool = [LayersPoolEnum.conv2d, ]
 
@@ -317,5 +317,5 @@ if __name__ == '__main__':
         print(f"Save path: {path}")
         build_ice_forcaster(path, sea_name="laptev", conv_is_kan=is_kan,
                             # history_path_instead_of_evolution="./_results/_ice_cnn_laptev_2025-01-29_19-49-49/history.json",
-                            repetitions_for_final_choices=10
+                            repetitions_for_final_choices=3
                             )
