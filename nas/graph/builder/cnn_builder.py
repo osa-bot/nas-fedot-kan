@@ -89,8 +89,8 @@ class ConvGraphMaker(GraphGenerator):
             graph_nodes.append(conv_layer)
         return graph_nodes
 
-    def _add_node(self, node_to_add: LayersPoolEnum, parent_node: List[NasNode], node_name=None):
-        node_params = NasNodeFactory(self.requirements).get_node_params(node_to_add)
+    def _add_node(self, node_to_add: LayersPoolEnum, parent_node: List[NasNode], node_name=None, is_transposed=False):
+        node_params = NasNodeFactory(self.requirements).get_node_params(node_to_add, is_transposed=is_transposed)
         node = NasNode(content={'name': node_to_add.value, 'params': node_params}, nodes_from=parent_node)
         return node
 
@@ -106,8 +106,8 @@ class ConvGraphMaker(GraphGenerator):
             graph = NasGraph()
             parent_node = None
             graph_nodes = self.initial_struct if self.initial_struct else generation_function()
-            for node in graph_nodes:
-                node = self._add_node(node, parent_node)
+            for i, node in enumerate(graph_nodes):
+                node = self._add_node(node, parent_node, is_transposed=i >= len(graph_nodes) // 2)
                 parent_node = [node]
                 graph.add_node(node)
             if self.check_generated_graph(graph):

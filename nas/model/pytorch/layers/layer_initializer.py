@@ -14,7 +14,9 @@ def conv2d(node: NasNode, **inputs_dict):
     kernel_size = node.parameters.get('kernel_size')
     stride = node.parameters.get('stride', 1)
     _padding = node.parameters.get('padding')
-    return nn.Conv2d(input_dim, out_shape, kernel_size, stride, padding='same')
+    return nn.Conv2d(input_dim, out_shape, kernel_size, stride, padding=0) if not node.parameters["is_transposed"] else \
+        nn.ConvTranspose2d(input_dim, out_shape, kernel_size, stride, padding=0, output_padding=0)
+
 
 
 def kan_conv2d(node: NasNode, **inputs_dict):
@@ -31,7 +33,8 @@ def kan_conv2d(node: NasNode, **inputs_dict):
     # padding = node.parameters.get('padding')
     # if isinstance(padding, Sequence):
     #     padding = padding[0]
-    padding = kernel_size // 2
+
+    # padding = kernel_size // 2
 
     # Spline stuff:
     grid_size = node.parameters.get('grid_size')
@@ -42,10 +45,12 @@ def kan_conv2d(node: NasNode, **inputs_dict):
         out_channels=out_shape,
         kernel_size=(kernel_size, kernel_size),
         stride=(1, 1),
-        padding=(padding, padding),
+        padding=(0, 0),  # doesn't count for is_transposed case
 
         grid_size=grid_size,
-        spline_order=spline_order
+        spline_order=spline_order,
+
+        transposed=node.parameters.get('is_transposed')
     )
 
 
