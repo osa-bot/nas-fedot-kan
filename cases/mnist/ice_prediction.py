@@ -84,9 +84,9 @@ def build_ice_forcaster(save_path, sea_name, conv_is_kan=False, repetitions_for_
                         history_path_instead_of_evolution=None):
     visualize = False
     batch_size = 16
-    epochs = 3
-    optimization_epochs = 3
-    num_of_generations = 2
+    epochs = 10
+    optimization_epochs = 5
+    num_of_generations = 3
     initial_population_size = 3
     max_population_size = 3
 
