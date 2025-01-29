@@ -85,7 +85,7 @@ def build_ice_forcaster(save_path, sea_name, conv_is_kan=False, repetitions_for_
     visualize = False
     batch_size = 1
     epochs = 10
-    optimization_epochs = 3
+    optimization_epochs = 10
     num_of_generations = 3
     initial_population_size = 1
     max_population_size = 2
@@ -108,8 +108,8 @@ def build_ice_forcaster(save_path, sea_name, conv_is_kan=False, repetitions_for_
 
     if conv_is_kan:
         conv_layers_pool = [LayersPoolEnum.kan_conv2d, ]
-        min_conv_layers = 8
-        max_conv_layers = 8
+        min_conv_layers = 6
+        max_conv_layers = 6
     else:
         conv_layers_pool = [LayersPoolEnum.conv2d, ]
 
