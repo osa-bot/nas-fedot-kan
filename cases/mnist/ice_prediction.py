@@ -83,7 +83,7 @@ def combined_mutation(m1, m2):
 def build_ice_forcaster(save_path, sea_name, conv_is_kan=False, repetitions_for_final_choices=1,
                         history_path_instead_of_evolution=None):
     visualize = False
-    batch_size = 4
+    batch_size = 2
     epochs = 10
     optimization_epochs = 3
     num_of_generations = 3
@@ -159,7 +159,6 @@ def build_ice_forcaster(save_path, sea_name, conv_is_kan=False, repetitions_for_
                                                             epochs=epochs,
                                                             batch_size=batch_size,
                                                             min_nn_depth=-100000000001,
-                                                            # Fc layers including last, output layer
                                                             max_nn_depth=-10000000000,
                                                             min_num_of_conv_layers=min_conv_layers,
                                                             max_num_of_conv_layers=max_conv_layers)
