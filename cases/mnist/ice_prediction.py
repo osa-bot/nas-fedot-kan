@@ -120,7 +120,7 @@ def build_ice_forcaster(save_path, sea_name, conv_is_kan=False, repetitions_for_
                  MutationTypesEnum.single_change]
 
     conv_requirements = nas_requirements.ConvRequirements(
-        min_number_of_neurons=16, max_number_of_neurons=64,
+        min_number_of_neurons=output_channels, max_number_of_neurons=input_channels,
         conv_strides=[1],
         pool_size=[], pool_strides=[],
         supplementary_pooling_prob=0.,
@@ -130,12 +130,16 @@ def build_ice_forcaster(save_path, sea_name, conv_is_kan=False, repetitions_for_
         _dropout_prob=0.,
         _max_dropout_val=0.,
         activation_types=[ActivationTypesIdsEnum.relu],
+
+        filter_log_scale_n_steps=10,
     )
 
     kan_conv_requirements = nas_requirements.KANConvRequirements(
-        min_number_of_neurons=2, max_number_of_neurons=24,
+        min_number_of_neurons=output_channels, max_number_of_neurons=input_channels,
         pooling_prob=0.,
-        kernel_size=[3]
+        kernel_size=[3],
+
+        filter_log_scale_n_steps=10,
     )
 
     model_requirements = nas_requirements.ModelRequirements(input_data_shape=[image_h, image_w],

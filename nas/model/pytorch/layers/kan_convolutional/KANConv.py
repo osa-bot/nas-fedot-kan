@@ -5,24 +5,24 @@ from nas.model.pytorch.layers.kan_convolutional import convolution
 from nas.model.pytorch.layers.kan_convolutional.KANLinear import KANLinear
 
 
-#Script que contiene la implementación del kernel con funciones de activación.
+# Script que contiene la implementación del kernel con funciones de activación.
 class KAN_Convolutional_Layer(torch.nn.Module):
     def __init__(
             self,
             n_convs: int = 1,
-            kernel_size: tuple = (2,2),
-            stride: tuple = (1,1),
-            padding: tuple = (0,0),
-            dilation: tuple = (1,1),
+            kernel_size: tuple = (2, 2),
+            stride: tuple = (1, 1),
+            padding: tuple = (0, 0),
+            dilation: tuple = (1, 1),
             grid_size: int = 5,
-            spline_order:int = 3,
-            scale_noise:float = 0.1,
+            spline_order: int = 3,
+            scale_noise: float = 0.1,
             scale_base: float = 1.0,
             scale_spline: float = 1.0,
             base_activation=torch.nn.SiLU,
             grid_eps: float = 0.02,
             grid_range: tuple = [-1, 1],
-        ):
+    ):
         """
         Kan Convolutional Layer with multiple convolutions
         
@@ -42,7 +42,6 @@ class KAN_Convolutional_Layer(torch.nn.Module):
             grid_range (tuple): Range of the grid
         """
 
-
         super(KAN_Convolutional_Layer, self).__init__()
         self.grid_size = grid_size
         self.spline_order = spline_order
@@ -53,15 +52,14 @@ class KAN_Convolutional_Layer(torch.nn.Module):
         self.n_convs = n_convs
         self.stride = stride
 
-
         # Create n_convs KAN_Convolution objects
         for _ in range(n_convs):
             self.convs.append(
                 KAN_Convolution(
-                    kernel_size= kernel_size,
-                    stride = stride,
+                    kernel_size=kernel_size,
+                    stride=stride,
                     padding=padding,
-                    dilation = dilation,
+                    dilation=dilation,
                     grid_size=grid_size,
                     spline_order=spline_order,
                     scale_noise=scale_noise,
@@ -79,20 +77,21 @@ class KAN_Convolutional_Layer(torch.nn.Module):
 
     def forward(self, x: torch.Tensor, update_grid=False):
         # If there are multiple convolutions, apply them all
-        if self.n_convs>1:
-            return convolution.multiple_convs_kan_conv2d(x, self.convs,self.kernel_size[0],self.stride,self.dilation,self.padding,self.device)
-        
+        if self.n_convs > 1:
+            return convolution.multiple_convs_kan_conv2d(x, self.convs, self.kernel_size[0], self.stride, self.dilation,
+                                                         self.padding, self.device)
+
         # If there is only one convolution, apply it
         return self.convs[0].forward(x)
-        
+
 
 class KAN_Convolution(torch.nn.Module):
     def __init__(
             self,
-            kernel_size: tuple = (2,2),
-            stride: tuple = (1,1),
-            padding: tuple = (0,0),
-            dilation: tuple = (1,1),
+            kernel_size: tuple = (2, 2),
+            stride: tuple = (1, 1),
+            padding: tuple = (0, 0),
+            dilation: tuple = (1, 1),
             grid_size: int = 5,
             spline_order: int = 3,
             scale_noise: float = 0.1,
@@ -101,7 +100,7 @@ class KAN_Convolution(torch.nn.Module):
             base_activation=torch.nn.SiLU,
             grid_eps: float = 0.02,
             grid_range: tuple = [-1, 1],
-        ):
+    ):
         """
         Args
         """
@@ -113,8 +112,8 @@ class KAN_Convolution(torch.nn.Module):
         self.padding = padding
         self.dilation = dilation
         self.conv = KANLinear(
-            in_features = math.prod(kernel_size),
-            out_features = 1,
+            in_features=math.prod(kernel_size),
+            out_features=1,
             grid_size=grid_size,
             spline_order=spline_order,
             scale_noise=scale_noise,
@@ -130,10 +129,11 @@ class KAN_Convolution(torch.nn.Module):
         return next(self.parameters()).device
 
     def forward(self, x: torch.Tensor, update_grid=False):
-        return convolution.kan_conv2d(x, self.conv,self.kernel_size[0],self.stride,self.dilation,self.padding,self.device)
+        return convolution.kan_conv2d(x, self.conv, self.kernel_size[0], self.stride, self.dilation, self.padding,
+                                      self.device)
 
     def regularization_loss(self, regularize_activation=1.0, regularize_entropy=1.0):
-        return sum( layer.regularization_loss(regularize_activation, regularize_entropy) for layer in self.layers)
+        return sum(layer.regularization_loss(regularize_activation, regularize_entropy) for layer in self.layers)
 
 
 class KAN_CrossConvolution(torch.nn.Module):
@@ -153,6 +153,7 @@ class KAN_CrossConvolution(torch.nn.Module):
             base_activation=torch.nn.SiLU,
             grid_eps: float = 0.02,
             grid_range: tuple = [-1, 1],
+            transposed: bool = False
     ):
         """
         Kan Convolutional Layer with multiple convolutions
@@ -184,6 +185,7 @@ class KAN_CrossConvolution(torch.nn.Module):
         self.in_channels = in_channels
         self.out_channels = out_channels
         self.stride = stride
+        self.transposed = transposed
 
         self.conv = KANLinear(
             in_features=math.prod(kernel_size) * in_channels,
@@ -205,4 +207,6 @@ class KAN_CrossConvolution(torch.nn.Module):
     def forward(self, x: torch.Tensor, update_grid=False):
         return convolution.deep_conv_kan_conv2d(x, self,
                                                 self.kernel_size[0], self.stride, self.dilation,
-                                                self.padding, self.device)
+                                                self.padding,
+                                                self.device) if not self.transposed else convolution.transposed_kan_conv2d(
+            x, self, self.kernel_size[0], self.device)

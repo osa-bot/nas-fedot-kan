@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import copy
+import math
 from dataclasses import dataclass, field
 from math import log2
 from typing import List, Optional, Union, Tuple, Collection
@@ -36,6 +37,28 @@ def get_nearest_multiple_of_power_of_2(number: int, factor: int) -> int:
 
 def get_list_of_multiples_of_power_of_2(min_value: int, max_value: int, factor: int) -> List[int]:
     return [factor * n for n in get_list_of_power_of_2(min_value // factor, max_value // factor)]
+
+
+def get_log_scale_between_with_steps(min_value: int, max_value: int, n_steps: int):
+    factor = (max_value / min_value) ** (1 / n_steps)
+    return get_log_scale_between(min_value, max_value, factor)
+
+
+def get_log_scale_between(min_value: int, max_value: int, factor: float):
+    assert factor > 1
+    res = [min_value]
+
+    def add_element(e):
+        if len(res) == 0 or res[-1] != e:
+            res.append(e)
+
+    v = min_value
+    while v <= max_value:
+        res.append(round(v))
+        v *= factor
+
+    add_element(max_value)
+    return res
 
 
 def load_default_requirements() -> NNComposerRequirements:
@@ -120,6 +143,8 @@ class ConvRequirements(BaseLayerRequirements):
 
     supplementary_pooling_prob: float = .5  # Nobody knows which order of magnitude this should be (or pretends so) → it's set to .5
 
+    filter_log_scale_n_steps: int = None
+
     def __post_init__(self):
         if not self.dilation_rate:
             self.dilation_rate = [1]
@@ -141,8 +166,8 @@ class ConvRequirements(BaseLayerRequirements):
 
     @property
     def neurons_num(self) -> List[int]:
-        return get_list_of_multiples_of_power_of_2(self.min_number_of_neurons, self.max_number_of_neurons,
-                                                   self.filter_size_factor)
+        return get_log_scale_between_with_steps(self.min_number_of_neurons, self.max_number_of_neurons,
+                                                self.filter_log_scale_n_steps)
 
     def force_output_shape(self, output_shape: int) -> ConvRequirements:
         self.max_number_of_neurons = output_shape
@@ -232,7 +257,7 @@ class KANConvRequirements(KANSplineRequirements):
     # Padding would be computed automatically form kernel size to maintain the feature map size:
     # padding: List[int] = field(default_factory=lambda: [0, 1])
 
-    filter_size_factor: int = 3
+    filter_log_scale_n_steps: int = None
 
     def __post_init__(self):
         if self.max_number_of_neurons < self.min_number_of_neurons:
@@ -245,8 +270,7 @@ class KANConvRequirements(KANSplineRequirements):
 
     @property
     def neurons_num(self) -> List[int]:
-        return get_list_of_multiples_of_power_of_2(self.min_number_of_neurons, self.max_number_of_neurons,
-                                                   self.filter_size_factor)
+        return get_log_scale_between_with_steps(self.min_number_of_neurons, self.max_number_of_neurons, self.filter_log_scale_n_steps)
 
 
 @dataclass
