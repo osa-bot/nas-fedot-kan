@@ -61,11 +61,13 @@ def model_has_dim_mismatch(input_shape: list, output_shape: list):
         try:
             with torch.no_grad():
                 m = NeuralSearchModel(NASTorchModel).compile_model(graph, input_shape, output_shape).model
-                m.to('cuda')
+                device = 'cuda'
+                m.to(device)
                 try:
                     batch_size = 1
-                    res = m.forward(
-                        torch.rand([batch_size, *input_shape[::-1]], device=m.parameters().__next__().device))
+                    with torch.autocast(device_type=device, dtype=torch.float16):
+                        res = m.forward(
+                            torch.rand([batch_size, *input_shape[::-1]], device=m.parameters().__next__().device))
                     if list(res.shape)[1:] != output_shape[::-1]:
                         print("Output shape mismatch!")
                         raise ValueError(f'{ERROR_PREFIX} graph has incorrect output shape.')
