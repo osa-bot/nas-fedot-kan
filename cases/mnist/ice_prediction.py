@@ -309,7 +309,7 @@ def build_ice_forcaster(save_path, sea_name, conv_is_kan=False, repetitions_for_
 
 
 if __name__ == '__main__':
-    is_kan = False
+    is_kan = True
     for sea_name in [
         "laptev",
     ]:
