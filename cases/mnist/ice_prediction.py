@@ -90,6 +90,8 @@ def build_ice_forcaster(save_path, sea_name, conv_is_kan=False, repetitions_for_
     initial_population_size = 5
     max_population_size = 5
 
+    filter_scale_steps = 10
+
     set_root(project_root())
 
     task = Task(TaskTypesEnum.classification)
@@ -135,7 +137,7 @@ def build_ice_forcaster(save_path, sea_name, conv_is_kan=False, repetitions_for_
         _max_dropout_val=0.,
         activation_types=[ActivationTypesIdsEnum.relu],
 
-        filter_log_scale_n_steps=5,
+        filter_log_scale_n_steps=filter_scale_steps,
     )
 
     kan_conv_requirements = nas_requirements.KANConvRequirements(
@@ -143,7 +145,7 @@ def build_ice_forcaster(save_path, sea_name, conv_is_kan=False, repetitions_for_
         pooling_prob=0.,
         kernel_size=[3],
 
-        filter_log_scale_n_steps=5,
+        filter_log_scale_n_steps=filter_scale_steps,
     )
 
     model_requirements = nas_requirements.ModelRequirements(input_shape=input_shape,
