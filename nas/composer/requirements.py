@@ -368,8 +368,8 @@ class NNComposerRequirements(PipelineComposerRequirements):
         self.mutation_strength = MutationStrengthEnum.strong
         if not 0 < self.split_ratio < 1:
             raise ValueError(f'{self.split_ratio} is unacceptable.')
-        if self.opt_epochs < 1:
-            raise ValueError(f'{self.opt_epochs} is unacceptable number of optimization epochs.')
+        # if self.opt_epochs < 1:
+        #     raise ValueError(f'{self.opt_epochs} is unacceptable number of optimization epochs.')
 
     def set_model_requirements(self, model_requirements: ModelRequirements) -> NNComposerRequirements:
         self.model_requirements = model_requirements
