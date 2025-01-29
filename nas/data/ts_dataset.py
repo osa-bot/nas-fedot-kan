@@ -1,7 +1,11 @@
 import os
 
 import numpy as np
-from torchcnnbuilder.preprocess.time_series import multi_output_tensor
+
+from nas.data.time_series_preprocessing import multi_output_tensor
+
+
+# from torchcnnbuilder.preprocess.time_series import multi_output_tensor
 
 
 def create_test_train_sea_dataset(root, train_size=0.8):
