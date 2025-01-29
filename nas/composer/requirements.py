@@ -339,11 +339,11 @@ class ModelRequirements:
 
     @property
     def max_depth(self):
-        return self.max_nn_depth + self.max_num_of_conv_layers
+        return self.max_num_of_conv_layers
 
     @property
     def min_depth(self):
-        return self.min_nn_depth + self.min_num_of_conv_layers
+        return self.min_num_of_conv_layers
 
     def conv_is_kan(self):
         if LayersPoolEnum.kan_conv2d in self.primary:

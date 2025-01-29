@@ -58,14 +58,17 @@ def model_has_no_conv_layers(graph: NasGraph):
 
 def model_has_dim_mismatch(input_shape: list, output_shape: list):
     def validate(graph: NasGraph):
-        m = NeuralSearchModel(NASTorchModel).compile_model(graph, input_shape, output_shape).model
-        m.forward(torch.rand([2, *input_shape[::-1]], device=m.parameters().__next__().device))
         try:
             with torch.no_grad():
                 m = NeuralSearchModel(NASTorchModel).compile_model(graph, input_shape, output_shape).model
                 m.to('cuda')
                 try:
-                    m.forward(torch.rand([2, *input_shape[::-1]], device=m.parameters().__next__().device))
+                    batch_size = 2
+                    res = m.forward(
+                        torch.rand([batch_size, *input_shape[::-1]], device=m.parameters().__next__().device))
+                    if list(res.shape)[1:] != output_shape[::-1]:
+                        print("Output shape mismatch!")
+                        raise ValueError(f'{ERROR_PREFIX} graph has incorrect output shape.')
                 except IndexError:
                     raise ValueError(f'{ERROR_PREFIX} graph has dimension conflict.')
         except Exception as e:
@@ -124,6 +127,7 @@ def output_node_has_channels(output_channels):
             raise ValueError(f'{ERROR_PREFIX} output node must have {output_channels} channels.')
 
         return True
+
     return rule
 
 
@@ -134,13 +138,30 @@ def no_transposed_layers_before_conv(graph: NasGraph):
     """
 
     def dfs(node: LinkedGraphNode, encountered_conv: bool = False):
-        if not node.content['is_transposed']:
+        if not node.parameters['is_transposed']:
             encountered_conv = True
-        if encountered_conv and node.content['is_transposed']:
+        if encountered_conv and node.parameters['is_transposed']:
             print("Conv after transposed")
             raise ValueError(f'{ERROR_PREFIX} conv layer must not be after transposed layer.')
         for n in node.nodes_from:
             dfs(n, encountered_conv)
+
+    dfs(graph.root_node)
+    return True
+
+
+def right_output_size(graph: NasGraph):
+    """
+    Performs DFS starting from root (sink) node and checks that the size is right along all paths.
+    """
+
+    def dfs(node: LinkedGraphNode, size_delta_until_finish: int = 0):
+        size_delta_until_finish += (node.parameters["kernel_size"] - 1) * (1 if node.parameters['is_transposed'] else -1)
+        if not node.nodes_from and size_delta_until_finish != 0:
+            print("Bad size delta")
+            raise ValueError(f'{ERROR_PREFIX} Side size delta must be 0 along the network')
+        for n in node.nodes_from:
+            dfs(n, size_delta_until_finish)
 
     dfs(graph.root_node)
     return True

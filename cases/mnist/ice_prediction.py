@@ -84,11 +84,11 @@ def build_ice_forcaster(save_path, sea_name, conv_is_kan=False, repetitions_for_
                         history_path_instead_of_evolution=None):
     visualize = False
     batch_size = 16
-    epochs = 20
-    optimization_epochs = 20
-    num_of_generations = 7
-    initial_population_size = 8
-    max_population_size = 8
+    epochs = 3
+    optimization_epochs = 1
+    num_of_generations = 5
+    initial_population_size = 3
+    max_population_size = 3
 
     set_root(project_root())
 
@@ -101,8 +101,8 @@ def build_ice_forcaster(save_path, sea_name, conv_is_kan=False, repetitions_for_
     print(dataset_train.tensors[0].shape)
     _, input_channels, image_h, image_w = dataset_train.tensors[0].shape
     _, output_channels, _, _ = dataset_train.tensors[1].shape
-    input_shape = [image_h, image_w, input_channels]
-    output_shape = [image_h, image_w, output_channels]
+    input_shape = [image_w, image_h, input_channels]
+    output_shape = [image_w, image_h, output_channels]
 
     if conv_is_kan:
         conv_layers_pool = [LayersPoolEnum.kan_conv2d, ]
@@ -194,6 +194,8 @@ def build_ice_forcaster(save_path, sea_name, conv_is_kan=False, repetitions_for_
         has_no_cycle,
 
         filter_size_changes_monotonically(increases=False),
+        right_output_size,
+        no_transposed_layers_before_conv,
 
         model_has_dim_mismatch(input_shape, output_shape),
     ]
@@ -279,7 +281,7 @@ def build_ice_forcaster(save_path, sea_name, conv_is_kan=False, repetitions_for_
             # accuracy = accuracy_score(targets, major_predictions)
 
             # Uniform across batch
-            l1_loss = nn.L1Loss(predictions, targets).cpu().detach().numpy()
+            l1_loss = nn.L1Loss()(predictions, targets).cpu().detach().numpy()
 
             print(f"=== Trained final choice {final_choice_i + 1}/{len(final_choices)},"
                   f"repetition {repetition + 1}/{repetitions_for_final_choices}")
