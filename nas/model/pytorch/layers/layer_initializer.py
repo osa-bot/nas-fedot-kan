@@ -18,7 +18,6 @@ def conv2d(node: NasNode, **inputs_dict):
         nn.ConvTranspose2d(input_dim, out_shape, kernel_size, stride, padding=0, output_padding=0)
 
 
-
 def kan_conv2d(node: NasNode, **inputs_dict):
     input_dim = inputs_dict.get('input_dim')
     out_shape = node.parameters.get('out_shape')

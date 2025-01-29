@@ -89,7 +89,11 @@ class NasNodeFactory:
             is_transposed = random.choice([True, False])
 
         if requirements is not None:
-            out_shape = random.choice(requirements.conv_requirements.neurons_num)
+            if kwargs.get('out_shape') is not None:
+                out_shape = kwargs.get('out_shape')
+            else:
+                out_shape = random.choice(requirements.conv_requirements.neurons_num)
+
             kernel_size = random.choice(requirements.conv_requirements.kernel_size)
             activation = random.choice(requirements.conv_requirements.activation_types).value
             stride = random.choice(requirements.conv_requirements.conv_strides)
@@ -131,7 +135,11 @@ class NasNodeFactory:
             is_transposed = random.choice([True, False])
 
         if requirements is not None:
-            out_shape = random.choice(requirements.kan_conv_requirements.neurons_num)
+            if kwargs.get('out_shape') is not None:
+                out_shape = kwargs.get('out_shape')
+            else:
+                out_shape = random.choice(requirements.kan_conv_requirements.neurons_num)
+
             kernel_size = random.choice(requirements.kan_conv_requirements.kernel_size)
         else:
             out_shape = kwargs.get('out_shape')

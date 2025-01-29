@@ -344,7 +344,7 @@ class NASTorchModel(torch.nn.Module):
         self.set_device(device)
         metrics_to_val = kwargs.get('metrics')
         metrics = dict()
-        optim = optimizer(self.parameters(), lr=kwargs.get('lr', 1e-3))
+        optim = optimizer(self.parameters(), lr=1e-4)  # kwargs.get('lr', 1e-3)
         pbar = tqdm.trange(epochs, desc='Fitting graph', leave=False, position=0)
         start_time = timeit.default_timer()
         for epoch in pbar:

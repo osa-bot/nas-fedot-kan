@@ -104,8 +104,8 @@ def build_ice_forcaster(save_path, sea_name, conv_is_kan=False, repetitions_for_
 
     if conv_is_kan:
         conv_layers_pool = [LayersPoolEnum.kan_conv2d, ]
-        min_conv_layers = 4
-        max_conv_layers = 8
+        min_conv_layers = 2
+        max_conv_layers = 6
     else:
         conv_layers_pool = [LayersPoolEnum.conv2d, ]
 
@@ -183,12 +183,14 @@ def build_ice_forcaster(save_path, sea_name, conv_is_kan=False, repetitions_for_
         return compute_total_graph_parameters(graph, input_shape, output_shape)
 
     validation_rules = [
-        model_has_several_starts, model_has_no_conv_layers, model_has_wrong_number_of_flatten_layers,
-        model_has_several_roots,
-        has_no_cycle, has_no_self_cycled_nodes, skip_has_no_pools,
+        only_conv_layers,
 
-        filter_size_increases_monotonically,
-        no_linear_layers_before_flatten,
+        model_has_several_starts, model_has_no_conv_layers, model_has_several_roots,
+        output_node_has_channels(output_channels),
+        has_no_self_cycled_nodes,
+        has_no_cycle,
+
+        filter_size_changes_monotonically(increases=False),
 
         model_has_dim_mismatch(input_shape, output_shape),
     ]

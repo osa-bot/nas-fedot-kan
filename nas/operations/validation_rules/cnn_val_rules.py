@@ -71,6 +71,7 @@ def model_has_dim_mismatch(input_shape: list, output_shape: list):
             # traceback.print_exc()
             raise ValueError(f'{ERROR_PREFIX} graph has dimension conflict.')
         return True
+
     return validate
 
 
@@ -82,21 +83,61 @@ def skip_has_no_pools(graph: NasGraph):
     return True
 
 
-def filter_size_increases_monotonically(graph: NasGraph):
+def only_conv_layers(graph: NasGraph):
+    for n in graph.nodes:
+        if 'conv' not in n.content['name']:
+            raise ValueError(f'{ERROR_PREFIX} only conv layers are allowed.')
+    return True
+
+
+def filter_size_changes_monotonically(increases: bool = True):
+    def rule(graph: NasGraph):
+        """
+        Performs DFS starting from root (sink) node back to the source node while
+        maintaining last filter size of the conv layers on the path
+        thereby ensuring that filter size increases (non-strictly) monotonically.
+        """
+
+        def dfs(node: LinkedGraphNode, last_filter_size: int = None):
+            if 'conv' in node.content['name']:
+                if last_filter_size is not None and (
+                        node.content['params']['out_shape'] > last_filter_size if increases else
+                        node.content['params']['out_shape'] < last_filter_size):
+                    # print("Filter size must increase monotonically.")
+                    raise ValueError(f'{ERROR_PREFIX} filter size must increase monotonically.')
+                last_filter_size = node.content['params']['out_shape']
+            for n in node.nodes_from:
+                dfs(n, last_filter_size)
+
+        dfs(graph.root_node)
+        return True
+
+    return rule
+
+
+def output_node_has_channels(output_channels):
+    def rule(graph: NasGraph):
+        output_node = graph.root_node
+        if output_node.content['params']['out_shape'] != output_channels:
+            raise ValueError(f'{ERROR_PREFIX} output node must have {output_channels} channels.')
+
+        return True
+
+
+def no_transposed_layers_before_conv(graph: NasGraph):
     """
-    Performs DFS starting from root (sink) node back to the source node while
-    maintaining last filter size of the conv layers on the path
-    thereby ensuring that filter size increases (non-strictly) monotonically.
+    Performs DFS starting from root (sink) node and starts checking after conv layers
+    thereby checking if there are transposed layers in the conv segment.
     """
 
-    def dfs(node: LinkedGraphNode, last_filter_size: int = None):
-        if 'conv' in node.content['name']:
-            if last_filter_size is not None and node.content['params']['out_shape'] > last_filter_size:
-                # print("Filter size must increase monotonically.")
-                raise ValueError(f'{ERROR_PREFIX} filter size must increase monotonically.')
-            last_filter_size = node.content['params']['out_shape']
+    def dfs(node: LinkedGraphNode, encountered_conv: bool = False):
+        if not node.content['is_transposed']:
+            encountered_conv = True
+        if encountered_conv and node.content['is_transposed']:
+            print("Conv after transposed")
+            raise ValueError(f'{ERROR_PREFIX} conv layer must not be after transposed layer.')
         for n in node.nodes_from:
-            dfs(n, last_filter_size)
+            dfs(n, encountered_conv)
 
     dfs(graph.root_node)
     return True
