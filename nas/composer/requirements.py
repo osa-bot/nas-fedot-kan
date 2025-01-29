@@ -312,8 +312,8 @@ class ModelRequirements:
         # self.conv_requirements.filter_size_factor = _get_image_channels_num(self.color_mode)
         # self.kan_conv_requirements.filter_size_factor = _get_image_channels_num(self.color_mode)
 
-        if self.epochs < 1:
-            raise ValueError(f'{self.epochs} is unacceptable number of train epochs.')
+        # if self.epochs < 1:
+        #     raise ValueError(f'{self.epochs} is unacceptable number of train epochs.')
         # if not all([side_size >= 3 for side_size in self.input_data_shape]):
         #     raise ValueError(f'Specified image size {self.input_data_shape} is unacceptable.')
         # if not self.channels_num:
