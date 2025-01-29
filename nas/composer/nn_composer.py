@@ -48,7 +48,7 @@ class NNComposer(Composer):
         self.trainer = trainer
         return self
 
-    def compose_pipeline(self, data: Dataset) -> Union[Pipeline, List[Pipeline]]:
+    def compose_pipeline(self, train_dataset: Dataset, validation_dataset: Dataset) -> Union[Pipeline, List[Pipeline]]:
         if self.history:
             self.history.clean_results()
 
@@ -57,7 +57,8 @@ class NNComposer(Composer):
         assert self.composer_requirements.cv_folds is None
         objective_eval = NASObjectiveEvaluate(objective=self.optimizer.objective,
                                               # data_producer=data_producer,
-                                              dataset=data,
+                                              train_dataset=train_dataset,
+                                              validation_dataset=validation_dataset,
                                               model_trainer_builder=self.trainer,
                                               pipeline_cache=self.pipeline_cache,
                                               preprocessing_cache=self.preprocessing_cache,

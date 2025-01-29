@@ -238,7 +238,7 @@ def build_ice_forcaster(save_path, sea_name, conv_is_kan=False, repetitions_for_
 
     # The actual composition #######
     if history_path_instead_of_evolution is None:
-        _optimizer_result = composer.compose_pipeline(dataset_train)
+        _optimizer_result = composer.compose_pipeline(dataset_train, dataset_test)
         history = composer.history
         if save_path:
             composer.save(path=save_path)
@@ -263,8 +263,8 @@ def build_ice_forcaster(save_path, sea_name, conv_is_kan=False, repetitions_for_
 
     final_train_dataloader = DataLoader(final_dataset_train, batch_size=requirements.model_requirements.batch_size,
                                         shuffle=True)
-    final_val_dataloader = DataLoader(final_dataset_val, batch_size=requirements.model_requirements.batch_size,
-                                      shuffle=True)
+    # final_val_dataloader = DataLoader(final_dataset_val, batch_size=requirements.model_requirements.batch_size,
+    #                                   shuffle=True)
     final_test_dataloader = DataLoader(dataset_test, batch_size=requirements.model_requirements.batch_size,
                                        shuffle=False)
 
@@ -274,7 +274,7 @@ def build_ice_forcaster(save_path, sea_name, conv_is_kan=False, repetitions_for_
         for repetition in range(repetitions_for_final_choices):
             trainer = model_trainer.build(input_shape, output_shape,
                                           optimized_network)
-            trainer.fit_model(final_train_dataloader, final_val_dataloader, epochs, timeout_seconds=60 * 100000000)
+            trainer.fit_model(final_train_dataloader, epochs=epochs, timeout_seconds=60 * 100000000)
             predictions, targets = trainer.predict(final_test_dataloader)
 
             # loss = log_loss(targets, predictions)

@@ -29,7 +29,8 @@ class NASObjectiveEvaluate(ObjectiveEvaluate):
 
     def __init__(self,
                  objective: Objective,
-                 dataset: Dataset,
+                 train_dataset: Dataset,
+                 validation_dataset: Dataset,
                  model_trainer_builder: ModelConstructor,
                  requirements: NNComposerRequirements,
                  verbose_level=None,
@@ -39,18 +40,19 @@ class NASObjectiveEvaluate(ObjectiveEvaluate):
         self.verbose_level = verbose_level
         # self._data_producer = data_producer
         # self._dataset_builder = nn_dataset_builder
-        self._dataset = dataset
+        self._train_dataset = train_dataset
+        self._validation_dataset = validation_dataset
         self._model_trainer_builder = model_trainer_builder
         self._requirements = requirements
         self._log = default_log(self)
 
     def evaluate(self, graph: NasGraph) -> Fitness:
         # return MultiObjFitness([random.random(), list(self._objective.metrics)[-1][1](graph)])
-        train_data, test_data = random_split(self._dataset, [.8, .2])
+        # train_data, test_data = random_split(self._dataset, [.8, .2])
         gc.collect()
         torch.cuda.empty_cache()
-        fitted_model = self._graph_fit(graph, train_data, log=self._log, debug_test_data=test_data)
-        fold_fitness = self._evaluate_fitted_model(fitted_model, test_data, graph, log=self._log)
+        fitted_model = self._graph_fit(graph, self._train_dataset, log=self._log, debug_test_data=self._validation_dataset)
+        fold_fitness = self._evaluate_fitted_model(fitted_model, self._validation_dataset, graph, log=self._log)
         del fitted_model
         return fold_fitness
 
