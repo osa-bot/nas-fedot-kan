@@ -97,7 +97,9 @@ def build_ice_forcaster(save_path, sea_name, conv_is_kan=False, repetitions_for_
 
     # input_channels = None
 
-    dataset_train, dataset_test = create_test_train_sea_dataset(rf"C:\dev\aim\datasets\sea\{sea_name}")
+    # ds_path = rf"C:\dev\aim\datasets\sea\{sea_name}"
+    ds_path = rf"./datasets/{sea_name}"
+    dataset_train, dataset_test = create_test_train_sea_dataset(ds_path)
     print(dataset_train.tensors[0].shape)
     _, input_channels, image_h, image_w = dataset_train.tensors[0].shape
     _, output_channels, _, _ = dataset_train.tensors[1].shape
