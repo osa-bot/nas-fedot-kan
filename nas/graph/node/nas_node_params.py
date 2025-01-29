@@ -83,6 +83,11 @@ class NasNodeFactory:
     @staticmethod
     def conv2d(requirements: ModelRequirements = None, **kwargs) -> Dict:
         params = {}
+        if kwargs.get('is_transposed') is not None:
+            is_transposed = kwargs.get('is_transposed')
+        else:
+            is_transposed = random.choice([True, False])
+
         if requirements is not None:
             out_shape = random.choice(requirements.conv_requirements.neurons_num)
             kernel_size = random.choice(requirements.conv_requirements.kernel_size)
@@ -100,6 +105,7 @@ class NasNodeFactory:
         params['activation'] = activation
         params['stride'] = stride
         params['padding'] = padding
+        params['is_transposed'] = is_transposed
         return params
 
     @staticmethod
@@ -119,6 +125,11 @@ class NasNodeFactory:
     @staticmethod
     def kan_conv2d(requirements: ModelRequirements = None, **kwargs) -> Dict:
         params = {}
+        if kwargs.get('is_transposed') is not None:
+            is_transposed = kwargs.get('is_transposed')
+        else:
+            is_transposed = random.choice([True, False])
+
         if requirements is not None:
             out_shape = random.choice(requirements.kan_conv_requirements.neurons_num)
             kernel_size = random.choice(requirements.kan_conv_requirements.kernel_size)
@@ -127,6 +138,7 @@ class NasNodeFactory:
             kernel_size = kwargs.get('kernel_size')
         params['out_shape'] = out_shape
         params['kernel_size'] = kernel_size
+        params['is_transposed'] = is_transposed
         params.update(NasNodeFactory._kan_spline_requirements(requirements.kan_conv_requirements, **kwargs))
         return params
 
