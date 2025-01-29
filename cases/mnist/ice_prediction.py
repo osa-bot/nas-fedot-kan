@@ -274,7 +274,7 @@ def build_ice_forcaster(save_path, sea_name, conv_is_kan=False, repetitions_for_
         for repetition in range(repetitions_for_final_choices):
             trainer = model_trainer.build(input_shape, output_shape,
                                           optimized_network)
-            trainer.fit_model(final_train_dataloader, epochs=epochs, timeout_seconds=60 * 100000000)
+            trainer.fit_model(final_train_dataloader, final_test_dataloader, epochs=epochs, timeout_seconds=60 * 100000000)
             predictions, targets = trainer.predict(final_test_dataloader)
 
             # loss = log_loss(targets, predictions)
