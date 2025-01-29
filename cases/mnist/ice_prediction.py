@@ -85,8 +85,8 @@ def build_ice_forcaster(save_path, sea_name, conv_is_kan=False, repetitions_for_
     visualize = False
     batch_size = 16
     epochs = 3
-    optimization_epochs = 1
-    num_of_generations = 5
+    optimization_epochs = 3
+    num_of_generations = 2
     initial_population_size = 3
     max_population_size = 3
 
@@ -281,7 +281,7 @@ def build_ice_forcaster(save_path, sea_name, conv_is_kan=False, repetitions_for_
             # accuracy = accuracy_score(targets, major_predictions)
 
             # Uniform across batch
-            l1_loss = nn.L1Loss()(predictions, targets).cpu().detach().numpy()
+            l1_loss = nn.L1Loss()(torch.from_numpy(predictions), torch.from_numpy(targets)).cpu().detach().item()
 
             print(f"=== Trained final choice {final_choice_i + 1}/{len(final_choices)},"
                   f"repetition {repetition + 1}/{repetitions_for_final_choices}")

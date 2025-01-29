@@ -4,5 +4,5 @@
 export PYTHONPATH="$PYTHONPATH:/app:/app/cases/mnist"
 
 # Run the Python script
-python /app/cases/mnist/mnist_classification.py
+python /app/cases/mnist/ice_prediction.py
 

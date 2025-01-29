@@ -375,6 +375,6 @@ class NASTorchModel(torch.nn.Module):
             for features, targets in test_data:
                 features, targets = features.to(device), targets.to(device)
                 predictions = self.__call__(features)
-                results.extend(predictions.detach().cpu())
-                targets_lst.extend(targets.detach().cpu())
-        return results, targets_lst
+                results.extend(predictions.detach().cpu().numpy())
+                targets_lst.extend(targets.detach().cpu().numpy())
+        return np.array(results), np.array(targets_lst)
