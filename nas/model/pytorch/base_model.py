@@ -293,8 +293,9 @@ class NASTorchModel(torch.nn.Module):
         for batch_id, (features_batch, targets_batch) in enumerate(train_data):
             features_batch, targets_batch = features_batch.to(device), targets_batch.to(device)
             optimizer.zero_grad()
-            outputs = self.__call__(features_batch)
-            loss = loss_fn(outputs, targets_batch)
+            with torch.autocast(device_type=device, dtype=torch.float16):
+                outputs = self.__call__(features_batch)
+                loss = loss_fn(outputs, targets_batch)
             loss.backward()
             optimizer.step()
             running_loss += loss.detach().cpu().item()
