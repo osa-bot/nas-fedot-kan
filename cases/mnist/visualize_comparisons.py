@@ -142,6 +142,10 @@ dataset_results_dir = dir_dict_with_grid(
         ]
     }
 )
+dataset_results_dir = {"laptev": {"cnn": [
+    r"C:\dev\aim\nas_kan_results\_results\_ice_cnn_laptev_2025-01-29_20-28-07",
+    r"C:\dev\aim\nas_kan_results\_results\_ice_cnn_laptev_2025-01-29_19-49-49"
+]}}
 
 
 def transplant_path_dict(d, root_dir):
@@ -379,7 +383,7 @@ def plot_final_pareto_front(histories: List[OptHistory], final_results, case_nam
     for i, ind in enumerate(final_choices):
         # print(ind.fitness, ind.uid)
         # print(final_results[ind.uid])
-        assert final_metric_name == "accuracy"
+        # assert final_metric_name == "accuracy"
         complexity_metric = ind.fitness.values[1]
         print(complexity_metric)
 
@@ -398,21 +402,24 @@ def plot_final_pareto_front(histories: List[OptHistory], final_results, case_nam
         metric_sum = 0
         for this_run in this_results:
             final_metric = this_run[final_metric_name]  # For after-learning
-            if final_metric < 0.6:
-                continue
+            # if final_metric < 0.6:
+            #     continue
 
             metric_sum += final_metric
         this_model_average = metric_sum / len(this_results)
 
         # Remove dominated by any of the previous models of the front
-        if remove_dominated and len(model_averages) >= 2 and this_model_average < model_averages[-1]:
-            continue
+        if remove_dominated and len(model_averages) >= 1:
+            if this_model_average > model_averages[-1]:
+                continue
+            elif complexity_metric / front[-1][1] - 1 < 0.05:
+                front = [(metric, size) for metric, size in front if size != front[-1][1]]
         model_averages.append(this_model_average)
 
         for this_run in this_results:
             final_metric = this_run[final_metric_name]
-            if final_metric < 0.6:
-                continue
+            # if final_metric < 0.6:
+            #     continue
 
             front.append(
                 (
@@ -423,6 +430,7 @@ def plot_final_pareto_front(histories: List[OptHistory], final_results, case_nam
 
     # fig, ax = plt.subplots()
 
+    print(front)
     visualise_pareto_front(
         front, show=False, objectives_names=("Parameters", final_metric_name), label=label, color=None,
         case_name=case_name,
@@ -594,7 +602,8 @@ def merge_dicts(l):
 def plot_all_pareto_fronts(remove_domniated: bool, merge_runs: bool,
                            try_building_statintervals: bool = True,
                            plot_line_between_points: bool = False,
-                           only_best_run: bool = False
+                           only_best_run: bool = False,
+                           metric_name: str = "accuracy"
                            ):
     for dataset in dataset_results_dir:
         ax = plt.gca()
@@ -625,7 +634,7 @@ def plot_all_pareto_fronts(remove_domniated: bool, merge_runs: bool,
                 group_model_names = [f"{model} ({parse_run_name(Path(path).name)[0]})" for path in base_eval_paths]
             for group_model_name, group_histories in zip(group_model_names, history_groups):
                 plot_final_pareto_front(group_histories, final_results, label=group_model_name, case_name=dataset,
-                                        final_metric_name="accuracy", extra_results=extra_results,
+                                        final_metric_name=metric_name, extra_results=extra_results,
                                         remove_dominated=remove_domniated,
                                         try_building_statintervals=try_building_statintervals,
                                         plot_line_between_points=plot_line_between_points,
@@ -676,8 +685,8 @@ def plot_fitness_line():
 
 if __name__ == '__main__':
     # Boxplot
-    # plot_all_pareto_fronts(remove_domniated=True, merge_runs=True, try_building_statintervals=False,
-    #                        plot_line_between_points=False, only_best_run=False)
+    plot_all_pareto_fronts(remove_domniated=True, merge_runs=True, try_building_statintervals=False,
+                           plot_line_between_points=False, only_best_run=False, metric_name="l1")
 
     # Non-dominated stat-intervals
     # plot_all_pareto_fronts(remove_domniated=True, merge_runs=True, try_building_statintervals=True,
@@ -685,6 +694,6 @@ if __name__ == '__main__':
 
     # plot_parameter_numbers(merge_groups=True, relative=True)
 
-    table_of_best_models_for_dataset()
+    # table_of_best_models_for_dataset()
 
     # plot_fitness_line()
