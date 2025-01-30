@@ -85,10 +85,10 @@ def build_ice_forcaster(save_path, sea_name, conv_is_kan=False, repetitions_for_
     visualize = False
     batch_size = 1
     epochs = 30
-    optimization_epochs = 0
-    num_of_generations = 1
-    initial_population_size = 1
-    max_population_size = 1
+    optimization_epochs = 12
+    num_of_generations = 4
+    initial_population_size = 5
+    max_population_size = 5
 
     filter_scale_steps = 10
 
@@ -111,7 +111,7 @@ def build_ice_forcaster(save_path, sea_name, conv_is_kan=False, repetitions_for_
     if conv_is_kan:
         conv_layers_pool = [LayersPoolEnum.kan_conv2d, ]
         min_conv_layers = 2
-        max_conv_layers = 2
+        max_conv_layers = 6
     else:
         conv_layers_pool = [LayersPoolEnum.conv2d, ]
 
@@ -167,7 +167,7 @@ def build_ice_forcaster(save_path, sea_name, conv_is_kan=False, repetitions_for_
 
     requirements = nas_requirements.NNComposerRequirements(opt_epochs=optimization_epochs,
                                                            model_requirements=model_requirements,
-                                                           timeout=datetime.timedelta(hours=10.),
+                                                           timeout=datetime.timedelta(hours=8.5),
                                                            num_of_generations=num_of_generations,
                                                            early_stopping_iterations=None,
                                                            early_stopping_timeout=10000000000000000000000000000000000.,
@@ -274,7 +274,7 @@ def build_ice_forcaster(save_path, sea_name, conv_is_kan=False, repetitions_for_
         for repetition in range(repetitions_for_final_choices):
             trainer = model_trainer.build(input_shape, output_shape,
                                           optimized_network)
-            trainer.fit_model(final_train_dataloader, final_test_dataloader, epochs=epochs, timeout_seconds=60 * 100000000)
+            trainer.fit_model(final_train_dataloader, final_test_dataloader, epochs=epochs, timeout_seconds=60 * 40)
             predictions, targets = trainer.predict(final_test_dataloader)
 
             # loss = log_loss(targets, predictions)
