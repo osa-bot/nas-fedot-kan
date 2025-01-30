@@ -115,7 +115,7 @@ def build_ice_forcaster(save_path, sea_name, conv_is_kan=False, repetitions_for_
                         history_path_instead_of_evolution=None):
     visualize = False
     batch_size = 1
-    epochs = 30
+    epochs = 0
     optimization_epochs = 12
     num_of_generations = 4
     initial_population_size = 3
@@ -367,6 +367,6 @@ if __name__ == '__main__':
         path = f'./_results/_ice_{"dense-kan" if is_kan else "cnn"}_{sea_name}_{datetime.datetime.now().strftime("%Y-%m-%d_%H-%M-%S")}'
         print(f"Save path: {path}")
         build_ice_forcaster(path, sea_name="laptev", conv_is_kan=is_kan,
-                            # history_path_instead_of_evolution="./_results/_ice_cnn_laptev_2025-01-29_19-49-49/history.json",
+                            history_path_instead_of_evolution="./_results/_ice_dense-kan_laptev_2025-01-30_11-40-14/history.json",
                             repetitions_for_final_choices=1
                             )
