@@ -354,7 +354,7 @@ def build_ice_forcaster(save_path, sea_name, conv_is_kan=False, repetitions_for_
                     for (target_or_actual_name, target_or_actual_index) in [("target", 0), ("actual", 1)]:
                         build_image_from_tensor(
                             [Y, outputs][target_or_actual_index][nearness_index][forecast_term_index],
-                            f"{nearness_name}_future_{forecast_term_name}")
+                            f"model_{final_choice_i}_{nearness_name}_future_{forecast_term_name}_{target_or_actual_name}")
 
 
 if __name__ == '__main__':

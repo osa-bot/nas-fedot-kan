@@ -144,7 +144,7 @@ dataset_results_dir = dir_dict_with_grid(
 )
 dataset_results_dir = {"laptev": {"cnn": [
     r"C:\dev\aim\nas_kan_results\_results\_ice_cnn_laptev_2025-01-29_20-28-07",
-    r"C:\dev\aim\nas_kan_results\_results\_ice_cnn_laptev_2025-01-29_19-49-49"
+    # r"C:\dev\aim\nas_kan_results\_results\_ice_cnn_laptev_2025-01-29_19-49-49"
 ]}}
 
 
