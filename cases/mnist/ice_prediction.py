@@ -317,5 +317,5 @@ if __name__ == '__main__':
         print(f"Save path: {path}")
         build_ice_forcaster(path, sea_name="laptev", conv_is_kan=is_kan,
                             # history_path_instead_of_evolution="./_results/_ice_cnn_laptev_2025-01-29_19-49-49/history.json",
-                            repetitions_for_final_choices=3
+                            repetitions_for_final_choices=1
                             )
