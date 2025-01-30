@@ -346,7 +346,7 @@ def build_ice_forcaster(save_path, sea_name, conv_is_kan=False, repetitions_for_
 
             # Build images:
             def build_image_from_tensor(t: torch.Tensor, name_to_save: str):
-                arr = np.ndarray(t)
+                arr = np.array(t)
                 save_numpy_image_with_pil(arr, f"{save_path}/{name_to_save}.png")
 
             for (nearness_name, nearness_index) in [("near", 0), ("far", -1)]:
