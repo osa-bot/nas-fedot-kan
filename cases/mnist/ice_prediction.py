@@ -86,7 +86,7 @@ def build_ice_forcaster(save_path, sea_name, conv_is_kan=False, repetitions_for_
                         history_path_instead_of_evolution=None):
     visualize = False
     batch_size = 16
-    epochs = 10
+    epochs = 0
     optimization_epochs = 20
     num_of_generations = 4
     initial_population_size = 5
@@ -288,6 +288,8 @@ def build_ice_forcaster(save_path, sea_name, conv_is_kan=False, repetitions_for_
             # Uniform across batch
             outputs = torch.from_numpy(predictions)
             Y = torch.from_numpy(targets)
+            print(outputs.shape)
+            print(Y.shape)
             l1_loss = nn.L1Loss()(outputs, Y).cpu().detach().item()
             ssim_value = ssim(outputs, Y, data_range=1, size_average=True).item()
 
