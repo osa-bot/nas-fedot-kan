@@ -60,6 +60,12 @@ from golem.core.optimisers.optimization_parameters import GraphRequirements
 
 from nas.data.ts_dataset import create_test_train_sea_dataset
 
+from PIL import Image
+
+from matplotlib import pyplot as plt
+
+from pytorch_msssim import ssim
+
 from experiment_utils import *
 
 set_root(project_root())
@@ -78,6 +84,31 @@ def combined_mutation(m1, m2):
         return m2(graph, requirements, graph_gen_params, parameters)
 
     return combined_mutation
+
+def save_numpy_image_with_pil(array, filename, cmap='Blues', vmin=0, vmax=1):
+    """
+    Saves a NumPy array as an image with the specified colormap using PIL.
+
+    Parameters:
+    - array (np.ndarray): 2D NumPy array representing the image.
+    - filename (str): Path where the image will be saved.
+    - cmap (str): Matplotlib colormap name to apply. Default is 'Blues'.
+    - vmin (float): Minimum value for normalization. Default is 0.
+    - vmax (float): Maximum value for normalization. Default is 1.
+    """
+
+    norm_array = (array - vmin) / (vmax - vmin)
+    norm_array = np.clip(norm_array, 0, 1)
+
+    cmap = plt.get_cmap(cmap)
+    colored_array = cmap(norm_array)[:, :, :3]  # Exclude alpha channel
+
+    colored_array = (colored_array * 255).astype(np.uint8)
+
+    img = Image.fromarray(colored_array)
+    img.save(filename)
+    print(f"Image saved to {filename}")
+
 
 
 def build_ice_forcaster(save_path, sea_name, conv_is_kan=False, repetitions_for_final_choices=1,
@@ -284,7 +315,12 @@ def build_ice_forcaster(save_path, sea_name, conv_is_kan=False, repetitions_for_
             # accuracy = accuracy_score(targets, major_predictions)
 
             # Uniform across batch
-            l1_loss = nn.L1Loss()(torch.from_numpy(predictions), torch.from_numpy(targets)).cpu().detach().item()
+            outputs = torch.from_numpy(predictions)
+            Y = torch.from_numpy(targets)
+            print(outputs.shape)
+            print(Y.shape)
+            l1_loss = nn.L1Loss()(outputs, Y).cpu().detach().item()
+            ssim_value = ssim(outputs, Y, data_range=1, size_average=True).item()
 
             print(f"=== Trained final choice {final_choice_i + 1}/{len(final_choices)},"
                   f"repetition {repetition + 1}/{repetitions_for_final_choices}")
@@ -294,9 +330,11 @@ def build_ice_forcaster(save_path, sea_name, conv_is_kan=False, repetitions_for_
             # print(f'Composed F1 of {final_choice.uid} is {round(f1, 3)}')
             # print(f'Composed accuracy of {final_choice.uid} is {round(accuracy, 3)}')
             print(f'Composed L1 loss of {final_choice.uid} is {round(l1_loss, 3)}')
+            print(f'Composed SSIM of {final_choice.uid} is {round(ssim_value, 3)}')
 
             repetition_results = {
-                'l1': l1_loss
+                'l1': l1_loss,
+                'ssim': ssim_value,
             }
             if final_choice.uid in final_results:
                 final_results[final_choice.uid].append(repetition_results)
@@ -306,6 +344,19 @@ def build_ice_forcaster(save_path, sea_name, conv_is_kan=False, repetitions_for_
             # Save json:
             with open(f'{save_path}/final_results.json', 'w') as f:
                 json.dump(final_results, f, indent=4)
+
+            # Build images:
+            def build_image_from_tensor(t: torch.Tensor, name_to_save: str):
+                arr = np.array(t)
+                save_numpy_image_with_pil(arr, f"{save_path}/{name_to_save}.png")
+
+            for (nearness_name, nearness_index) in [("near", 0), ("far", -1)]:
+                for (forecast_term_name, forecast_term_index) in [("first", 0), ("last", -1)]:
+                    for (target_or_actual_name, target_or_actual_index) in [("target", 0), ("actual", 1)]:
+                        build_image_from_tensor(
+                            [Y, outputs][target_or_actual_index][nearness_index][forecast_term_index],
+                            f"model_{final_choice_i}_{nearness_name}_future_{forecast_term_name}_{target_or_actual_name}")
+
 
 
 if __name__ == '__main__':
