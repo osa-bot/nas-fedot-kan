@@ -87,8 +87,8 @@ def build_ice_forcaster(save_path, sea_name, conv_is_kan=False, repetitions_for_
     epochs = 30
     optimization_epochs = 12
     num_of_generations = 4
-    initial_population_size = 5
-    max_population_size = 5
+    initial_population_size = 3
+    max_population_size = 3
 
     filter_scale_steps = 10
 
@@ -111,7 +111,7 @@ def build_ice_forcaster(save_path, sea_name, conv_is_kan=False, repetitions_for_
     if conv_is_kan:
         conv_layers_pool = [LayersPoolEnum.kan_conv2d, ]
         min_conv_layers = 2
-        max_conv_layers = 6
+        max_conv_layers = 4
     else:
         conv_layers_pool = [LayersPoolEnum.conv2d, ]
 
@@ -167,7 +167,7 @@ def build_ice_forcaster(save_path, sea_name, conv_is_kan=False, repetitions_for_
 
     requirements = nas_requirements.NNComposerRequirements(opt_epochs=optimization_epochs,
                                                            model_requirements=model_requirements,
-                                                           timeout=datetime.timedelta(hours=8.5),
+                                                           timeout=datetime.timedelta(hours=4.3),
                                                            num_of_generations=num_of_generations,
                                                            early_stopping_iterations=None,
                                                            early_stopping_timeout=10000000000000000000000000000000000.,
