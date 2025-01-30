@@ -175,7 +175,17 @@ extra_evals_folders = transplant_path_dict({
     "old-revision-kan-eurosat": ["old-stats-extra-kan-eurosat", "old-stats-kan-eurosat"],
     "old-revision-cnn-kan-eurosat": ["old-stats-cnn-kan-eurosat"],
     "old-revision-cnn-eurosat": ["old-stats-cnn-eurosat"],
+
+    "_ice_cnn_laptev_2025-01-29_20-28-07": ["_ice_cnn_laptev_2025-01-30_21-32-17"]
 }, result_root_dir)
+
+
+graph_name_mapping = {
+    "kan": "KAN",
+    "dense-kan": "denseConvKAN",
+    "cnn": "CNN",
+    "cnn-kan": "CNN+KAN"
+}
 
 
 def deduplicate_by_lambda(items, key_func):
@@ -256,10 +266,10 @@ def visualise_pareto_front(front: Sequence[Individual | Tuple[float, float]],
     real_x = -1e10
     for x, xys in groupby(list(zip(pareto_obj_first, pareto_obj_second)), lambda xy: xy[0]):
         total_xs += 1
-        if x - real_x < pareto_obj_first[-1] / 35:
-            x = real_x
-        else:
-            real_x = x
+        # if x - real_x < pareto_obj_first[-1] / 35:
+        #     x = real_x
+        # else:
+        #     real_x = x
         xys = list(xys)
         if len(xys) > 1:
             n_has_duplicates += 1
@@ -400,23 +410,29 @@ def plot_final_pareto_front(histories: List[OptHistory], final_results, case_nam
         # if len(this_results) > max_measurements:
         #     this_results = this_results[:max_measurements]
         metric_sum = 0
+        total_having_metric = 0
         for this_run in this_results:
-            final_metric = this_run[final_metric_name]  # For after-learning
-            # if final_metric < 0.6:
-            #     continue
+            if final_metric_name in this_run:
+                final_metric = this_run[final_metric_name]  # For after-learning
+                total_having_metric += 1
 
-            metric_sum += final_metric
-        this_model_average = metric_sum / len(this_results)
+                # if final_metric < 0.6:
+                #     continue
+
+                metric_sum += final_metric
+        this_model_average = metric_sum / total_having_metric
 
         # Remove dominated by any of the previous models of the front
         if remove_dominated and len(model_averages) >= 1:
             if this_model_average > model_averages[-1]:
                 continue
-            elif complexity_metric / front[-1][1] - 1 < 0.05:
+            elif complexity_metric / front[-1][1] - 1 < 0.1:
                 front = [(metric, size) for metric, size in front if size != front[-1][1]]
         model_averages.append(this_model_average)
 
         for this_run in this_results:
+            if final_metric_name not in this_run:
+                continue
             final_metric = this_run[final_metric_name]
             # if final_metric < 0.6:
             #     continue
@@ -532,59 +548,48 @@ def table_of_best_models_for_dataset(include_flops=False):
             final_results = merge_dicts(list(
                 map(lambda path: json.load(open(path + "/final_results.json")), base_eval_paths)))
 
-            def best_model_by(first_better, filter):
-                best_model_accuracy = None
-                best_model_params = None
-                best_model_flops = None
-                for history in histories:
-                    for ind in history.final_choices:
-                        this_results = final_results[ind.uid]
-                        if not isinstance(this_results, List):
-                            this_results = [this_results]
-                        this_results.extend(extra_results.get(ind.uid, []))
+            for history in histories:
+                for ind in history.final_choices:
+                    this_results = final_results[ind.uid]
+                    if not isinstance(this_results, List):
+                        this_results = [this_results]
+                    this_results.extend(extra_results.get(ind.uid, []))
 
-                        ind_metric_values = [this_run["accuracy"] for this_run in this_results]
-                        this_model_aggregated = max(ind_metric_values)  # average(ind_metric_values)
-                        this_model_params = ind.fitness.values[1]
-                        if filter is not None and not filter(this_model_params, this_model_aggregated):
-                            continue
-                        if best_model_params is None or first_better((this_model_params, this_model_aggregated),
-                                                                     (best_model_params, best_model_accuracy)):
-                            best_model_accuracy = this_model_aggregated
-                            best_model_params = this_model_params
-                            best_model_flops = sum(count_graph_flops(
-                                DirectAdapter(base_graph_class=NasGraph, base_node_class=NasNode).restore(ind.graph),
-                                28 if dataset != "EuroSAT" else 64,
-                                1 if dataset != "EuroSAT" else 3)[""].values())
-                return best_model_params, best_model_accuracy, best_model_flops
+                    ind_metric_values = [this_run["l1"] for this_run in this_results]
+                    this_model_aggregated = min(ind_metric_values)  # average(ind_metric_values)
+                    ind_metric_values_ssim = [this_run["ssim"] for this_run in this_results if "ssim" in this_run]
+                    this_model_aggregated_ssim = max(ind_metric_values_ssim)
+                    this_model_params = ind.fitness.values[1]
 
-            best_accuracy_model = best_model_by(lambda new, old: new[1] > old[1], None)
-            dataset_table.append((arch, best_accuracy_model[0], best_accuracy_model[1], best_accuracy_model[2]))
-            if convkan_metric is not None:
-                smallest_model_winning_convkan = best_model_by(lambda new, old: new[0] < old[0],
-                                                               lambda p, acc: acc > convkan_metric[1])
-                if smallest_model_winning_convkan[
-                    1] is not None and smallest_model_winning_convkan != best_accuracy_model:
-                    dataset_table.append((arch, smallest_model_winning_convkan[0], smallest_model_winning_convkan[1],
-                                          smallest_model_winning_convkan[2]))
-
-                # Add the ConvKAN metric to the table
-                dataset_table.append((f"{arch} (ConvKAN)", convkan_metric[0], convkan_metric[1], convkan_metric[2]))
+                    dataset_table.append((graph_name_mapping[arch], this_model_params, this_model_aggregated, this_model_aggregated_ssim))
+            # if convkan_metric is not None:
+            #     smallest_model_winning_convkan = best_model_by(lambda new, old: new[0] < old[0],
+            #                                                    lambda p, acc: acc > convkan_metric[1])
+            #     if smallest_model_winning_convkan[
+            #         1] is not None and smallest_model_winning_convkan != best_accuracy_model:
+            #         dataset_table.append((arch, smallest_model_winning_convkan[0], smallest_model_winning_convkan[1],
+            #                               smallest_model_winning_convkan[2]))
+            # 
+            #     # Add the ConvKAN metric to the table
+            #     dataset_table.append((f"{arch} (ConvKAN)", convkan_metric[0], convkan_metric[1], convkan_metric[2]))
 
         # Before, round the accuracy to 3 decimal places.
-        dataset_table = [(arch, params, round(acc, 3), flops) for arch, params, acc, flops in dataset_table]
-        best_metric = max([acc for _, _, acc, _ in dataset_table])
+        dataset_table = [(arch, params, round(l1, 3), round(ssim, 3)) for arch, params, l1, ssim in dataset_table]
+        best_metric = min([l1 for _, _, l1, _ in dataset_table])
+        best_ssim = max([ssim for _, _, _, ssim in dataset_table])
         # Highlight the best model's accuracy in bold
-        dataset_table = [(arch, format_parameter_count(params), f"\\textbf{{{acc}}}" if acc == best_metric else acc,
-                          format_parameter_count(flops)) for
-                         arch, params, acc, flops in
+        dataset_table = [(arch, format_parameter_count(params),
+                          f"\\textbf{{{l1}}}" if l1 == best_metric else l1,
+                          f"\\textbf{{{ssim}}}" if ssim == best_ssim else ssim,
+                          ) for
+                         arch, params, l1, ssim in
                          dataset_table]
         print(dataset_table)
 
         if not include_flops:
-            dataset_table = [(arch, params, acc) for arch, params, acc, _ in dataset_table]
+            dataset_table = [(arch, params, l1, ssim) for arch, params, l1, ssim in dataset_table]
 
-        headers = ["Architecture", "\\#Parameters", "Accuracy"]
+        headers = ["Architecture", "\\#Parameters", "L1 Loss", "SSIM"]
         if include_flops:
             headers.append("FLOPs")
         table = tabulate.tabulate(dataset_table, headers=headers,
@@ -694,6 +699,6 @@ if __name__ == '__main__':
 
     # plot_parameter_numbers(merge_groups=True, relative=True)
 
-    # table_of_best_models_for_dataset()
+    table_of_best_models_for_dataset()
 
     # plot_fitness_line()
