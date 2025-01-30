@@ -179,7 +179,6 @@ extra_evals_folders = transplant_path_dict({
     "_ice_cnn_laptev_2025-01-29_20-28-07": ["_ice_cnn_laptev_2025-01-30_21-32-17"]
 }, result_root_dir)
 
-
 graph_name_mapping = {
     "kan": "KAN",
     "dense-kan": "denseConvKAN",
@@ -313,7 +312,9 @@ def visualise_pareto_front(front: Sequence[Individual | Tuple[float, float]],
     else:
         seaborn.lineplot(x=pareto_obj_first, y=pareto_obj_second, label=label, color=color)
 
-    plt.title(f'Pareto frontier for {case_name}', fontsize=15)
+    # plt.title(f'Pareto frontier for {case_name}', fontsize=15)
+    plt.tight_layout()
+
     plt.xlabel(objectives_names[0], fontsize=15)
     plt.ylabel(objectives_names[1], fontsize=15)
     # plt.xscale('log')
@@ -561,7 +562,8 @@ def table_of_best_models_for_dataset(include_flops=False):
                     this_model_aggregated_ssim = max(ind_metric_values_ssim)
                     this_model_params = ind.fitness.values[1]
 
-                    dataset_table.append((graph_name_mapping[arch], this_model_params, this_model_aggregated, this_model_aggregated_ssim))
+                    dataset_table.append((graph_name_mapping[arch], this_model_params, this_model_aggregated,
+                                          this_model_aggregated_ssim))
             # if convkan_metric is not None:
             #     smallest_model_winning_convkan = best_model_by(lambda new, old: new[0] < old[0],
             #                                                    lambda p, acc: acc > convkan_metric[1])
