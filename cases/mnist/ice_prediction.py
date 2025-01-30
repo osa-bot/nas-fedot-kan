@@ -7,9 +7,11 @@ import time
 import traceback
 
 import torch.utils.data
+from PIL import Image
 from golem.core.optimisers.opt_history_objects.opt_history import OptHistory
 from typing import NamedTuple, Type, Optional, Union
 
+from matplotlib import pyplot as plt
 from torch import nn
 
 project_root_path = pathlib.Path(__file__).parent.parent.parent.absolute()
@@ -80,6 +82,31 @@ def combined_mutation(m1, m2):
         return m2(graph, requirements, graph_gen_params, parameters)
 
     return combined_mutation
+
+
+def save_numpy_image_with_pil(array, filename, cmap='Blues', vmin=0, vmax=1):
+    """
+    Saves a NumPy array as an image with the specified colormap using PIL.
+
+    Parameters:
+    - array (np.ndarray): 2D NumPy array representing the image.
+    - filename (str): Path where the image will be saved.
+    - cmap (str): Matplotlib colormap name to apply. Default is 'Blues'.
+    - vmin (float): Minimum value for normalization. Default is 0.
+    - vmax (float): Maximum value for normalization. Default is 1.
+    """
+
+    norm_array = (array - vmin) / (vmax - vmin)
+    norm_array = np.clip(norm_array, 0, 1)
+
+    cmap = plt.get_cmap(cmap)
+    colored_array = cmap(norm_array)[:, :, :3]  # Exclude alpha channel
+
+    colored_array = (colored_array * 255).astype(np.uint8)
+
+    img = Image.fromarray(colored_array)
+    img.save(filename)
+    print(f"Image saved to {filename}")
 
 
 def build_ice_forcaster(save_path, sea_name, conv_is_kan=False, repetitions_for_final_choices=1,
@@ -276,7 +303,8 @@ def build_ice_forcaster(save_path, sea_name, conv_is_kan=False, repetitions_for_
         for repetition in range(repetitions_for_final_choices):
             trainer = model_trainer.build(input_shape, output_shape,
                                           optimized_network)
-            trainer.fit_model(final_train_dataloader, final_test_dataloader, epochs=epochs, timeout_seconds=60 * 100000000)
+            trainer.fit_model(final_train_dataloader, final_test_dataloader, epochs=epochs,
+                              timeout_seconds=60 * 100000000)
             predictions, targets = trainer.predict(final_test_dataloader)
 
             # loss = log_loss(targets, predictions)
@@ -315,6 +343,18 @@ def build_ice_forcaster(save_path, sea_name, conv_is_kan=False, repetitions_for_
             # Save json:
             with open(f'{save_path}/final_results.json', 'w') as f:
                 json.dump(final_results, f, indent=4)
+
+            # Build images:
+            def build_image_from_tensor(t: torch.Tensor, name_to_save: str):
+                arr = np.ndarray(t)
+                save_numpy_image_with_pil(arr, f"{save_path}/{name_to_save}.png")
+
+            for (nearness_name, nearness_index) in [("near", 0), ("far", -1)]:
+                for (forecast_term_name, forecast_term_index) in [("first", 0), ("last", -1)]:
+                    for (target_or_actual_name, target_or_actual_index) in [("target", 0), ("actual", 1)]:
+                        build_image_from_tensor(
+                            [Y, outputs][target_or_actual_index][nearness_index][forecast_term_index],
+                            f"{nearness_name}_future_{forecast_term_name}")
 
 
 if __name__ == '__main__':
