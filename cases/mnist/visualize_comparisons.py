@@ -118,11 +118,11 @@ dataset_results_dir = dir_dict_with_grid(
      ],
     only_existing_dirs=False,
     special_prefix_for_configs={
-        # ("mnist", "dense-kan"): ["ltr-re-eval"],
+        # ("mnist", "dense-kan"): [None, "ltr-re-eval"],
         ("fashion-mnist", "kan"): [None, "small"],
         ("fashion-mnist", "cnn"): [None, "small"],
 
-        ("mnist", "cnn"): ["moderate"],
+        ("mnist", "cnn"): [None, "moderate"],
         ("fashion-mnist", "cnn"): [None, "moderate"],
 
         ("mnist", "cnn-kan"): ["ltr-re-eval"],
@@ -279,7 +279,7 @@ def visualise_pareto_front(front: Sequence[Individual | Tuple[float, float]],
     pareto_obj_first = tmp_pareto_obj_first
 
     print(f"{n_has_duplicates}/{total_xs} samples have duplicates")
-    has_duplicates = n_has_duplicates / total_xs >= 0.5
+    has_duplicates = n_has_duplicates / total_xs >= 0.2
 
     if color is None:
         color = retrieve_next_color()
@@ -693,8 +693,8 @@ def plot_fitness_line():
 
 if __name__ == '__main__':
     # Boxplot
-    # plot_all_pareto_fronts(remove_domniated=True, merge_runs=True, try_building_statintervals=False,
-    #                        plot_line_between_points=False, only_best_run=False)
+    plot_all_pareto_fronts(remove_domniated=True, merge_runs=True, try_building_statintervals=False,
+                           plot_line_between_points=False, only_best_run=False)
 
     # Non-dominated stat-intervals
     # plot_all_pareto_fronts(remove_domniated=True, merge_runs=True, try_building_statintervals=True,
