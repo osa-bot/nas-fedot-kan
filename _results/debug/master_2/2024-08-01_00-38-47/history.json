@@ -1,0 +1,2307 @@
+{
+    "_default_save_dir": "C:\\Users\\Vova\\AppData\\Local\\Temp\\GOLEM",
+    "_objective": {
+        "is_multi_objective": true,
+        "metric_names": [
+            "<bound method QualityMetric.get_value of <class 'fedot.core.composer.metrics.Logloss'>>",
+            "<function build_mnist_cls.<locals>.parameter_count_complexity_metric at 0x0000019B21B6D120>"
+        ],
+        "_class_path": "golem.core.optimisers.objective.objective/ObjectiveInfo"
+    },
+    "_tuning_result": null,
+    "archive_history": [
+        [
+            "c5d86ca8-6e41-4227-a9d6-7fc8ccaea69a"
+        ],
+        [
+            "dfb205ed-4d54-4bca-99c6-b396d39a3209",
+            "c5d86ca8-6e41-4227-a9d6-7fc8ccaea69a"
+        ],
+        [
+            "326e8b1c-1534-4172-ab0e-f3acf443fad5",
+            "6dffb06f-a1cb-4804-9b8d-545f54a1fa49",
+            "c5d86ca8-6e41-4227-a9d6-7fc8ccaea69a"
+        ],
+        [
+            "326e8b1c-1534-4172-ab0e-f3acf443fad5",
+            "6dffb06f-a1cb-4804-9b8d-545f54a1fa49",
+            "c5d86ca8-6e41-4227-a9d6-7fc8ccaea69a",
+            "2e4df522-26e4-4eec-8cf8-e34ca25e04aa"
+        ],
+        [
+            "326e8b1c-1534-4172-ab0e-f3acf443fad5",
+            "6dffb06f-a1cb-4804-9b8d-545f54a1fa49",
+            "c5d86ca8-6e41-4227-a9d6-7fc8ccaea69a",
+            "2e4df522-26e4-4eec-8cf8-e34ca25e04aa"
+        ]
+    ],
+    "individuals": [
+        {
+            "data": [
+                "c5d86ca8-6e41-4227-a9d6-7fc8ccaea69a"
+            ],
+            "generation_num": 0,
+            "label": "initial_assumptions",
+            "metadata": {},
+            "_class_path": "golem.core.optimisers.opt_history_objects.generation/Generation"
+        },
+        {
+            "data": [
+                "8b2698ae-fca0-4331-87ed-9a20be6f4e8f",
+                "dfb205ed-4d54-4bca-99c6-b396d39a3209",
+                "c5d86ca8-6e41-4227-a9d6-7fc8ccaea69a"
+            ],
+            "generation_num": 1,
+            "label": "extended_initial_assumptions",
+            "metadata": {},
+            "_class_path": "golem.core.optimisers.opt_history_objects.generation/Generation"
+        },
+        {
+            "data": [
+                "8b2698ae-fca0-4331-87ed-9a20be6f4e8f",
+                "dfb205ed-4d54-4bca-99c6-b396d39a3209",
+                "c5d86ca8-6e41-4227-a9d6-7fc8ccaea69a",
+                "326e8b1c-1534-4172-ab0e-f3acf443fad5",
+                "6dffb06f-a1cb-4804-9b8d-545f54a1fa49"
+            ],
+            "generation_num": 2,
+            "label": "",
+            "metadata": {},
+            "_class_path": "golem.core.optimisers.opt_history_objects.generation/Generation"
+        },
+        {
+            "data": [
+                "8b2698ae-fca0-4331-87ed-9a20be6f4e8f",
+                "dfb205ed-4d54-4bca-99c6-b396d39a3209",
+                "c5d86ca8-6e41-4227-a9d6-7fc8ccaea69a",
+                "326e8b1c-1534-4172-ab0e-f3acf443fad5",
+                "6dffb06f-a1cb-4804-9b8d-545f54a1fa49",
+                "92eec2bb-7cd7-473b-bf78-a40859acf1bc",
+                "fecf189d-725e-4c38-8ca8-48d4c2d3cea6",
+                "184a6e86-4d09-4873-88f8-d95145be5f2b",
+                "2e4df522-26e4-4eec-8cf8-e34ca25e04aa"
+            ],
+            "generation_num": 3,
+            "label": "",
+            "metadata": {},
+            "_class_path": "golem.core.optimisers.opt_history_objects.generation/Generation"
+        },
+        {
+            "data": [
+                "326e8b1c-1534-4172-ab0e-f3acf443fad5",
+                "6dffb06f-a1cb-4804-9b8d-545f54a1fa49",
+                "c5d86ca8-6e41-4227-a9d6-7fc8ccaea69a",
+                "2e4df522-26e4-4eec-8cf8-e34ca25e04aa"
+            ],
+            "generation_num": 4,
+            "label": "final_choices",
+            "metadata": {},
+            "_class_path": "golem.core.optimisers.opt_history_objects.generation/Generation"
+        }
+    ],
+    "individuals_pool": [
+        {
+            "fitness": {
+                "_values": [
+                    null
+                ],
+                "_class_path": "golem.core.optimisers.fitness.fitness/SingleObjFitness"
+            },
+            "graph": {
+                "_model_interface": null,
+                "operator": {
+                    "_nodes": [
+                        {
+                            "_input_shape": null,
+                            "_nodes_from": [
+                                "9d9ab608-e03b-49d5-80c7-8ecd237b17b1"
+                            ],
+                            "content": {
+                                "name": "flatten",
+                                "params": {},
+                                "dims": {
+                                    "dim_kind": "flatten",
+                                    "input": {
+                                        "channels": 25,
+                                        "side_size": 14
+                                    },
+                                    "flattened": 4900,
+                                    "output_dim": 4900
+                                },
+                                "parameter_count": 0
+                            },
+                            "uid": "b9378356-babb-4a2e-9f38-0624bc7d5169",
+                            "_class_path": "golem.core.dag.linked_graph_node/LinkedGraphNode"
+                        },
+                        {
+                            "_input_shape": null,
+                            "_nodes_from": [
+                                "ab3615ea-3d7e-4bfa-998f-2de5f12b781f"
+                            ],
+                            "content": {
+                                "name": "pooling2d",
+                                "params": {
+                                    "pool_size": 2,
+                                    "pool_stride": 2,
+                                    "mode": "max"
+                                },
+                                "dims": {
+                                    "dim_kind": "2d",
+                                    "input": {
+                                        "channels": 25,
+                                        "side_size": 14
+                                    },
+                                    "output": {
+                                        "channels": 25,
+                                        "side_size": 7
+                                    }
+                                },
+                                "parameter_count": 0
+                            },
+                            "uid": "9d9ab608-e03b-49d5-80c7-8ecd237b17b1",
+                            "_class_path": "golem.core.dag.linked_graph_node/LinkedGraphNode"
+                        },
+                        {
+                            "_input_shape": null,
+                            "_nodes_from": [
+                                "c77b6cb3-8c63-4c71-b152-d520204d44a2"
+                            ],
+                            "content": {
+                                "name": "conv2d",
+                                "params": {
+                                    "out_shape": 25,
+                                    "kernel_size": 3,
+                                    "activation": "tanh",
+                                    "stride": 1,
+                                    "padding": 1
+                                },
+                                "dims": {
+                                    "dim_kind": "2d",
+                                    "input": {
+                                        "channels": 1,
+                                        "side_size": 14
+                                    },
+                                    "output": {
+                                        "channels": 25,
+                                        "side_size": 14
+                                    }
+                                },
+                                "parameter_count": 2250
+                            },
+                            "uid": "ab3615ea-3d7e-4bfa-998f-2de5f12b781f",
+                            "_class_path": "golem.core.dag.linked_graph_node/LinkedGraphNode"
+                        },
+                        {
+                            "_input_shape": null,
+                            "_nodes_from": [],
+                            "content": {
+                                "name": "pooling2d",
+                                "params": {
+                                    "pool_size": 2,
+                                    "pool_stride": 2,
+                                    "mode": "max"
+                                },
+                                "dims": {
+                                    "dim_kind": "2d",
+                                    "input": {
+                                        "channels": 1,
+                                        "side_size": 28
+                                    },
+                                    "output": {
+                                        "channels": 1,
+                                        "side_size": 14
+                                    }
+                                },
+                                "parameter_count": 0
+                            },
+                            "uid": "c77b6cb3-8c63-4c71-b152-d520204d44a2",
+                            "_class_path": "golem.core.dag.linked_graph_node/LinkedGraphNode"
+                        }
+                    ],
+                    "_postprocess_nodes": {
+                        "_class_path": "golem.core.dag.linked_graph/LinkedGraph._empty_postprocess"
+                    },
+                    "_class_path": "golem.core.dag.linked_graph/LinkedGraph"
+                },
+                "_class_path": "golem.core.dag.graph_delegate/GraphDelegate"
+            },
+            "metadata": {
+                "use_input_preprocessing": true,
+                "computation_time_in_seconds": 0.1933379000001878,
+                "evaluation_time_iso": "2024-08-01T00:38:55.058722"
+            },
+            "native_generation": null,
+            "parent_operator": {
+                "operators": [
+                    "CrossoverTypesEnum.subtree"
+                ],
+                "parent_individuals": [
+                    "8b2698ae-fca0-4331-87ed-9a20be6f4e8f",
+                    "dfb205ed-4d54-4bca-99c6-b396d39a3209"
+                ],
+                "type_": "crossover",
+                "uid": "3f0975e7-f87a-4a13-a2c1-6c7aed24f9c3",
+                "_class_path": "golem.core.optimisers.opt_history_objects.parent_operator/ParentOperator"
+            },
+            "uid": "b690e4a8-a7c0-4311-a9fb-b0eee7ec40bd",
+            "_class_path": "golem.core.optimisers.opt_history_objects.individual/Individual"
+        },
+        {
+            "fitness": {
+                "_values": [
+                    null
+                ],
+                "_class_path": "golem.core.optimisers.fitness.fitness/SingleObjFitness"
+            },
+            "graph": {
+                "_model_interface": null,
+                "operator": {
+                    "_nodes": [
+                        {
+                            "_input_shape": null,
+                            "_nodes_from": [
+                                "9d9ab608-e03b-49d5-80c7-8ecd237b17b1"
+                            ],
+                            "content": {
+                                "name": "flatten",
+                                "params": {},
+                                "dims": {
+                                    "dim_kind": "flatten",
+                                    "input": {
+                                        "channels": 25,
+                                        "side_size": 7
+                                    },
+                                    "flattened": 1225,
+                                    "output_dim": 1225
+                                },
+                                "parameter_count": 0
+                            },
+                            "uid": "b9378356-babb-4a2e-9f38-0624bc7d5169",
+                            "_class_path": "golem.core.dag.linked_graph_node/LinkedGraphNode"
+                        },
+                        {
+                            "_input_shape": null,
+                            "_nodes_from": [
+                                "ab3615ea-3d7e-4bfa-998f-2de5f12b781f"
+                            ],
+                            "content": {
+                                "name": "pooling2d",
+                                "params": {
+                                    "pool_size": 2,
+                                    "pool_stride": 2,
+                                    "mode": "max"
+                                },
+                                "dims": {
+                                    "dim_kind": "2d",
+                                    "input": {
+                                        "channels": 25,
+                                        "side_size": 28
+                                    },
+                                    "output": {
+                                        "channels": 25,
+                                        "side_size": 14
+                                    }
+                                },
+                                "parameter_count": 0
+                            },
+                            "uid": "9d9ab608-e03b-49d5-80c7-8ecd237b17b1",
+                            "_class_path": "golem.core.dag.linked_graph_node/LinkedGraphNode"
+                        },
+                        {
+                            "_input_shape": null,
+                            "_nodes_from": [
+                                "3ba46120-16ec-4b0b-bf27-1dbf1abf5b2d"
+                            ],
+                            "content": {
+                                "name": "conv2d",
+                                "params": {
+                                    "out_shape": 25,
+                                    "kernel_size": 3,
+                                    "activation": "tanh",
+                                    "stride": 1,
+                                    "padding": 1
+                                },
+                                "dims": {
+                                    "dim_kind": "2d",
+                                    "input": {
+                                        "channels": 5,
+                                        "side_size": 28
+                                    },
+                                    "output": {
+                                        "channels": 25,
+                                        "side_size": 28
+                                    }
+                                },
+                                "parameter_count": 450
+                            },
+                            "uid": "ab3615ea-3d7e-4bfa-998f-2de5f12b781f",
+                            "_class_path": "golem.core.dag.linked_graph_node/LinkedGraphNode"
+                        },
+                        {
+                            "_input_shape": null,
+                            "_nodes_from": [],
+                            "content": {
+                                "name": "conv2d",
+                                "params": {
+                                    "out_shape": 5,
+                                    "kernel_size": 3,
+                                    "activation": "tanh",
+                                    "stride": 1,
+                                    "padding": 1
+                                },
+                                "dims": {
+                                    "dim_kind": "2d",
+                                    "input": {
+                                        "channels": 1,
+                                        "side_size": 28
+                                    },
+                                    "output": {
+                                        "channels": 5,
+                                        "side_size": 28
+                                    }
+                                },
+                                "parameter_count": 450
+                            },
+                            "uid": "3ba46120-16ec-4b0b-bf27-1dbf1abf5b2d",
+                            "_class_path": "golem.core.dag.linked_graph_node/LinkedGraphNode"
+                        }
+                    ],
+                    "_postprocess_nodes": {
+                        "_class_path": "golem.core.dag.linked_graph/LinkedGraph._empty_postprocess"
+                    },
+                    "_class_path": "golem.core.dag.linked_graph/LinkedGraph"
+                },
+                "_class_path": "golem.core.dag.graph_delegate/GraphDelegate"
+            },
+            "metadata": {
+                "use_input_preprocessing": true,
+                "computation_time_in_seconds": 0.1933379000001878,
+                "evaluation_time_iso": "2024-08-01T00:38:55.058722"
+            },
+            "native_generation": null,
+            "parent_operator": {
+                "operators": [
+                    "CrossoverTypesEnum.subtree"
+                ],
+                "parent_individuals": [
+                    "8b2698ae-fca0-4331-87ed-9a20be6f4e8f",
+                    "dfb205ed-4d54-4bca-99c6-b396d39a3209"
+                ],
+                "type_": "crossover",
+                "uid": "3f0975e7-f87a-4a13-a2c1-6c7aed24f9c3",
+                "_class_path": "golem.core.optimisers.opt_history_objects.parent_operator/ParentOperator"
+            },
+            "uid": "53b88b14-ab43-4e12-b05e-50ceaa2a8207",
+            "_class_path": "golem.core.optimisers.opt_history_objects.individual/Individual"
+        },
+        {
+            "fitness": {
+                "_values": [
+                    null
+                ],
+                "_class_path": "golem.core.optimisers.fitness.fitness/SingleObjFitness"
+            },
+            "graph": {
+                "_model_interface": null,
+                "operator": {
+                    "_nodes": [
+                        {
+                            "_input_shape": null,
+                            "_nodes_from": [
+                                "ab3615ea-3d7e-4bfa-998f-2de5f12b781f"
+                            ],
+                            "content": {
+                                "name": "flatten",
+                                "params": {},
+                                "dims": {
+                                    "dim_kind": "flatten",
+                                    "input": {
+                                        "channels": 25,
+                                        "side_size": 14
+                                    },
+                                    "flattened": 4900,
+                                    "output_dim": 4900
+                                },
+                                "parameter_count": 0
+                            },
+                            "uid": "b9378356-babb-4a2e-9f38-0624bc7d5169",
+                            "_class_path": "golem.core.dag.linked_graph_node/LinkedGraphNode"
+                        },
+                        {
+                            "_input_shape": null,
+                            "_nodes_from": [
+                                "c77b6cb3-8c63-4c71-b152-d520204d44a2"
+                            ],
+                            "content": {
+                                "name": "conv2d",
+                                "params": {
+                                    "out_shape": 25,
+                                    "kernel_size": 3,
+                                    "activation": "tanh",
+                                    "stride": 1,
+                                    "padding": 1
+                                },
+                                "dims": {
+                                    "dim_kind": "2d",
+                                    "input": {
+                                        "channels": 1,
+                                        "side_size": 14
+                                    },
+                                    "output": {
+                                        "channels": 25,
+                                        "side_size": 14
+                                    }
+                                },
+                                "parameter_count": 2250
+                            },
+                            "uid": "ab3615ea-3d7e-4bfa-998f-2de5f12b781f",
+                            "_class_path": "golem.core.dag.linked_graph_node/LinkedGraphNode"
+                        },
+                        {
+                            "_input_shape": null,
+                            "_nodes_from": [],
+                            "content": {
+                                "name": "pooling2d",
+                                "params": {
+                                    "pool_size": 2,
+                                    "pool_stride": 2,
+                                    "mode": "max"
+                                },
+                                "dims": {
+                                    "dim_kind": "2d",
+                                    "input": {
+                                        "channels": 1,
+                                        "side_size": 28
+                                    },
+                                    "output": {
+                                        "channels": 1,
+                                        "side_size": 14
+                                    }
+                                },
+                                "parameter_count": 0
+                            },
+                            "uid": "c77b6cb3-8c63-4c71-b152-d520204d44a2",
+                            "_class_path": "golem.core.dag.linked_graph_node/LinkedGraphNode"
+                        }
+                    ],
+                    "_postprocess_nodes": {
+                        "_class_path": "golem.core.dag.linked_graph/LinkedGraph._empty_postprocess"
+                    },
+                    "_class_path": "golem.core.dag.linked_graph/LinkedGraph"
+                },
+                "_class_path": "golem.core.dag.graph_delegate/GraphDelegate"
+            },
+            "metadata": {
+                "use_input_preprocessing": true,
+                "computation_time_in_seconds": 0.1933379000001878,
+                "evaluation_time_iso": "2024-08-01T00:38:55.058722"
+            },
+            "native_generation": null,
+            "parent_operator": {
+                "operators": [
+                    "CrossoverTypesEnum.subtree"
+                ],
+                "parent_individuals": [
+                    "8b2698ae-fca0-4331-87ed-9a20be6f4e8f",
+                    "dfb205ed-4d54-4bca-99c6-b396d39a3209"
+                ],
+                "type_": "crossover",
+                "uid": "16cbb76b-30f7-4265-b1e0-e6c3e6d7d87e",
+                "_class_path": "golem.core.optimisers.opt_history_objects.parent_operator/ParentOperator"
+            },
+            "uid": "ef0852ce-3c68-4162-a891-67c139f19ab6",
+            "_class_path": "golem.core.optimisers.opt_history_objects.individual/Individual"
+        },
+        {
+            "fitness": {
+                "_values": [
+                    null
+                ],
+                "_class_path": "golem.core.optimisers.fitness.fitness/SingleObjFitness"
+            },
+            "graph": {
+                "_model_interface": null,
+                "operator": {
+                    "_nodes": [
+                        {
+                            "_input_shape": null,
+                            "_nodes_from": [
+                                "9d9ab608-e03b-49d5-80c7-8ecd237b17b1"
+                            ],
+                            "content": {
+                                "name": "flatten",
+                                "params": {},
+                                "dims": {
+                                    "dim_kind": "flatten",
+                                    "input": {
+                                        "channels": 25,
+                                        "side_size": 7
+                                    },
+                                    "flattened": 1225,
+                                    "output_dim": 1225
+                                },
+                                "parameter_count": 0
+                            },
+                            "uid": "b9378356-babb-4a2e-9f38-0624bc7d5169",
+                            "_class_path": "golem.core.dag.linked_graph_node/LinkedGraphNode"
+                        },
+                        {
+                            "_input_shape": null,
+                            "_nodes_from": [
+                                "9d9ab608-e03b-49d5-80c7-8ecd237b17b1"
+                            ],
+                            "content": {
+                                "name": "pooling2d",
+                                "params": {
+                                    "pool_size": 2,
+                                    "pool_stride": 2,
+                                    "mode": "max"
+                                },
+                                "dims": {
+                                    "dim_kind": "2d",
+                                    "input": {
+                                        "channels": 25,
+                                        "side_size": 14
+                                    },
+                                    "output": {
+                                        "channels": 25,
+                                        "side_size": 7
+                                    }
+                                },
+                                "parameter_count": 0
+                            },
+                            "uid": "9d9ab608-e03b-49d5-80c7-8ecd237b17b1",
+                            "_class_path": "golem.core.dag.linked_graph_node/LinkedGraphNode"
+                        },
+                        {
+                            "_input_shape": null,
+                            "_nodes_from": [
+                                "ab3615ea-3d7e-4bfa-998f-2de5f12b781f"
+                            ],
+                            "content": {
+                                "name": "pooling2d",
+                                "params": {
+                                    "pool_size": 2,
+                                    "pool_stride": 2,
+                                    "mode": "max"
+                                },
+                                "dims": {
+                                    "dim_kind": "2d",
+                                    "input": {
+                                        "channels": 25,
+                                        "side_size": 28
+                                    },
+                                    "output": {
+                                        "channels": 25,
+                                        "side_size": 14
+                                    }
+                                },
+                                "parameter_count": 0
+                            },
+                            "uid": "9d9ab608-e03b-49d5-80c7-8ecd237b17b1",
+                            "_class_path": "golem.core.dag.linked_graph_node/LinkedGraphNode"
+                        },
+                        {
+                            "_input_shape": null,
+                            "_nodes_from": [
+                                "3ba46120-16ec-4b0b-bf27-1dbf1abf5b2d"
+                            ],
+                            "content": {
+                                "name": "conv2d",
+                                "params": {
+                                    "out_shape": 25,
+                                    "kernel_size": 3,
+                                    "activation": "tanh",
+                                    "stride": 1,
+                                    "padding": 1
+                                },
+                                "dims": {
+                                    "dim_kind": "2d",
+                                    "input": {
+                                        "channels": 5,
+                                        "side_size": 28
+                                    },
+                                    "output": {
+                                        "channels": 25,
+                                        "side_size": 28
+                                    }
+                                },
+                                "parameter_count": 450
+                            },
+                            "uid": "ab3615ea-3d7e-4bfa-998f-2de5f12b781f",
+                            "_class_path": "golem.core.dag.linked_graph_node/LinkedGraphNode"
+                        },
+                        {
+                            "_input_shape": null,
+                            "_nodes_from": [],
+                            "content": {
+                                "name": "conv2d",
+                                "params": {
+                                    "out_shape": 5,
+                                    "kernel_size": 3,
+                                    "activation": "tanh",
+                                    "stride": 1,
+                                    "padding": 1
+                                },
+                                "dims": {
+                                    "dim_kind": "2d",
+                                    "input": {
+                                        "channels": 1,
+                                        "side_size": 28
+                                    },
+                                    "output": {
+                                        "channels": 5,
+                                        "side_size": 28
+                                    }
+                                },
+                                "parameter_count": 450
+                            },
+                            "uid": "3ba46120-16ec-4b0b-bf27-1dbf1abf5b2d",
+                            "_class_path": "golem.core.dag.linked_graph_node/LinkedGraphNode"
+                        }
+                    ],
+                    "_postprocess_nodes": {
+                        "_class_path": "golem.core.dag.linked_graph/LinkedGraph._empty_postprocess"
+                    },
+                    "_class_path": "golem.core.dag.linked_graph/LinkedGraph"
+                },
+                "_class_path": "golem.core.dag.graph_delegate/GraphDelegate"
+            },
+            "metadata": {
+                "use_input_preprocessing": true,
+                "computation_time_in_seconds": 0.1933379000001878,
+                "evaluation_time_iso": "2024-08-01T00:38:55.058722"
+            },
+            "native_generation": null,
+            "parent_operator": {
+                "operators": [
+                    "CrossoverTypesEnum.subtree"
+                ],
+                "parent_individuals": [
+                    "8b2698ae-fca0-4331-87ed-9a20be6f4e8f",
+                    "dfb205ed-4d54-4bca-99c6-b396d39a3209"
+                ],
+                "type_": "crossover",
+                "uid": "16cbb76b-30f7-4265-b1e0-e6c3e6d7d87e",
+                "_class_path": "golem.core.optimisers.opt_history_objects.parent_operator/ParentOperator"
+            },
+            "uid": "e2edb537-902a-44c1-b03c-e44ed3c48df2",
+            "_class_path": "golem.core.optimisers.opt_history_objects.individual/Individual"
+        },
+        {
+            "fitness": {
+                "_values": [
+                    null
+                ],
+                "_class_path": "golem.core.optimisers.fitness.fitness/SingleObjFitness"
+            },
+            "graph": {
+                "_model_interface": null,
+                "operator": {
+                    "_nodes": [
+                        {
+                            "_input_shape": null,
+                            "_nodes_from": [
+                                "ab3615ea-3d7e-4bfa-998f-2de5f12b781f"
+                            ],
+                            "content": {
+                                "name": "flatten",
+                                "params": {},
+                                "dims": {
+                                    "dim_kind": "flatten",
+                                    "input": {
+                                        "channels": 25,
+                                        "side_size": 7
+                                    },
+                                    "flattened": 1225,
+                                    "output_dim": 1225
+                                },
+                                "parameter_count": 0
+                            },
+                            "uid": "b9378356-babb-4a2e-9f38-0624bc7d5169",
+                            "_class_path": "golem.core.dag.linked_graph_node/LinkedGraphNode"
+                        },
+                        {
+                            "_input_shape": null,
+                            "_nodes_from": [],
+                            "content": {
+                                "name": "conv2d",
+                                "params": {
+                                    "out_shape": 25,
+                                    "kernel_size": 3,
+                                    "activation": "tanh",
+                                    "stride": 1,
+                                    "padding": 1
+                                },
+                                "dims": {
+                                    "dim_kind": "2d",
+                                    "input": {
+                                        "channels": 1,
+                                        "side_size": 28
+                                    },
+                                    "output": {
+                                        "channels": 25,
+                                        "side_size": 28
+                                    }
+                                },
+                                "parameter_count": 2250
+                            },
+                            "uid": "ab3615ea-3d7e-4bfa-998f-2de5f12b781f",
+                            "_class_path": "golem.core.dag.linked_graph_node/LinkedGraphNode"
+                        }
+                    ],
+                    "_postprocess_nodes": {
+                        "_class_path": "golem.core.dag.linked_graph/LinkedGraph._empty_postprocess"
+                    },
+                    "_class_path": "golem.core.dag.linked_graph/LinkedGraph"
+                },
+                "_class_path": "golem.core.dag.graph_delegate/GraphDelegate"
+            },
+            "metadata": {
+                "use_input_preprocessing": true,
+                "computation_time_in_seconds": 0.1933379000001878,
+                "evaluation_time_iso": "2024-08-01T00:38:55.058722"
+            },
+            "native_generation": null,
+            "parent_operator": {
+                "operators": [
+                    "CrossoverTypesEnum.subtree"
+                ],
+                "parent_individuals": [
+                    "c5d86ca8-6e41-4227-a9d6-7fc8ccaea69a",
+                    "326e8b1c-1534-4172-ab0e-f3acf443fad5"
+                ],
+                "type_": "crossover",
+                "uid": "ac8ca075-9c58-4fc5-aa3c-c15cc4064bbe",
+                "_class_path": "golem.core.optimisers.opt_history_objects.parent_operator/ParentOperator"
+            },
+            "uid": "891a478f-3c2f-4d22-819b-5b12945e77bc",
+            "_class_path": "golem.core.optimisers.opt_history_objects.individual/Individual"
+        },
+        {
+            "fitness": {
+                "_values": [
+                    null
+                ],
+                "_class_path": "golem.core.optimisers.fitness.fitness/SingleObjFitness"
+            },
+            "graph": {
+                "_model_interface": null,
+                "operator": {
+                    "_nodes": [
+                        {
+                            "_input_shape": null,
+                            "_nodes_from": [
+                                "9d9ab608-e03b-49d5-80c7-8ecd237b17b1"
+                            ],
+                            "content": {
+                                "name": "flatten",
+                                "params": {},
+                                "dims": {
+                                    "dim_kind": "flatten",
+                                    "input": {
+                                        "channels": 25,
+                                        "side_size": 14
+                                    },
+                                    "flattened": 4900,
+                                    "output_dim": 4900
+                                },
+                                "parameter_count": 0
+                            },
+                            "uid": "b9378356-babb-4a2e-9f38-0624bc7d5169",
+                            "_class_path": "golem.core.dag.linked_graph_node/LinkedGraphNode"
+                        },
+                        {
+                            "_input_shape": null,
+                            "_nodes_from": [
+                                "9d9ab608-e03b-49d5-80c7-8ecd237b17b1"
+                            ],
+                            "content": {
+                                "name": "pooling2d",
+                                "params": {
+                                    "pool_size": 2,
+                                    "pool_stride": 2,
+                                    "mode": "max"
+                                },
+                                "dims": {
+                                    "dim_kind": "2d",
+                                    "input": {
+                                        "channels": 25,
+                                        "side_size": 28
+                                    },
+                                    "output": {
+                                        "channels": 25,
+                                        "side_size": 14
+                                    }
+                                },
+                                "parameter_count": 0
+                            },
+                            "uid": "9d9ab608-e03b-49d5-80c7-8ecd237b17b1",
+                            "_class_path": "golem.core.dag.linked_graph_node/LinkedGraphNode"
+                        },
+                        {
+                            "_input_shape": null,
+                            "_nodes_from": [
+                                "ab3615ea-3d7e-4bfa-998f-2de5f12b781f"
+                            ],
+                            "content": {
+                                "name": "pooling2d",
+                                "params": {
+                                    "pool_size": 2,
+                                    "pool_stride": 2,
+                                    "mode": "max"
+                                },
+                                "dims": {
+                                    "dim_kind": "2d",
+                                    "input": {
+                                        "channels": 25,
+                                        "side_size": 14
+                                    },
+                                    "output": {
+                                        "channels": 25,
+                                        "side_size": 7
+                                    }
+                                },
+                                "parameter_count": 0
+                            },
+                            "uid": "9d9ab608-e03b-49d5-80c7-8ecd237b17b1",
+                            "_class_path": "golem.core.dag.linked_graph_node/LinkedGraphNode"
+                        },
+                        {
+                            "_input_shape": null,
+                            "_nodes_from": [
+                                "c77b6cb3-8c63-4c71-b152-d520204d44a2"
+                            ],
+                            "content": {
+                                "name": "conv2d",
+                                "params": {
+                                    "out_shape": 25,
+                                    "kernel_size": 3,
+                                    "activation": "tanh",
+                                    "stride": 1,
+                                    "padding": 1
+                                },
+                                "dims": {
+                                    "dim_kind": "2d",
+                                    "input": {
+                                        "channels": 5,
+                                        "side_size": 14
+                                    },
+                                    "output": {
+                                        "channels": 25,
+                                        "side_size": 14
+                                    }
+                                },
+                                "parameter_count": 450
+                            },
+                            "uid": "ab3615ea-3d7e-4bfa-998f-2de5f12b781f",
+                            "_class_path": "golem.core.dag.linked_graph_node/LinkedGraphNode"
+                        },
+                        {
+                            "_input_shape": null,
+                            "_nodes_from": [
+                                "3ba46120-16ec-4b0b-bf27-1dbf1abf5b2d"
+                            ],
+                            "content": {
+                                "name": "pooling2d",
+                                "params": {
+                                    "pool_size": 2,
+                                    "pool_stride": 2,
+                                    "mode": "max"
+                                },
+                                "dims": {
+                                    "dim_kind": "2d",
+                                    "input": {
+                                        "channels": 5,
+                                        "side_size": 28
+                                    },
+                                    "output": {
+                                        "channels": 5,
+                                        "side_size": 14
+                                    }
+                                },
+                                "parameter_count": 0
+                            },
+                            "uid": "c77b6cb3-8c63-4c71-b152-d520204d44a2",
+                            "_class_path": "golem.core.dag.linked_graph_node/LinkedGraphNode"
+                        },
+                        {
+                            "_input_shape": null,
+                            "_nodes_from": [],
+                            "content": {
+                                "name": "conv2d",
+                                "params": {
+                                    "out_shape": 5,
+                                    "kernel_size": 3,
+                                    "activation": "tanh",
+                                    "stride": 1,
+                                    "padding": 1
+                                },
+                                "dims": {
+                                    "dim_kind": "2d",
+                                    "input": {
+                                        "channels": 1,
+                                        "side_size": 28
+                                    },
+                                    "output": {
+                                        "channels": 5,
+                                        "side_size": 28
+                                    }
+                                },
+                                "parameter_count": 450
+                            },
+                            "uid": "3ba46120-16ec-4b0b-bf27-1dbf1abf5b2d",
+                            "_class_path": "golem.core.dag.linked_graph_node/LinkedGraphNode"
+                        }
+                    ],
+                    "_postprocess_nodes": {
+                        "_class_path": "golem.core.dag.linked_graph/LinkedGraph._empty_postprocess"
+                    },
+                    "_class_path": "golem.core.dag.linked_graph/LinkedGraph"
+                },
+                "_class_path": "golem.core.dag.graph_delegate/GraphDelegate"
+            },
+            "metadata": {
+                "use_input_preprocessing": true,
+                "computation_time_in_seconds": 0.1933379000001878,
+                "evaluation_time_iso": "2024-08-01T00:38:55.058722"
+            },
+            "native_generation": null,
+            "parent_operator": {
+                "operators": [
+                    "CrossoverTypesEnum.subtree"
+                ],
+                "parent_individuals": [
+                    "c5d86ca8-6e41-4227-a9d6-7fc8ccaea69a",
+                    "326e8b1c-1534-4172-ab0e-f3acf443fad5"
+                ],
+                "type_": "crossover",
+                "uid": "ac8ca075-9c58-4fc5-aa3c-c15cc4064bbe",
+                "_class_path": "golem.core.optimisers.opt_history_objects.parent_operator/ParentOperator"
+            },
+            "uid": "db101bf1-cee8-47e8-a037-bca65f4af8bc",
+            "_class_path": "golem.core.optimisers.opt_history_objects.individual/Individual"
+        },
+        {
+            "fitness": {
+                "_weights": [
+                    1,
+                    1
+                ],
+                "wvalues": [
+                    0.6744858305023272,
+                    13160
+                ],
+                "_class_path": "golem.core.optimisers.fitness.multi_objective_fitness/MultiObjFitness"
+            },
+            "graph": {
+                "_model_interface": null,
+                "operator": {
+                    "_nodes": [
+                        {
+                            "_input_shape": null,
+                            "_nodes_from": [],
+                            "content": {
+                                "name": "conv2d",
+                                "params": {
+                                    "out_shape": 5,
+                                    "kernel_size": 3,
+                                    "activation": "tanh",
+                                    "stride": 1,
+                                    "padding": 1
+                                },
+                                "dims": {
+                                    "dim_kind": "2d",
+                                    "input": {
+                                        "channels": 1,
+                                        "side_size": 28
+                                    },
+                                    "output": {
+                                        "channels": 5,
+                                        "side_size": 28
+                                    }
+                                },
+                                "parameter_count": 450
+                            },
+                            "uid": "3ba46120-16ec-4b0b-bf27-1dbf1abf5b2d",
+                            "_class_path": "golem.core.dag.linked_graph_node/LinkedGraphNode"
+                        },
+                        {
+                            "_input_shape": null,
+                            "_nodes_from": [
+                                "3ba46120-16ec-4b0b-bf27-1dbf1abf5b2d"
+                            ],
+                            "content": {
+                                "name": "pooling2d",
+                                "params": {
+                                    "pool_size": 2,
+                                    "pool_stride": 2,
+                                    "mode": "max"
+                                },
+                                "dims": {
+                                    "dim_kind": "2d",
+                                    "input": {
+                                        "channels": 5,
+                                        "side_size": 28
+                                    },
+                                    "output": {
+                                        "channels": 5,
+                                        "side_size": 14
+                                    }
+                                },
+                                "parameter_count": 0
+                            },
+                            "uid": "c77b6cb3-8c63-4c71-b152-d520204d44a2",
+                            "_class_path": "golem.core.dag.linked_graph_node/LinkedGraphNode"
+                        },
+                        {
+                            "_input_shape": null,
+                            "_nodes_from": [
+                                "c77b6cb3-8c63-4c71-b152-d520204d44a2"
+                            ],
+                            "content": {
+                                "name": "conv2d",
+                                "params": {
+                                    "out_shape": 25,
+                                    "kernel_size": 3,
+                                    "activation": "tanh",
+                                    "stride": 1,
+                                    "padding": 1
+                                },
+                                "dims": {
+                                    "dim_kind": "2d",
+                                    "input": {
+                                        "channels": 5,
+                                        "side_size": 14
+                                    },
+                                    "output": {
+                                        "channels": 25,
+                                        "side_size": 14
+                                    }
+                                },
+                                "parameter_count": 450
+                            },
+                            "uid": "ab3615ea-3d7e-4bfa-998f-2de5f12b781f",
+                            "_class_path": "golem.core.dag.linked_graph_node/LinkedGraphNode"
+                        },
+                        {
+                            "_input_shape": null,
+                            "_nodes_from": [
+                                "ab3615ea-3d7e-4bfa-998f-2de5f12b781f"
+                            ],
+                            "content": {
+                                "name": "pooling2d",
+                                "params": {
+                                    "pool_size": 2,
+                                    "pool_stride": 2,
+                                    "mode": "max"
+                                },
+                                "dims": {
+                                    "dim_kind": "2d",
+                                    "input": {
+                                        "channels": 25,
+                                        "side_size": 14
+                                    },
+                                    "output": {
+                                        "channels": 25,
+                                        "side_size": 7
+                                    }
+                                },
+                                "parameter_count": 0
+                            },
+                            "uid": "9d9ab608-e03b-49d5-80c7-8ecd237b17b1",
+                            "_class_path": "golem.core.dag.linked_graph_node/LinkedGraphNode"
+                        },
+                        {
+                            "_input_shape": null,
+                            "_nodes_from": [
+                                "9d9ab608-e03b-49d5-80c7-8ecd237b17b1"
+                            ],
+                            "content": {
+                                "name": "flatten",
+                                "params": {},
+                                "dims": {
+                                    "dim_kind": "flatten",
+                                    "input": {
+                                        "channels": 25,
+                                        "side_size": 7
+                                    },
+                                    "flattened": 1225,
+                                    "output_dim": 1225
+                                },
+                                "parameter_count": 0
+                            },
+                            "uid": "b9378356-babb-4a2e-9f38-0624bc7d5169",
+                            "_class_path": "golem.core.dag.linked_graph_node/LinkedGraphNode"
+                        }
+                    ],
+                    "_postprocess_nodes": {
+                        "_class_path": "golem.core.dag.linked_graph/LinkedGraph._empty_postprocess"
+                    },
+                    "_class_path": "golem.core.dag.linked_graph/LinkedGraph"
+                },
+                "_class_path": "golem.core.dag.graph_delegate/GraphDelegate"
+            },
+            "metadata": {
+                "use_input_preprocessing": true,
+                "computation_time_in_seconds": 0.1933379000001878,
+                "evaluation_time_iso": "2024-08-01T00:38:55.058722"
+            },
+            "native_generation": 0,
+            "parent_operator": null,
+            "uid": "c5d86ca8-6e41-4227-a9d6-7fc8ccaea69a",
+            "_class_path": "golem.core.optimisers.opt_history_objects.individual/Individual"
+        },
+        {
+            "fitness": {
+                "_weights": [
+                    1,
+                    1
+                ],
+                "wvalues": [
+                    0.4811018174142402,
+                    49910
+                ],
+                "_class_path": "golem.core.optimisers.fitness.multi_objective_fitness/MultiObjFitness"
+            },
+            "graph": {
+                "_model_interface": null,
+                "operator": {
+                    "_nodes": [
+                        {
+                            "_input_shape": null,
+                            "_nodes_from": [],
+                            "content": {
+                                "name": "conv2d",
+                                "params": {
+                                    "out_shape": 5,
+                                    "kernel_size": 3,
+                                    "activation": "tanh",
+                                    "stride": 1,
+                                    "padding": 1
+                                },
+                                "dims": {
+                                    "dim_kind": "2d",
+                                    "input": {
+                                        "channels": 1,
+                                        "side_size": 28
+                                    },
+                                    "output": {
+                                        "channels": 5,
+                                        "side_size": 28
+                                    }
+                                },
+                                "parameter_count": 450
+                            },
+                            "uid": "3ba46120-16ec-4b0b-bf27-1dbf1abf5b2d",
+                            "_class_path": "golem.core.dag.linked_graph_node/LinkedGraphNode"
+                        },
+                        {
+                            "_input_shape": null,
+                            "_nodes_from": [
+                                "3ba46120-16ec-4b0b-bf27-1dbf1abf5b2d"
+                            ],
+                            "content": {
+                                "name": "conv2d",
+                                "params": {
+                                    "out_shape": 25,
+                                    "kernel_size": 3,
+                                    "activation": "tanh",
+                                    "stride": 1,
+                                    "padding": 1
+                                },
+                                "dims": {
+                                    "dim_kind": "2d",
+                                    "input": {
+                                        "channels": 5,
+                                        "side_size": 28
+                                    },
+                                    "output": {
+                                        "channels": 25,
+                                        "side_size": 28
+                                    }
+                                },
+                                "parameter_count": 450
+                            },
+                            "uid": "ab3615ea-3d7e-4bfa-998f-2de5f12b781f",
+                            "_class_path": "golem.core.dag.linked_graph_node/LinkedGraphNode"
+                        },
+                        {
+                            "_input_shape": null,
+                            "_nodes_from": [
+                                "ab3615ea-3d7e-4bfa-998f-2de5f12b781f"
+                            ],
+                            "content": {
+                                "name": "pooling2d",
+                                "params": {
+                                    "pool_size": 2,
+                                    "pool_stride": 2,
+                                    "mode": "max"
+                                },
+                                "dims": {
+                                    "dim_kind": "2d",
+                                    "input": {
+                                        "channels": 25,
+                                        "side_size": 28
+                                    },
+                                    "output": {
+                                        "channels": 25,
+                                        "side_size": 14
+                                    }
+                                },
+                                "parameter_count": 0
+                            },
+                            "uid": "9d9ab608-e03b-49d5-80c7-8ecd237b17b1",
+                            "_class_path": "golem.core.dag.linked_graph_node/LinkedGraphNode"
+                        },
+                        {
+                            "_input_shape": null,
+                            "_nodes_from": [
+                                "9d9ab608-e03b-49d5-80c7-8ecd237b17b1"
+                            ],
+                            "content": {
+                                "name": "flatten",
+                                "params": {},
+                                "dims": {
+                                    "dim_kind": "flatten",
+                                    "input": {
+                                        "channels": 25,
+                                        "side_size": 14
+                                    },
+                                    "flattened": 4900,
+                                    "output_dim": 4900
+                                },
+                                "parameter_count": 0
+                            },
+                            "uid": "b9378356-babb-4a2e-9f38-0624bc7d5169",
+                            "_class_path": "golem.core.dag.linked_graph_node/LinkedGraphNode"
+                        }
+                    ],
+                    "_postprocess_nodes": {
+                        "_class_path": "golem.core.dag.linked_graph/LinkedGraph._empty_postprocess"
+                    },
+                    "_class_path": "golem.core.dag.linked_graph/LinkedGraph"
+                },
+                "_class_path": "golem.core.dag.graph_delegate/GraphDelegate"
+            },
+            "metadata": {
+                "use_input_preprocessing": true,
+                "computation_time_in_seconds": 0.19163130000015371,
+                "evaluation_time_iso": "2024-08-01T00:38:50.205343"
+            },
+            "native_generation": 1,
+            "parent_operator": {
+                "operators": [
+                    "MutationTypesEnum.single_drop"
+                ],
+                "parent_individuals": [
+                    "c5d86ca8-6e41-4227-a9d6-7fc8ccaea69a"
+                ],
+                "type_": "mutation",
+                "uid": "4a9d5ee8-b51d-402b-86c3-cde42c038080",
+                "_class_path": "golem.core.optimisers.opt_history_objects.parent_operator/ParentOperator"
+            },
+            "uid": "8b2698ae-fca0-4331-87ed-9a20be6f4e8f",
+            "_class_path": "golem.core.optimisers.opt_history_objects.individual/Individual"
+        },
+        {
+            "fitness": {
+                "_weights": [
+                    1,
+                    1
+                ],
+                "wvalues": [
+                    0.36473604716360064,
+                    14510
+                ],
+                "_class_path": "golem.core.optimisers.fitness.multi_objective_fitness/MultiObjFitness"
+            },
+            "graph": {
+                "_model_interface": null,
+                "operator": {
+                    "_nodes": [
+                        {
+                            "_input_shape": null,
+                            "_nodes_from": [],
+                            "content": {
+                                "name": "pooling2d",
+                                "params": {
+                                    "pool_size": 2,
+                                    "pool_stride": 2,
+                                    "mode": "max"
+                                },
+                                "dims": {
+                                    "dim_kind": "2d",
+                                    "input": {
+                                        "channels": 1,
+                                        "side_size": 28
+                                    },
+                                    "output": {
+                                        "channels": 1,
+                                        "side_size": 14
+                                    }
+                                },
+                                "parameter_count": 0
+                            },
+                            "uid": "c77b6cb3-8c63-4c71-b152-d520204d44a2",
+                            "_class_path": "golem.core.dag.linked_graph_node/LinkedGraphNode"
+                        },
+                        {
+                            "_input_shape": null,
+                            "_nodes_from": [
+                                "c77b6cb3-8c63-4c71-b152-d520204d44a2"
+                            ],
+                            "content": {
+                                "name": "conv2d",
+                                "params": {
+                                    "out_shape": 25,
+                                    "kernel_size": 3,
+                                    "activation": "tanh",
+                                    "stride": 1,
+                                    "padding": 1
+                                },
+                                "dims": {
+                                    "dim_kind": "2d",
+                                    "input": {
+                                        "channels": 1,
+                                        "side_size": 14
+                                    },
+                                    "output": {
+                                        "channels": 25,
+                                        "side_size": 14
+                                    }
+                                },
+                                "parameter_count": 2250
+                            },
+                            "uid": "ab3615ea-3d7e-4bfa-998f-2de5f12b781f",
+                            "_class_path": "golem.core.dag.linked_graph_node/LinkedGraphNode"
+                        },
+                        {
+                            "_input_shape": null,
+                            "_nodes_from": [
+                                "ab3615ea-3d7e-4bfa-998f-2de5f12b781f"
+                            ],
+                            "content": {
+                                "name": "pooling2d",
+                                "params": {
+                                    "pool_size": 2,
+                                    "pool_stride": 2,
+                                    "mode": "max"
+                                },
+                                "dims": {
+                                    "dim_kind": "2d",
+                                    "input": {
+                                        "channels": 25,
+                                        "side_size": 14
+                                    },
+                                    "output": {
+                                        "channels": 25,
+                                        "side_size": 7
+                                    }
+                                },
+                                "parameter_count": 0
+                            },
+                            "uid": "9d9ab608-e03b-49d5-80c7-8ecd237b17b1",
+                            "_class_path": "golem.core.dag.linked_graph_node/LinkedGraphNode"
+                        },
+                        {
+                            "_input_shape": null,
+                            "_nodes_from": [
+                                "9d9ab608-e03b-49d5-80c7-8ecd237b17b1"
+                            ],
+                            "content": {
+                                "name": "flatten",
+                                "params": {},
+                                "dims": {
+                                    "dim_kind": "flatten",
+                                    "input": {
+                                        "channels": 25,
+                                        "side_size": 7
+                                    },
+                                    "flattened": 1225,
+                                    "output_dim": 1225
+                                },
+                                "parameter_count": 0
+                            },
+                            "uid": "b9378356-babb-4a2e-9f38-0624bc7d5169",
+                            "_class_path": "golem.core.dag.linked_graph_node/LinkedGraphNode"
+                        }
+                    ],
+                    "_postprocess_nodes": {
+                        "_class_path": "golem.core.dag.linked_graph/LinkedGraph._empty_postprocess"
+                    },
+                    "_class_path": "golem.core.dag.linked_graph/LinkedGraph"
+                },
+                "_class_path": "golem.core.dag.graph_delegate/GraphDelegate"
+            },
+            "metadata": {
+                "use_input_preprocessing": true,
+                "computation_time_in_seconds": 0.19163130000015371,
+                "evaluation_time_iso": "2024-08-01T00:38:50.205343"
+            },
+            "native_generation": 1,
+            "parent_operator": {
+                "operators": [
+                    "MutationTypesEnum.single_drop"
+                ],
+                "parent_individuals": [
+                    "c5d86ca8-6e41-4227-a9d6-7fc8ccaea69a"
+                ],
+                "type_": "mutation",
+                "uid": "1e73f15d-9c4e-4507-8751-9442ff92b2b1",
+                "_class_path": "golem.core.optimisers.opt_history_objects.parent_operator/ParentOperator"
+            },
+            "uid": "dfb205ed-4d54-4bca-99c6-b396d39a3209",
+            "_class_path": "golem.core.optimisers.opt_history_objects.individual/Individual"
+        },
+        {
+            "fitness": {
+                "_weights": [
+                    1,
+                    1
+                ],
+                "wvalues": [
+                    0.018092983640471738,
+                    51260
+                ],
+                "_class_path": "golem.core.optimisers.fitness.multi_objective_fitness/MultiObjFitness"
+            },
+            "graph": {
+                "_model_interface": null,
+                "operator": {
+                    "_nodes": [
+                        {
+                            "_input_shape": null,
+                            "_nodes_from": [
+                                "9d9ab608-e03b-49d5-80c7-8ecd237b17b1"
+                            ],
+                            "content": {
+                                "name": "flatten",
+                                "params": {},
+                                "dims": {
+                                    "dim_kind": "flatten",
+                                    "input": {
+                                        "channels": 25,
+                                        "side_size": 14
+                                    },
+                                    "flattened": 4900,
+                                    "output_dim": 4900
+                                },
+                                "parameter_count": 0
+                            },
+                            "uid": "b9378356-babb-4a2e-9f38-0624bc7d5169",
+                            "_class_path": "golem.core.dag.linked_graph_node/LinkedGraphNode"
+                        },
+                        {
+                            "_input_shape": null,
+                            "_nodes_from": [
+                                "ab3615ea-3d7e-4bfa-998f-2de5f12b781f"
+                            ],
+                            "content": {
+                                "name": "pooling2d",
+                                "params": {
+                                    "pool_size": 2,
+                                    "pool_stride": 2,
+                                    "mode": "max"
+                                },
+                                "dims": {
+                                    "dim_kind": "2d",
+                                    "input": {
+                                        "channels": 25,
+                                        "side_size": 28
+                                    },
+                                    "output": {
+                                        "channels": 25,
+                                        "side_size": 14
+                                    }
+                                },
+                                "parameter_count": 0
+                            },
+                            "uid": "9d9ab608-e03b-49d5-80c7-8ecd237b17b1",
+                            "_class_path": "golem.core.dag.linked_graph_node/LinkedGraphNode"
+                        },
+                        {
+                            "_input_shape": null,
+                            "_nodes_from": [],
+                            "content": {
+                                "name": "conv2d",
+                                "params": {
+                                    "out_shape": 25,
+                                    "kernel_size": 3,
+                                    "activation": "tanh",
+                                    "stride": 1,
+                                    "padding": 1
+                                },
+                                "dims": {
+                                    "dim_kind": "2d",
+                                    "input": {
+                                        "channels": 1,
+                                        "side_size": 28
+                                    },
+                                    "output": {
+                                        "channels": 25,
+                                        "side_size": 28
+                                    }
+                                },
+                                "parameter_count": 2250
+                            },
+                            "uid": "ab3615ea-3d7e-4bfa-998f-2de5f12b781f",
+                            "_class_path": "golem.core.dag.linked_graph_node/LinkedGraphNode"
+                        }
+                    ],
+                    "_postprocess_nodes": {
+                        "_class_path": "golem.core.dag.linked_graph/LinkedGraph._empty_postprocess"
+                    },
+                    "_class_path": "golem.core.dag.linked_graph/LinkedGraph"
+                },
+                "_class_path": "golem.core.dag.graph_delegate/GraphDelegate"
+            },
+            "metadata": {
+                "use_input_preprocessing": true,
+                "computation_time_in_seconds": 0.1933379000001878,
+                "evaluation_time_iso": "2024-08-01T00:38:55.058722"
+            },
+            "native_generation": 2,
+            "parent_operator": {
+                "operators": [
+                    "MutationTypesEnum.single_drop"
+                ],
+                "parent_individuals": [
+                    "b690e4a8-a7c0-4311-a9fb-b0eee7ec40bd"
+                ],
+                "type_": "mutation",
+                "uid": "1a980cbf-b9af-4eb6-bf70-eb22cf1544a2",
+                "_class_path": "golem.core.optimisers.opt_history_objects.parent_operator/ParentOperator"
+            },
+            "uid": "326e8b1c-1534-4172-ab0e-f3acf443fad5",
+            "_class_path": "golem.core.optimisers.opt_history_objects.individual/Individual"
+        },
+        {
+            "fitness": {
+                "_weights": [
+                    1,
+                    1
+                ],
+                "wvalues": [
+                    0.2008530114407594,
+                    14510
+                ],
+                "_class_path": "golem.core.optimisers.fitness.multi_objective_fitness/MultiObjFitness"
+            },
+            "graph": {
+                "_model_interface": null,
+                "operator": {
+                    "_nodes": [
+                        {
+                            "_input_shape": null,
+                            "_nodes_from": [
+                                "9d9ab608-e03b-49d5-80c7-8ecd237b17b1"
+                            ],
+                            "content": {
+                                "name": "flatten",
+                                "params": {},
+                                "dims": {
+                                    "dim_kind": "flatten",
+                                    "input": {
+                                        "channels": 25,
+                                        "side_size": 7
+                                    },
+                                    "flattened": 1225,
+                                    "output_dim": 1225
+                                },
+                                "parameter_count": 0
+                            },
+                            "uid": "b9378356-babb-4a2e-9f38-0624bc7d5169",
+                            "_class_path": "golem.core.dag.linked_graph_node/LinkedGraphNode"
+                        },
+                        {
+                            "_input_shape": null,
+                            "_nodes_from": [
+                                "ab3615ea-3d7e-4bfa-998f-2de5f12b781f"
+                            ],
+                            "content": {
+                                "name": "pooling2d",
+                                "params": {
+                                    "pool_size": 2,
+                                    "pool_stride": 2,
+                                    "mode": "max"
+                                },
+                                "dims": {
+                                    "dim_kind": "2d",
+                                    "input": {
+                                        "channels": 25,
+                                        "side_size": 15
+                                    },
+                                    "output": {
+                                        "channels": 25,
+                                        "side_size": 7
+                                    }
+                                },
+                                "parameter_count": 0
+                            },
+                            "uid": "9d9ab608-e03b-49d5-80c7-8ecd237b17b1",
+                            "_class_path": "golem.core.dag.linked_graph_node/LinkedGraphNode"
+                        },
+                        {
+                            "_input_shape": null,
+                            "_nodes_from": [
+                                "703b08a9-6b89-47c8-8402-a1502f829262"
+                            ],
+                            "content": {
+                                "name": "conv2d",
+                                "params": {
+                                    "out_shape": 25,
+                                    "kernel_size": 3,
+                                    "activation": "tanh",
+                                    "stride": 1,
+                                    "padding": 1
+                                },
+                                "dims": {
+                                    "dim_kind": "2d",
+                                    "input": {
+                                        "channels": 1,
+                                        "side_size": 15
+                                    },
+                                    "output": {
+                                        "channels": 25,
+                                        "side_size": 15
+                                    }
+                                },
+                                "parameter_count": 2250
+                            },
+                            "uid": "ab3615ea-3d7e-4bfa-998f-2de5f12b781f",
+                            "_class_path": "golem.core.dag.linked_graph_node/LinkedGraphNode"
+                        },
+                        {
+                            "_input_shape": null,
+                            "_nodes_from": [],
+                            "content": {
+                                "name": "pooling2d",
+                                "params": {
+                                    "pool_size": 2,
+                                    "pool_stride": 2,
+                                    "mode": "avg",
+                                    "padding": [
+                                        1,
+                                        1
+                                    ]
+                                },
+                                "dims": {
+                                    "dim_kind": "2d",
+                                    "input": {
+                                        "channels": 1,
+                                        "side_size": 28
+                                    },
+                                    "output": {
+                                        "channels": 1,
+                                        "side_size": 15
+                                    }
+                                },
+                                "parameter_count": 0
+                            },
+                            "uid": "703b08a9-6b89-47c8-8402-a1502f829262",
+                            "_class_path": "golem.core.dag.linked_graph_node/LinkedGraphNode"
+                        }
+                    ],
+                    "_postprocess_nodes": {
+                        "_class_path": "golem.core.dag.linked_graph/LinkedGraph._empty_postprocess"
+                    },
+                    "_class_path": "golem.core.dag.linked_graph/LinkedGraph"
+                },
+                "_class_path": "golem.core.dag.graph_delegate/GraphDelegate"
+            },
+            "metadata": {
+                "use_input_preprocessing": true,
+                "computation_time_in_seconds": 0.1933379000001878,
+                "evaluation_time_iso": "2024-08-01T00:38:55.058722"
+            },
+            "native_generation": 2,
+            "parent_operator": {
+                "operators": [
+                    "MutationTypesEnum.single_change"
+                ],
+                "parent_individuals": [
+                    "53b88b14-ab43-4e12-b05e-50ceaa2a8207"
+                ],
+                "type_": "mutation",
+                "uid": "4f6c44fa-7ac5-4c8d-85ac-1a792f6db52e",
+                "_class_path": "golem.core.optimisers.opt_history_objects.parent_operator/ParentOperator"
+            },
+            "uid": "6dffb06f-a1cb-4804-9b8d-545f54a1fa49",
+            "_class_path": "golem.core.optimisers.opt_history_objects.individual/Individual"
+        },
+        {
+            "fitness": {
+                "_weights": [
+                    1,
+                    1
+                ],
+                "wvalues": [
+                    0.33601020173166174,
+                    51260
+                ],
+                "_class_path": "golem.core.optimisers.fitness.multi_objective_fitness/MultiObjFitness"
+            },
+            "graph": {
+                "_model_interface": null,
+                "operator": {
+                    "_nodes": [
+                        {
+                            "_input_shape": null,
+                            "_nodes_from": [
+                                "ab3615ea-3d7e-4bfa-998f-2de5f12b781f"
+                            ],
+                            "content": {
+                                "name": "flatten",
+                                "params": {},
+                                "dims": {
+                                    "dim_kind": "flatten",
+                                    "input": {
+                                        "channels": 25,
+                                        "side_size": 14
+                                    },
+                                    "flattened": 4900,
+                                    "output_dim": 4900
+                                },
+                                "parameter_count": 0
+                            },
+                            "uid": "b9378356-babb-4a2e-9f38-0624bc7d5169",
+                            "_class_path": "golem.core.dag.linked_graph_node/LinkedGraphNode"
+                        },
+                        {
+                            "_input_shape": null,
+                            "_nodes_from": [
+                                "c77b6cb3-8c63-4c71-b152-d520204d44a2"
+                            ],
+                            "content": {
+                                "name": "conv2d",
+                                "params": {
+                                    "out_shape": 25,
+                                    "kernel_size": 3,
+                                    "activation": "tanh",
+                                    "stride": 1,
+                                    "padding": 1
+                                },
+                                "dims": {
+                                    "dim_kind": "2d",
+                                    "input": {
+                                        "channels": 1,
+                                        "side_size": 14
+                                    },
+                                    "output": {
+                                        "channels": 25,
+                                        "side_size": 14
+                                    }
+                                },
+                                "parameter_count": 2250
+                            },
+                            "uid": "ab3615ea-3d7e-4bfa-998f-2de5f12b781f",
+                            "_class_path": "golem.core.dag.linked_graph_node/LinkedGraphNode"
+                        },
+                        {
+                            "_input_shape": null,
+                            "_nodes_from": [],
+                            "content": {
+                                "name": "pooling2d",
+                                "params": {
+                                    "pool_size": 2,
+                                    "pool_stride": 2,
+                                    "mode": "max"
+                                },
+                                "dims": {
+                                    "dim_kind": "2d",
+                                    "input": {
+                                        "channels": 1,
+                                        "side_size": 28
+                                    },
+                                    "output": {
+                                        "channels": 1,
+                                        "side_size": 14
+                                    }
+                                },
+                                "parameter_count": 0
+                            },
+                            "uid": "c77b6cb3-8c63-4c71-b152-d520204d44a2",
+                            "_class_path": "golem.core.dag.linked_graph_node/LinkedGraphNode"
+                        }
+                    ],
+                    "_postprocess_nodes": {
+                        "_class_path": "golem.core.dag.linked_graph/LinkedGraph._empty_postprocess"
+                    },
+                    "_class_path": "golem.core.dag.linked_graph/LinkedGraph"
+                },
+                "_class_path": "golem.core.dag.graph_delegate/GraphDelegate"
+            },
+            "metadata": {
+                "use_input_preprocessing": true,
+                "computation_time_in_seconds": 0.1933379000001878,
+                "evaluation_time_iso": "2024-08-01T00:38:55.058722"
+            },
+            "native_generation": 3,
+            "parent_operator": {
+                "operators": [],
+                "parent_individuals": [
+                    "ef0852ce-3c68-4162-a891-67c139f19ab6"
+                ],
+                "type_": "mutation",
+                "uid": "e136cd81-4f39-459a-adb8-0c103d3a6067",
+                "_class_path": "golem.core.optimisers.opt_history_objects.parent_operator/ParentOperator"
+            },
+            "uid": "92eec2bb-7cd7-473b-bf78-a40859acf1bc",
+            "_class_path": "golem.core.optimisers.opt_history_objects.individual/Individual"
+        },
+        {
+            "fitness": {
+                "_weights": [
+                    1,
+                    1
+                ],
+                "wvalues": [
+                    0.6216248317392767,
+                    49910
+                ],
+                "_class_path": "golem.core.optimisers.fitness.multi_objective_fitness/MultiObjFitness"
+            },
+            "graph": {
+                "_model_interface": null,
+                "operator": {
+                    "_nodes": [
+                        {
+                            "_input_shape": null,
+                            "_nodes_from": [
+                                "9d9ab608-e03b-49d5-80c7-8ecd237b17b1"
+                            ],
+                            "content": {
+                                "name": "flatten",
+                                "params": {},
+                                "dims": {
+                                    "dim_kind": "flatten",
+                                    "input": {
+                                        "channels": 25,
+                                        "side_size": 14
+                                    },
+                                    "flattened": 4900,
+                                    "output_dim": 4900
+                                },
+                                "parameter_count": 0
+                            },
+                            "uid": "b9378356-babb-4a2e-9f38-0624bc7d5169",
+                            "_class_path": "golem.core.dag.linked_graph_node/LinkedGraphNode"
+                        },
+                        {
+                            "_input_shape": null,
+                            "_nodes_from": [
+                                "ab3615ea-3d7e-4bfa-998f-2de5f12b781f"
+                            ],
+                            "content": {
+                                "name": "pooling2d",
+                                "params": {
+                                    "pool_size": 2,
+                                    "pool_stride": 2,
+                                    "mode": "max"
+                                },
+                                "dims": {
+                                    "dim_kind": "2d",
+                                    "input": {
+                                        "channels": 25,
+                                        "side_size": 28
+                                    },
+                                    "output": {
+                                        "channels": 25,
+                                        "side_size": 14
+                                    }
+                                },
+                                "parameter_count": 0
+                            },
+                            "uid": "9d9ab608-e03b-49d5-80c7-8ecd237b17b1",
+                            "_class_path": "golem.core.dag.linked_graph_node/LinkedGraphNode"
+                        },
+                        {
+                            "_input_shape": null,
+                            "_nodes_from": [
+                                "3ba46120-16ec-4b0b-bf27-1dbf1abf5b2d"
+                            ],
+                            "content": {
+                                "name": "conv2d",
+                                "params": {
+                                    "out_shape": 25,
+                                    "kernel_size": 3,
+                                    "activation": "tanh",
+                                    "stride": 1,
+                                    "padding": 1
+                                },
+                                "dims": {
+                                    "dim_kind": "2d",
+                                    "input": {
+                                        "channels": 5,
+                                        "side_size": 28
+                                    },
+                                    "output": {
+                                        "channels": 25,
+                                        "side_size": 28
+                                    }
+                                },
+                                "parameter_count": 450
+                            },
+                            "uid": "ab3615ea-3d7e-4bfa-998f-2de5f12b781f",
+                            "_class_path": "golem.core.dag.linked_graph_node/LinkedGraphNode"
+                        },
+                        {
+                            "_input_shape": null,
+                            "_nodes_from": [],
+                            "content": {
+                                "name": "conv2d",
+                                "params": {
+                                    "out_shape": 5,
+                                    "kernel_size": 3,
+                                    "activation": "tanh",
+                                    "stride": 1,
+                                    "padding": 1
+                                },
+                                "dims": {
+                                    "dim_kind": "2d",
+                                    "input": {
+                                        "channels": 1,
+                                        "side_size": 28
+                                    },
+                                    "output": {
+                                        "channels": 5,
+                                        "side_size": 28
+                                    }
+                                },
+                                "parameter_count": 450
+                            },
+                            "uid": "3ba46120-16ec-4b0b-bf27-1dbf1abf5b2d",
+                            "_class_path": "golem.core.dag.linked_graph_node/LinkedGraphNode"
+                        }
+                    ],
+                    "_postprocess_nodes": {
+                        "_class_path": "golem.core.dag.linked_graph/LinkedGraph._empty_postprocess"
+                    },
+                    "_class_path": "golem.core.dag.linked_graph/LinkedGraph"
+                },
+                "_class_path": "golem.core.dag.graph_delegate/GraphDelegate"
+            },
+            "metadata": {
+                "use_input_preprocessing": true,
+                "computation_time_in_seconds": 0.1933379000001878,
+                "evaluation_time_iso": "2024-08-01T00:38:55.058722"
+            },
+            "native_generation": 3,
+            "parent_operator": {
+                "operators": [
+                    "MutationTypesEnum.single_drop"
+                ],
+                "parent_individuals": [
+                    "e2edb537-902a-44c1-b03c-e44ed3c48df2"
+                ],
+                "type_": "mutation",
+                "uid": "87ec8d6f-4e18-4759-be7e-c14aa4b326b1",
+                "_class_path": "golem.core.optimisers.opt_history_objects.parent_operator/ParentOperator"
+            },
+            "uid": "fecf189d-725e-4c38-8ca8-48d4c2d3cea6",
+            "_class_path": "golem.core.optimisers.opt_history_objects.individual/Individual"
+        },
+        {
+            "fitness": {
+                "_weights": [
+                    1,
+                    1
+                ],
+                "wvalues": [
+                    0.9744862298207788,
+                    198260
+                ],
+                "_class_path": "golem.core.optimisers.fitness.multi_objective_fitness/MultiObjFitness"
+            },
+            "graph": {
+                "_model_interface": null,
+                "operator": {
+                    "_nodes": [
+                        {
+                            "_input_shape": null,
+                            "_nodes_from": [
+                                "ab3615ea-3d7e-4bfa-998f-2de5f12b781f"
+                            ],
+                            "content": {
+                                "name": "flatten",
+                                "params": {},
+                                "dims": {
+                                    "dim_kind": "flatten",
+                                    "input": {
+                                        "channels": 25,
+                                        "side_size": 28
+                                    },
+                                    "flattened": 19600,
+                                    "output_dim": 19600
+                                },
+                                "parameter_count": 0
+                            },
+                            "uid": "b9378356-babb-4a2e-9f38-0624bc7d5169",
+                            "_class_path": "golem.core.dag.linked_graph_node/LinkedGraphNode"
+                        },
+                        {
+                            "_input_shape": null,
+                            "_nodes_from": [],
+                            "content": {
+                                "name": "conv2d",
+                                "params": {
+                                    "out_shape": 25,
+                                    "kernel_size": 3,
+                                    "activation": "tanh",
+                                    "stride": 1,
+                                    "padding": 1
+                                },
+                                "dims": {
+                                    "dim_kind": "2d",
+                                    "input": {
+                                        "channels": 1,
+                                        "side_size": 28
+                                    },
+                                    "output": {
+                                        "channels": 25,
+                                        "side_size": 28
+                                    }
+                                },
+                                "parameter_count": 2250
+                            },
+                            "uid": "ab3615ea-3d7e-4bfa-998f-2de5f12b781f",
+                            "_class_path": "golem.core.dag.linked_graph_node/LinkedGraphNode"
+                        }
+                    ],
+                    "_postprocess_nodes": {
+                        "_class_path": "golem.core.dag.linked_graph/LinkedGraph._empty_postprocess"
+                    },
+                    "_class_path": "golem.core.dag.linked_graph/LinkedGraph"
+                },
+                "_class_path": "golem.core.dag.graph_delegate/GraphDelegate"
+            },
+            "metadata": {
+                "use_input_preprocessing": true,
+                "computation_time_in_seconds": 0.1933379000001878,
+                "evaluation_time_iso": "2024-08-01T00:38:55.058722"
+            },
+            "native_generation": 3,
+            "parent_operator": {
+                "operators": [
+                    "MutationTypesEnum.single_edge"
+                ],
+                "parent_individuals": [
+                    "891a478f-3c2f-4d22-819b-5b12945e77bc"
+                ],
+                "type_": "mutation",
+                "uid": "68ee3d85-d8cf-4865-89ba-5b61729d76cf",
+                "_class_path": "golem.core.optimisers.opt_history_objects.parent_operator/ParentOperator"
+            },
+            "uid": "184a6e86-4d09-4873-88f8-d95145be5f2b",
+            "_class_path": "golem.core.optimisers.opt_history_objects.individual/Individual"
+        },
+        {
+            "fitness": {
+                "_weights": [
+                    1,
+                    1
+                ],
+                "wvalues": [
+                    0.6995037488483575,
+                    3160
+                ],
+                "_class_path": "golem.core.optimisers.fitness.multi_objective_fitness/MultiObjFitness"
+            },
+            "graph": {
+                "_model_interface": null,
+                "operator": {
+                    "_nodes": [
+                        {
+                            "_input_shape": null,
+                            "_nodes_from": [
+                                "9d9ab608-e03b-49d5-80c7-8ecd237b17b1"
+                            ],
+                            "content": {
+                                "name": "flatten",
+                                "params": {},
+                                "dims": {
+                                    "dim_kind": "flatten",
+                                    "input": {
+                                        "channels": 25,
+                                        "side_size": 3
+                                    },
+                                    "flattened": 225,
+                                    "output_dim": 225
+                                },
+                                "parameter_count": 0
+                            },
+                            "uid": "b9378356-babb-4a2e-9f38-0624bc7d5169",
+                            "_class_path": "golem.core.dag.linked_graph_node/LinkedGraphNode"
+                        },
+                        {
+                            "_input_shape": null,
+                            "_nodes_from": [
+                                "9d9ab608-e03b-49d5-80c7-8ecd237b17b1"
+                            ],
+                            "content": {
+                                "name": "pooling2d",
+                                "params": {
+                                    "pool_size": 2,
+                                    "pool_stride": 2,
+                                    "mode": "max"
+                                },
+                                "dims": {
+                                    "dim_kind": "2d",
+                                    "input": {
+                                        "channels": 25,
+                                        "side_size": 7
+                                    },
+                                    "output": {
+                                        "channels": 25,
+                                        "side_size": 3
+                                    }
+                                },
+                                "parameter_count": 0
+                            },
+                            "uid": "9d9ab608-e03b-49d5-80c7-8ecd237b17b1",
+                            "_class_path": "golem.core.dag.linked_graph_node/LinkedGraphNode"
+                        },
+                        {
+                            "_input_shape": null,
+                            "_nodes_from": [
+                                "ab3615ea-3d7e-4bfa-998f-2de5f12b781f"
+                            ],
+                            "content": {
+                                "name": "pooling2d",
+                                "params": {
+                                    "pool_size": 2,
+                                    "pool_stride": 2,
+                                    "mode": "max"
+                                },
+                                "dims": {
+                                    "dim_kind": "2d",
+                                    "input": {
+                                        "channels": 25,
+                                        "side_size": 14
+                                    },
+                                    "output": {
+                                        "channels": 25,
+                                        "side_size": 7
+                                    }
+                                },
+                                "parameter_count": 0
+                            },
+                            "uid": "9d9ab608-e03b-49d5-80c7-8ecd237b17b1",
+                            "_class_path": "golem.core.dag.linked_graph_node/LinkedGraphNode"
+                        },
+                        {
+                            "_input_shape": null,
+                            "_nodes_from": [
+                                "c77b6cb3-8c63-4c71-b152-d520204d44a2"
+                            ],
+                            "content": {
+                                "name": "conv2d",
+                                "params": {
+                                    "out_shape": 25,
+                                    "kernel_size": 3,
+                                    "activation": "tanh",
+                                    "stride": 1,
+                                    "padding": 1
+                                },
+                                "dims": {
+                                    "dim_kind": "2d",
+                                    "input": {
+                                        "channels": 5,
+                                        "side_size": 14
+                                    },
+                                    "output": {
+                                        "channels": 25,
+                                        "side_size": 14
+                                    }
+                                },
+                                "parameter_count": 450
+                            },
+                            "uid": "ab3615ea-3d7e-4bfa-998f-2de5f12b781f",
+                            "_class_path": "golem.core.dag.linked_graph_node/LinkedGraphNode"
+                        },
+                        {
+                            "_input_shape": null,
+                            "_nodes_from": [
+                                "3ba46120-16ec-4b0b-bf27-1dbf1abf5b2d"
+                            ],
+                            "content": {
+                                "name": "pooling2d",
+                                "params": {
+                                    "pool_size": 2,
+                                    "pool_stride": 2,
+                                    "mode": "max"
+                                },
+                                "dims": {
+                                    "dim_kind": "2d",
+                                    "input": {
+                                        "channels": 5,
+                                        "side_size": 28
+                                    },
+                                    "output": {
+                                        "channels": 5,
+                                        "side_size": 14
+                                    }
+                                },
+                                "parameter_count": 0
+                            },
+                            "uid": "c77b6cb3-8c63-4c71-b152-d520204d44a2",
+                            "_class_path": "golem.core.dag.linked_graph_node/LinkedGraphNode"
+                        },
+                        {
+                            "_input_shape": null,
+                            "_nodes_from": [],
+                            "content": {
+                                "name": "conv2d",
+                                "params": {
+                                    "out_shape": 5,
+                                    "kernel_size": 3,
+                                    "activation": "tanh",
+                                    "stride": 1,
+                                    "padding": 1
+                                },
+                                "dims": {
+                                    "dim_kind": "2d",
+                                    "input": {
+                                        "channels": 1,
+                                        "side_size": 28
+                                    },
+                                    "output": {
+                                        "channels": 5,
+                                        "side_size": 28
+                                    }
+                                },
+                                "parameter_count": 450
+                            },
+                            "uid": "3ba46120-16ec-4b0b-bf27-1dbf1abf5b2d",
+                            "_class_path": "golem.core.dag.linked_graph_node/LinkedGraphNode"
+                        }
+                    ],
+                    "_postprocess_nodes": {
+                        "_class_path": "golem.core.dag.linked_graph/LinkedGraph._empty_postprocess"
+                    },
+                    "_class_path": "golem.core.dag.linked_graph/LinkedGraph"
+                },
+                "_class_path": "golem.core.dag.graph_delegate/GraphDelegate"
+            },
+            "metadata": {
+                "use_input_preprocessing": true,
+                "computation_time_in_seconds": 0.1933379000001878,
+                "evaluation_time_iso": "2024-08-01T00:38:55.058722"
+            },
+            "native_generation": 3,
+            "parent_operator": {
+                "operators": [],
+                "parent_individuals": [
+                    "db101bf1-cee8-47e8-a037-bca65f4af8bc"
+                ],
+                "type_": "mutation",
+                "uid": "3180a812-be20-43aa-9c00-27055a0eaadf",
+                "_class_path": "golem.core.optimisers.opt_history_objects.parent_operator/ParentOperator"
+            },
+            "uid": "2e4df522-26e4-4eec-8cf8-e34ca25e04aa",
+            "_class_path": "golem.core.optimisers.opt_history_objects.individual/Individual"
+        }
+    ],
+    "_class_path": "golem.core.optimisers.opt_history_objects.opt_history/OptHistory"
+}

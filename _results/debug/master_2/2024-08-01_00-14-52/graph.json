@@ -1,0 +1,90 @@
+{
+    "_model_interface": null,
+    "operator": {
+        "_nodes": [
+            {
+                "_input_shape": null,
+                "_nodes_from": [
+                    "4e91dd4b-c2fd-4c19-9243-12d35f7e2473"
+                ],
+                "content": {
+                    "name": "flatten",
+                    "params": {},
+                    "dims": {
+                        "dim_kind": "flatten",
+                        "input": {
+                            "channels": 25,
+                            "side_size": 14
+                        },
+                        "flattened": 4900,
+                        "output_dim": 4900
+                    },
+                    "parameter_count": 0
+                },
+                "uid": "dbbc19d3-2a31-47f1-99c2-5f7fb0936fd8",
+                "_class_path": "nas.graph.node.nas_graph_node/NasNode"
+            },
+            {
+                "_input_shape": null,
+                "_nodes_from": [
+                    "53102651-dbf1-4530-8910-86e19f92febd"
+                ],
+                "content": {
+                    "name": "pooling2d",
+                    "params": {
+                        "pool_size": 2,
+                        "pool_stride": 2,
+                        "mode": "max"
+                    },
+                    "dims": {
+                        "dim_kind": "2d",
+                        "input": {
+                            "channels": 25,
+                            "side_size": 28
+                        },
+                        "output": {
+                            "channels": 25,
+                            "side_size": 14
+                        }
+                    },
+                    "parameter_count": 0
+                },
+                "uid": "4e91dd4b-c2fd-4c19-9243-12d35f7e2473",
+                "_class_path": "nas.graph.node.nas_graph_node/NasNode"
+            },
+            {
+                "_input_shape": null,
+                "_nodes_from": [],
+                "content": {
+                    "name": "conv2d",
+                    "params": {
+                        "out_shape": 25,
+                        "kernel_size": 3,
+                        "activation": "tanh",
+                        "stride": 1,
+                        "padding": 1
+                    },
+                    "dims": {
+                        "dim_kind": "2d",
+                        "input": {
+                            "channels": 1,
+                            "side_size": 28
+                        },
+                        "output": {
+                            "channels": 25,
+                            "side_size": 28
+                        }
+                    },
+                    "parameter_count": 2250
+                },
+                "uid": "53102651-dbf1-4530-8910-86e19f92febd",
+                "_class_path": "nas.graph.node.nas_graph_node/NasNode"
+            }
+        ],
+        "_postprocess_nodes": {
+            "_class_path": "golem.core.dag.linked_graph/LinkedGraph._empty_postprocess"
+        },
+        "_class_path": "golem.core.dag.linked_graph/LinkedGraph"
+    },
+    "_class_path": "nas.graph.base_graph/NasGraph"
+}

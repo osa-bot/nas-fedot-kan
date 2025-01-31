@@ -1,0 +1,55 @@
+{
+    "_model_interface": null,
+    "operator": {
+        "_nodes": [
+            {
+                "_input_shape": null,
+                "_nodes_from": [],
+                "content": {
+                    "name": "conv2d",
+                    "params": {
+                        "out_shape": 64,
+                        "kernel_size": 5,
+                        "activation": "softplus",
+                        "stride": 1,
+                        "padding": 1
+                    }
+                },
+                "uid": "7ded8f5b-5dc4-4a5c-9065-a1d6af53be77",
+                "_class_path": "nas.graph.node.nas_graph_node/NasNode"
+            },
+            {
+                "_input_shape": null,
+                "_nodes_from": [
+                    "7ded8f5b-5dc4-4a5c-9065-a1d6af53be77"
+                ],
+                "content": {
+                    "name": "adaptive_pool2d",
+                    "params": {
+                        "out_shape": 1,
+                        "mode": "max"
+                    }
+                },
+                "uid": "b06ffc5a-e138-447c-b590-bea9f8421ce5",
+                "_class_path": "nas.graph.node.nas_graph_node/NasNode"
+            },
+            {
+                "_input_shape": null,
+                "_nodes_from": [
+                    "b06ffc5a-e138-447c-b590-bea9f8421ce5"
+                ],
+                "content": {
+                    "name": "flatten",
+                    "params": {}
+                },
+                "uid": "0d07e54a-6804-4f72-bac1-cf633d359a7c",
+                "_class_path": "nas.graph.node.nas_graph_node/NasNode"
+            }
+        ],
+        "_postprocess_nodes": {
+            "_class_path": "golem.core.dag.linked_graph/LinkedGraph._empty_postprocess"
+        },
+        "_class_path": "golem.core.dag.linked_graph/LinkedGraph"
+    },
+    "_class_path": "nas.graph.base_graph/NasGraph"
+}

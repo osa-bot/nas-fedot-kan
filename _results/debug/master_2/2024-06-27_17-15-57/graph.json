@@ -1,0 +1,113 @@
+{
+    "_model_interface": null,
+    "operator": {
+        "_nodes": [
+            {
+                "_input_shape": null,
+                "_nodes_from": [],
+                "content": {
+                    "name": "conv2d",
+                    "params": {
+                        "out_shape": 16,
+                        "kernel_size": 5,
+                        "activation": "tanh",
+                        "stride": 1,
+                        "padding": 2,
+                        "momentum": 0.99,
+                        "epsilon": 0.001
+                    }
+                },
+                "uid": "4427a0f0-7df5-46bb-8687-19d8a770c861",
+                "_class_path": "nas.graph.node.nas_graph_node/NasNode"
+            },
+            {
+                "_input_shape": null,
+                "_nodes_from": [
+                    "4427a0f0-7df5-46bb-8687-19d8a770c861"
+                ],
+                "content": {
+                    "name": "conv2d",
+                    "params": {
+                        "out_shape": 16,
+                        "kernel_size": 3,
+                        "activation": "tanh",
+                        "stride": 1,
+                        "padding": 1,
+                        "momentum": 0.99,
+                        "epsilon": 0.001
+                    }
+                },
+                "uid": "d95177d2-26fc-4d35-9b2e-53b525f6e104",
+                "_class_path": "nas.graph.node.nas_graph_node/NasNode"
+            },
+            {
+                "_input_shape": null,
+                "_nodes_from": [
+                    "d95177d2-26fc-4d35-9b2e-53b525f6e104"
+                ],
+                "content": {
+                    "name": "conv2d",
+                    "params": {
+                        "out_shape": 128,
+                        "kernel_size": 7,
+                        "activation": "tanh",
+                        "stride": 1,
+                        "padding": 1
+                    }
+                },
+                "uid": "0fb3d199-a017-45a4-bd79-40e9b0af629d",
+                "_class_path": "nas.graph.node.nas_graph_node/NasNode"
+            },
+            {
+                "_input_shape": null,
+                "_nodes_from": [
+                    "0fb3d199-a017-45a4-bd79-40e9b0af629d"
+                ],
+                "content": {
+                    "name": "conv2d",
+                    "params": {
+                        "out_shape": 64,
+                        "kernel_size": 3,
+                        "activation": "relu",
+                        "stride": 1,
+                        "padding": 1
+                    }
+                },
+                "uid": "4956bb48-d25c-4891-966d-0edbcabb892e",
+                "_class_path": "nas.graph.node.nas_graph_node/NasNode"
+            },
+            {
+                "_input_shape": null,
+                "_nodes_from": [
+                    "4956bb48-d25c-4891-966d-0edbcabb892e"
+                ],
+                "content": {
+                    "name": "adaptive_pool2d",
+                    "params": {
+                        "out_shape": 1,
+                        "mode": "max"
+                    }
+                },
+                "uid": "7bd9b572-cb3a-4cc9-a56c-6da3e1e1efba",
+                "_class_path": "nas.graph.node.nas_graph_node/NasNode"
+            },
+            {
+                "_input_shape": null,
+                "_nodes_from": [
+                    "7bd9b572-cb3a-4cc9-a56c-6da3e1e1efba"
+                ],
+                "content": {
+                    "name": "flatten",
+                    "params": {}
+                },
+                "uid": "7d27fcf6-f5bd-4f15-a81b-d62f1d5bb8eb",
+                "_class_path": "nas.graph.node.nas_graph_node/NasNode"
+            }
+        ],
+        "_postprocess_nodes": {
+            "_class_path": "golem.core.dag.linked_graph/LinkedGraph._empty_postprocess"
+        },
+        "_class_path": "golem.core.dag.linked_graph/LinkedGraph"
+    },
+    "_class_path": "nas.graph.base_graph/NasGraph"
+}

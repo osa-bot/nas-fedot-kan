@@ -1,6 +1,5 @@
-# nas-fedot
-The implementation of the Neural Architecture Search based at the Fedot framework
+The source code for the article „NAS for ConvKAN: Do We Really Compare Architectures Fairly?“ is available in this repository.
 
-Fedot source code is available here: https://github.com/nccr-itmo/FEDOT
+For image classification task, `cases/image_classification/image_classification.py` file is the entry point. 
 
-The video tutorial is available here: https://www.youtube.com/watch?v=CkzzZbIvwH0 (in Russian)
+For multidimensional time series of ice concentration prediction task, the entry point is `cases/ice_prediction/ice_prediction.py`.

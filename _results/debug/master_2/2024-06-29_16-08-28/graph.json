@@ -1,0 +1,137 @@
+{
+    "_model_interface": null,
+    "operator": {
+        "_nodes": [
+            {
+                "_input_shape": null,
+                "_nodes_from": [],
+                "content": {
+                    "name": "conv2d",
+                    "params": {
+                        "out_shape": 8,
+                        "kernel_size": 5,
+                        "activation": "relu",
+                        "stride": 1,
+                        "padding": [
+                            2,
+                            2
+                        ],
+                        "momentum": 0.99,
+                        "epsilon": 0.001
+                    }
+                },
+                "uid": "7e0d32bf-71c4-44d3-ae23-0318036c2750",
+                "_class_path": "nas.graph.node.nas_graph_node/NasNode"
+            },
+            {
+                "_input_shape": null,
+                "_nodes_from": [
+                    "7e0d32bf-71c4-44d3-ae23-0318036c2750"
+                ],
+                "content": {
+                    "name": "conv2d",
+                    "params": {
+                        "out_shape": 8,
+                        "kernel_size": 3,
+                        "activation": "hard_sigmoid",
+                        "stride": 1,
+                        "padding": 1
+                    }
+                },
+                "uid": "171a6963-0b8b-417f-9557-eeeea7392a20",
+                "_class_path": "nas.graph.node.nas_graph_node/NasNode"
+            },
+            {
+                "_input_shape": null,
+                "_nodes_from": [
+                    "171a6963-0b8b-417f-9557-eeeea7392a20"
+                ],
+                "content": {
+                    "name": "conv2d",
+                    "params": {
+                        "out_shape": 16,
+                        "kernel_size": 7,
+                        "activation": "tanh",
+                        "stride": 1,
+                        "padding": 3
+                    }
+                },
+                "uid": "cb98ae12-8dc1-4013-933b-dfa2d44f9c9e",
+                "_class_path": "nas.graph.node.nas_graph_node/NasNode"
+            },
+            {
+                "_input_shape": null,
+                "_nodes_from": [
+                    "cb98ae12-8dc1-4013-933b-dfa2d44f9c9e"
+                ],
+                "content": {
+                    "name": "conv2d",
+                    "params": {
+                        "out_shape": 16,
+                        "kernel_size": 5,
+                        "activation": "sigmoid",
+                        "stride": 1,
+                        "padding": [
+                            2,
+                            2
+                        ],
+                        "momentum": 0.99,
+                        "epsilon": 0.001
+                    }
+                },
+                "uid": "6353bd8f-faab-463f-9e61-636c5a0d0f7f",
+                "_class_path": "nas.graph.node.nas_graph_node/NasNode"
+            },
+            {
+                "_input_shape": null,
+                "_nodes_from": [
+                    "6353bd8f-faab-463f-9e61-636c5a0d0f7f"
+                ],
+                "content": {
+                    "name": "conv2d",
+                    "params": {
+                        "out_shape": 16,
+                        "kernel_size": 5,
+                        "activation": "tanh",
+                        "stride": 1,
+                        "padding": 2
+                    }
+                },
+                "uid": "a4e71879-6753-4f77-9004-34e3d091f51e",
+                "_class_path": "nas.graph.node.nas_graph_node/NasNode"
+            },
+            {
+                "_input_shape": null,
+                "_nodes_from": [
+                    "a4e71879-6753-4f77-9004-34e3d091f51e"
+                ],
+                "content": {
+                    "name": "adaptive_pool2d",
+                    "params": {
+                        "out_shape": 1,
+                        "mode": "max"
+                    }
+                },
+                "uid": "2f10995b-d44e-40a5-bcf7-0516f57e659b",
+                "_class_path": "nas.graph.node.nas_graph_node/NasNode"
+            },
+            {
+                "_input_shape": null,
+                "_nodes_from": [
+                    "2f10995b-d44e-40a5-bcf7-0516f57e659b"
+                ],
+                "content": {
+                    "name": "flatten",
+                    "params": {}
+                },
+                "uid": "f730b9f0-8315-49f5-b66b-9aea9934a37d",
+                "_class_path": "nas.graph.node.nas_graph_node/NasNode"
+            }
+        ],
+        "_postprocess_nodes": {
+            "_class_path": "golem.core.dag.linked_graph/LinkedGraph._empty_postprocess"
+        },
+        "_class_path": "golem.core.dag.linked_graph/LinkedGraph"
+    },
+    "_class_path": "nas.graph.base_graph/NasGraph"
+}
