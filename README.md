@@ -1,4 +1,4 @@
-The source code for the article „NAS for ConvKAN: Do We Really Compare Architectures Fairly?“ is available in this repository.
+This is the repository for the article „NAS for ConvKAN: Do We Really Compare Architectures Fairly?“.
 
 For image classification task, `image_classification/cases/image_classification/image_classification.py` file is the entry point. 
 
