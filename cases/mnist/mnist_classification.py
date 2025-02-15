@@ -131,7 +131,7 @@ def build_mnist_cls(save_path, dataset_cls, conv_is_kan=False, linear_is_kan=Fal
     epochs = 100 if dataset_cls in colored_datasets else 20
     optimization_epochs = 1 if dataset_cls in colored_datasets else 10
     num_of_generations = 1
-    initial_population_size = 4
+    initial_population_size = 3
     max_population_size = 1
     color_mode = 'color' if dataset_cls in colored_datasets else 'grayscale'
 
