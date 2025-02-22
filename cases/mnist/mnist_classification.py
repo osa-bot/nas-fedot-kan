@@ -127,12 +127,12 @@ def build_mnist_cls(save_path, dataset_cls, conv_is_kan=False, linear_is_kan=Fal
     cv_folds = None
     num_classes = 10
     image_side_size = {EuroSAT: 64, CachedCIFAR10: 32, CachedMNIST: 28, CachedFashionMNIST: 28}[dataset_cls]
-    batch_size = {(False, False): 256, (True, False): 128, (True, True): 4}[linear_is_kan, conv_is_kan]
+    batch_size = {(False, False): 256, (True, False): 128, (True, True): 64}[linear_is_kan, conv_is_kan]
     epochs = 100 if dataset_cls in colored_datasets else 20
     optimization_epochs = 50 if dataset_cls in colored_datasets else 10
     num_of_generations = 25
-    initial_population_size = 14
-    max_population_size = 14
+    initial_population_size = 4
+    max_population_size = 4
     color_mode = 'color' if dataset_cls in colored_datasets else 'grayscale'
 
     set_root(project_root())
@@ -376,7 +376,7 @@ if __name__ == '__main__':
         history_path_instead_of_evolution=None
     )
 
-    for (linear_is_kan, conv_is_kan) in [(False, False)]:
+    for (linear_is_kan, conv_is_kan) in [(True, True)]:
         run_config = (basic_config
                       ._replace(linear_is_kan=linear_is_kan)
                       ._replace(conv_is_kan=conv_is_kan)

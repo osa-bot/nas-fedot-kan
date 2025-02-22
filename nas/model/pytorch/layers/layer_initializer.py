@@ -7,6 +7,9 @@ from nas.graph.node.nas_graph_node import NasNode
 from nas.model.pytorch.layers.kan_convolutional.KANConv import KAN_Convolutional_Layer, KAN_CrossConvolution
 from nas.model.pytorch.layers.kan_convolutional.KANLinear import KANLinear
 
+from .torch_conv_kan.fast_kan_conv import FastKANConv2DLayer
+from .torch_conv_kan.layers import FastKANLayer
+
 
 def conv2d(node: NasNode, **inputs_dict):
     input_dim = inputs_dict.get('input_dim')
@@ -46,15 +49,28 @@ def kan_conv2d(node: NasNode, **inputs_dict):
     #     grid_size=grid_size,
     #     spline_order=spline_order
     # )
-    return KAN_CrossConvolution(
-        in_channels=input_dim,
-        out_channels=out_shape,
-        kernel_size=(kernel_size, kernel_size),
-        stride=(1, 1),
-        padding=(padding, padding),
 
-        grid_size=grid_size,
-        spline_order=spline_order
+    # return KAN_CrossConvolution(
+    #     in_channels=input_dim,
+    #     out_channels=out_shape,
+    #     kernel_size=(kernel_size, kernel_size),
+    #     stride=(1, 1),
+    #     padding=(padding, padding),
+    # 
+    #     grid_size=grid_size,
+    #     spline_order=spline_order
+    # )
+
+    return FastKANConv2DLayer(
+        input_dim=input_dim,
+        output_dim=out_shape,
+        kernel_size=kernel_size,
+        groups=1,
+        padding=padding,
+        stride=1,
+        dilation=1,
+        grid_size=grid_size
+        # spline_order=spline_order
     )
 
 
@@ -72,7 +88,10 @@ def kan_linear(node: NasNode, **inputs_dict):
     grid_size = node.parameters.get('grid_size')
     spline_order = node.parameters.get('spline_order')
 
-    return KANLinear(in_features=input_dim, out_features=out_shape, grid_size=grid_size, spline_order=spline_order)
+    # return KANLinear(in_features=input_dim, out_features=out_shape, grid_size=grid_size, spline_order=spline_order)
+
+    # Spline order isn't applicable since rbfs are used instead of splines
+    return FastKANLayer(input_dim, out_shape, num_grids=grid_size)
 
 
 def dropout(node: NasNode, **kwargs):

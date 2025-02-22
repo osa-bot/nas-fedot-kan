@@ -9,6 +9,7 @@ from nas.graph.node.nas_graph_node import NasNode
 from nas.model.model_interface import NeuralSearchModel
 from nas.model.pytorch.base_model import NASTorchModel
 
+import traceback
 
 def model_has_several_roots(graph: NasGraph):
     if hasattr(graph.root_node, '__iter__'):
@@ -63,12 +64,12 @@ def model_has_dim_mismatch(input_shape: list):
                 m = NeuralSearchModel(NASTorchModel).compile_model(graph, input_shape, 10).model
                 m.to('cuda')
                 try:
-                    m.forward(torch.rand([2, *input_shape[::-1]]))
+                    m.forward(torch.rand([2, *input_shape[::-1]], device='cuda'))
                 except IndexError:
+                    traceback.print_exc()
                     raise ValueError(f'{ERROR_PREFIX} graph has dimension conflict.')
         except Exception as e:
-            import traceback
-            # traceback.print_exc()
+            traceback.print_exc()
             raise ValueError(f'{ERROR_PREFIX} graph has dimension conflict.')
         return True
     return validate
