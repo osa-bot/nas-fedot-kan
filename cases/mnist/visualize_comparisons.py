@@ -152,10 +152,18 @@ dataset_results_dir = dir_dict_with_grid(
         ],
         ("cifar10", "kan"): [],
         ("cifar10", "dense-kan"): [
+            # ARCHAIC:
             # "cifar-bigger",
-            "cifar-bigger-removed-stats",
-            "cifar-bigger-kan-conv"
+
+            # USED:
+            # "cifar-bigger-removed-stats",
+            # "cifar-bigger-kan-conv"
+
+            # fast-kan
+            "cifar-thorough"
         ],
+        # ("cifar10", "fast-kan"): [
+        # ]
     }
 )
 
@@ -163,7 +171,8 @@ graph_name_mapping = {
     "kan": "KAN",
     "dense-kan": "denseConvKAN",
     "cnn": "CNN",
-    "cnn-kan": "CNN+KAN"
+    "cnn-kan": "CNN+KAN",
+    "fast-kan": "FastKAN"
 }
 
 
@@ -730,4 +739,4 @@ if __name__ == '__main__':
 
     # table_of_best_models_for_dataset()
 
-    # plot_fitness_line()
+    plot_fitness_line()
