@@ -127,12 +127,12 @@ def build_mnist_cls(save_path, dataset_cls, conv_is_kan=False, linear_is_kan=Fal
     cv_folds = None
     num_classes = 10
     image_side_size = {EuroSAT: 64, CachedCIFAR10: 32, CachedMNIST: 28, CachedFashionMNIST: 28}[dataset_cls]
-    batch_size = {(False, False): 256, (True, False): 128, (True, True): 64}[linear_is_kan, conv_is_kan]
+    batch_size = {(False, False): 256, (True, False): 128, (True, True): 256}[linear_is_kan, conv_is_kan]
     epochs = 100 if dataset_cls in colored_datasets else 20
     optimization_epochs = 50 if dataset_cls in colored_datasets else 10
     num_of_generations = 25
-    initial_population_size = 4
-    max_population_size = 4
+    initial_population_size = 6
+    max_population_size = 6
     color_mode = 'color' if dataset_cls in colored_datasets else 'grayscale'
 
     set_root(project_root())
@@ -200,7 +200,7 @@ def build_mnist_cls(save_path, dataset_cls, conv_is_kan=False, linear_is_kan=Fal
 
     requirements = nas_requirements.NNComposerRequirements(opt_epochs=optimization_epochs,
                                                            model_requirements=model_requirements,
-                                                           timeout=datetime.timedelta(hours=30.),
+                                                           timeout=datetime.timedelta(hours=3.),
                                                            num_of_generations=num_of_generations,
                                                            early_stopping_iterations=None,
                                                            early_stopping_timeout=10000000000000000000000000000000000.,
