@@ -131,8 +131,8 @@ def build_mnist_cls(save_path, dataset_cls, conv_is_kan=False, linear_is_kan=Fal
     epochs = 100 if dataset_cls in colored_datasets else 20
     optimization_epochs = 50 if dataset_cls in colored_datasets else 10
     num_of_generations = 25
-    initial_population_size = 6
-    max_population_size = 6
+    initial_population_size = 8
+    max_population_size = 8
     color_mode = 'color' if dataset_cls in colored_datasets else 'grayscale'
 
     set_root(project_root())
@@ -145,7 +145,7 @@ def build_mnist_cls(save_path, dataset_cls, conv_is_kan=False, linear_is_kan=Fal
 
     if linear_is_kan:
         fc_layers_pool = [LayersPoolEnum.kan_linear, ]
-        min_fc_layers = 2
+        min_fc_layers = 1
         max_fc_layers = 2 if dataset_cls in colored_datasets else 1
     else:
         fc_layers_pool = [LayersPoolEnum.linear, ]
@@ -155,7 +155,7 @@ def build_mnist_cls(save_path, dataset_cls, conv_is_kan=False, linear_is_kan=Fal
     if conv_is_kan:
         conv_layers_pool = [LayersPoolEnum.kan_conv2d, ]
         min_conv_layers = 2
-        max_conv_layers = 5 if dataset_cls in colored_datasets else 3
+        max_conv_layers = 7 if dataset_cls in colored_datasets else 3
     else:
         conv_layers_pool = [LayersPoolEnum.conv2d, ]
 
@@ -175,10 +175,10 @@ def build_mnist_cls(save_path, dataset_cls, conv_is_kan=False, linear_is_kan=Fal
     )
 
     kan_linear_requirements = nas_requirements.KANLinearRequirements(min_number_of_neurons=32,
-                                                                     max_number_of_neurons=256)
+                                                                     max_number_of_neurons=512)
     kan_conv_requirements = nas_requirements.KANConvRequirements(
-        min_number_of_neurons=12, max_number_of_neurons=96,
-        pooling_prob=0.4
+        min_number_of_neurons=16, max_number_of_neurons=128,
+        pooling_prob=0.35
     )
 
     model_requirements = nas_requirements.ModelRequirements(input_data_shape=[image_side_size, image_side_size],
