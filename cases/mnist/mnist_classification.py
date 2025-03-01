@@ -128,7 +128,7 @@ def build_mnist_cls(save_path, dataset_cls, conv_is_kan=False, linear_is_kan=Fal
     num_classes = 10
     image_side_size = {EuroSAT: 64, CachedCIFAR10: 32, CachedMNIST: 28, CachedFashionMNIST: 28}[dataset_cls]
     batch_size = {(False, False): 256, (True, False): 128, (True, True): 128}[linear_is_kan, conv_is_kan]
-    epochs = 100 if dataset_cls in colored_datasets else 20
+    epochs = 20 if dataset_cls in colored_datasets else 20
     optimization_epochs = 50 if dataset_cls in colored_datasets else 10
     num_of_generations = 25
     initial_population_size = 14
@@ -322,7 +322,7 @@ def build_mnist_cls(save_path, dataset_cls, conv_is_kan=False, linear_is_kan=Fal
         for repetition in range(repetitions_for_final_choices):
             trainer = model_trainer.build([image_side_size, image_side_size, input_channels], num_classes,
                                           optimized_network)
-            trainer.fit_model(final_train_dataloader, final_val_dataloader, epochs, timeout_seconds=60 * 15)
+            trainer.fit_model(final_train_dataloader, final_val_dataloader, epochs, timeout_seconds=60 * 30)
             predictions, targets = trainer.predict(final_test_dataloader)
 
             loss = log_loss(targets, predictions)
