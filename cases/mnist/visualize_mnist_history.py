@@ -12,7 +12,7 @@ from nas.utils.utils import project_root
 
 # path = project_root() / "_results/debug/master_2/2024-08-09_23-30-56/history.json"
 # path = r"D:\dev\aim\nas_kan_results\_results\smaller-kans-mnist\history.json"
-path = r"D:\dev\aim\nas-fedot-kan\_results\debug\master_2\2024-08-14_17-28-44\history.json"
+path = r"C:\dev\aim\nas_kan_results\_results\cifar-bigger-removed-stats-dense-kan-cifar10\history.json"
 
 history = OptHistory.load(path)
 

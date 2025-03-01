@@ -153,8 +153,9 @@ dataset_results_dir = dir_dict_with_grid(
         ("cifar10", "kan"): [],
         ("cifar10", "dense-kan"): [
             # "cifar-bigger",
+            
             "cifar-bigger-removed-stats",
-            "cifar-bigger-kan-conv"
+            # "cifar-bigger-kan-conv"
         ],
     }
 )
