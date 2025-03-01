@@ -204,6 +204,12 @@ extra_evals_folders = transplant_path_dict({
     "old-revision-kan-eurosat": ["old-stats-extra-kan-eurosat", "old-stats-kan-eurosat"],
     "old-revision-cnn-kan-eurosat": ["old-stats-cnn-kan-eurosat"],
     "old-revision-cnn-eurosat": ["old-stats-cnn-eurosat"],
+    "cifar-bigger-removed-stats-dense-kan-cifar10": [
+        "eval-dense-kan-cifar10_2025-03-01_16-10-20"
+    ],
+    "cifar-bigger-kan-conv-dense-kan-cifar10": [
+
+    ]
 }, result_root_dir)
 
 
