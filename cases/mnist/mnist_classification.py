@@ -318,41 +318,49 @@ def build_mnist_cls(save_path, dataset_cls, conv_is_kan=False, linear_is_kan=Fal
 
     final_results = {}
     for final_choice_i, final_choice in enumerate(final_choices):
-        optimized_network = composer.optimizer.graph_generation_params.adapter.restore(final_choice.graph)
-        for repetition in range(repetitions_for_final_choices):
-            trainer = model_trainer.build([image_side_size, image_side_size, input_channels], num_classes,
-                                          optimized_network)
-            trainer.fit_model(final_train_dataloader, final_val_dataloader, epochs, timeout_seconds=60 * 30)
-            predictions, targets = trainer.predict(final_test_dataloader)
+        if final_choice_i == 0:
+            continue
+        try:
+            optimized_network = composer.optimizer.graph_generation_params.adapter.restore(final_choice.graph)
+            for repetition in range(repetitions_for_final_choices):
+                trainer = model_trainer.build([image_side_size, image_side_size, input_channels], num_classes,
+                                              optimized_network)
+                trainer.fit_model(final_train_dataloader, final_val_dataloader, epochs, timeout_seconds=60 * 30)
+                predictions, targets = trainer.predict(final_test_dataloader)
 
-            loss = log_loss(targets, predictions)
-            roc = roc_auc_score(targets, predictions, multi_class='ovo')
-            major_predictions = np.argmax(predictions, axis=-1)
-            f1 = f1_score(targets, major_predictions, average='weighted')
-            accuracy = accuracy_score(targets, major_predictions)
+                loss = log_loss(targets, predictions)
+                roc = roc_auc_score(targets, predictions, multi_class='ovo')
+                major_predictions = np.argmax(predictions, axis=-1)
+                f1 = f1_score(targets, major_predictions, average='weighted')
+                accuracy = accuracy_score(targets, major_predictions)
 
-            print(f"=== Trained final choice {final_choice_i + 1}/{len(final_choices)},"
-                  f"repetition {repetition + 1}/{repetitions_for_final_choices}")
+                print(f"=== Trained final choice {final_choice_i + 1}/{len(final_choices)},"
+                      f"repetition {repetition + 1}/{repetitions_for_final_choices}")
 
-            print(f'Composed ROC AUC of {final_choice.uid} is {round(roc, 3)}')
-            print(f'Composed LOG LOSS of {final_choice.uid} is {round(loss, 3)}')
-            print(f'Composed F1 of {final_choice.uid} is {round(f1, 3)}')
-            print(f'Composed accuracy of {final_choice.uid} is {round(accuracy, 3)}')
+                print(f'Composed ROC AUC of {final_choice.uid} is {round(roc, 3)}')
+                print(f'Composed LOG LOSS of {final_choice.uid} is {round(loss, 3)}')
+                print(f'Composed F1 of {final_choice.uid} is {round(f1, 3)}')
+                print(f'Composed accuracy of {final_choice.uid} is {round(accuracy, 3)}')
 
-            repetition_results = {
-                'roc_auc': roc,
-                'log_loss': loss,
-                'f1': f1,
-                'accuracy': accuracy
-            }
-            if final_choice.uid in final_results:
-                final_results[final_choice.uid].append(repetition_results)
-            else:
-                final_results[final_choice.uid] = [repetition_results]
+                repetition_results = {
+                    'roc_auc': roc,
+                    'log_loss': loss,
+                    'f1': f1,
+                    'accuracy': accuracy
+                }
+                if final_choice.uid in final_results:
+                    final_results[final_choice.uid].append(repetition_results)
+                else:
+                    final_results[final_choice.uid] = [repetition_results]
 
-            # Save json:
-            with open(f'{save_path}/final_results.json', 'w') as f:
-                json.dump(final_results, f, indent=4)
+                # Save json:
+                with open(f'{save_path}/final_results.json', 'w') as f:
+                    json.dump(final_results, f, indent=4)
+        except Exception as e:
+            print(f"=== Final choice {final_choice_i + 1}/{len(final_choices)} has been skipped, because of this error:")
+            import traceback
+            traceback.print_exc()
+            pass
 
 
 def run_with_configuration(cfg: RunConfiguration, dir_name: Union[str, os.PathLike]):
