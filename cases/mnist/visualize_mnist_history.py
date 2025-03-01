@@ -61,7 +61,7 @@ plt.show()
 # displot(values, log_scale=True, bins=5)
 # plt.show()
 
-# history.show(PlotTypesEnum.operations_animated_bar)
+history.show(PlotTypesEnum.operations_animated_bar)
 # history.show(PlotTypesEnum.operations_kde)
 # history.show(PlotTypesEnum.fitness_line_interactive)
 
@@ -71,5 +71,5 @@ visualise_pareto(
 
 print(history.get_leaderboard())
 # 
-# chosen = history.final_choices[0].graph
-# PipelineVisualizer(chosen).visualise()
+chosen = history.final_choices[0].graph
+PipelineVisualizer(chosen).visualise()

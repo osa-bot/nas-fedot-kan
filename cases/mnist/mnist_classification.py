@@ -272,7 +272,7 @@ def build_mnist_cls(save_path, dataset_cls, conv_is_kan=False, linear_is_kan=Fal
     graph_generation_function = BaseGraphBuilder()
     graph_generation_function.set_builder(builder)
     initial_pipelines = graph_generation_function.build(
-        initial_population_size) if history_path_instead_of_evolution is None else []
+        initial_population_size if history_path_instead_of_evolution is None else 1)
 
     builder = ComposerBuilder(task).with_composer(NNComposer).with_optimizer(NNGraphOptimiser). \
         with_requirements(requirements).with_metrics(
