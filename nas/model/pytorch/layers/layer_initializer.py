@@ -8,7 +8,8 @@ from nas.model.pytorch.layers.kan_convolutional.KANConv import KAN_Convolutional
 from nas.model.pytorch.layers.kan_convolutional.KANLinear import KANLinear
 
 from .torch_conv_kan.fast_kan_conv import FastKANConv2DLayer
-from .torch_conv_kan.layers import FastKANLayer
+from .torch_conv_kan.conv_kan import KANConv2DLayer
+from .torch_conv_kan.layers import FastKANLayer, KANLayer
 
 
 def conv2d(node: NasNode, **inputs_dict):
@@ -61,7 +62,19 @@ def kan_conv2d(node: NasNode, **inputs_dict):
     #     spline_order=spline_order
     # )
 
-    return FastKANConv2DLayer(
+    # return FastKANConv2DLayer(
+    #     input_dim=input_dim,
+    #     output_dim=out_shape,
+    #     kernel_size=kernel_size,
+    #     groups=1,
+    #     padding=padding,
+    #     stride=1,
+    #     dilation=1,
+    #     grid_size=grid_size
+    #     # spline_order=spline_order
+    # )
+
+    return KANConv2DLayer(
         input_dim=input_dim,
         output_dim=out_shape,
         kernel_size=kernel_size,
@@ -69,8 +82,8 @@ def kan_conv2d(node: NasNode, **inputs_dict):
         padding=padding,
         stride=1,
         dilation=1,
-        grid_size=grid_size
-        # spline_order=spline_order
+        grid_size=grid_size,
+        spline_order=spline_order
     )
 
 
@@ -91,7 +104,9 @@ def kan_linear(node: NasNode, **inputs_dict):
     # return KANLinear(in_features=input_dim, out_features=out_shape, grid_size=grid_size, spline_order=spline_order)
 
     # Spline order isn't applicable since rbfs are used instead of splines
-    return FastKANLayer(input_dim, out_shape, num_grids=grid_size)
+    # return FastKANLayer(input_dim, out_shape, num_grids=grid_size)
+
+    return KANLayer(input_dim, out_shape, grid_size=grid_size, spline_order=spline_order)
 
 
 def dropout(node: NasNode, **kwargs):
