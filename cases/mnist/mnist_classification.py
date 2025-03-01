@@ -129,7 +129,7 @@ def build_mnist_cls(save_path, dataset_cls, conv_is_kan=False, linear_is_kan=Fal
     image_side_size = {EuroSAT: 64, CachedCIFAR10: 32, CachedMNIST: 28, CachedFashionMNIST: 28}[dataset_cls]
     batch_size = {(False, False): 256, (True, False): 128, (True, True): 128}[linear_is_kan, conv_is_kan]
     epochs = 100 if dataset_cls in colored_datasets else 20
-    optimization_epochs = 50 if dataset_cls in colored_datasets else 10
+    optimization_epochs = 30 if dataset_cls in colored_datasets else 10
     num_of_generations = 25
     initial_population_size = 8
     max_population_size = 8
