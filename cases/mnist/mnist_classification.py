@@ -271,7 +271,7 @@ def build_mnist_cls(save_path, dataset_cls, conv_is_kan=False, linear_is_kan=Fal
     graph_generation_function = BaseGraphBuilder()
     graph_generation_function.set_builder(builder)
     initial_pipelines = graph_generation_function.build(
-        initial_population_size) if history_path_instead_of_evolution is None else None
+        initial_population_size if history_path_instead_of_evolution is None else 1)
 
     builder = ComposerBuilder(task).with_composer(NNComposer).with_optimizer(NNGraphOptimiser). \
         with_requirements(requirements).with_metrics(
@@ -368,8 +368,8 @@ def supported_linear_conv_configurations():
 
 
 if __name__ == '__main__':
-    # input_run_prefix = "ltr"
-    output_run_prefix = "cifar-thorough"
+    input_run_prefix = "cifar-bigger-removed-stats"
+    output_run_prefix = "compare-kans"
     basic_config = RunConfiguration(
         dataset_cls=CachedCIFAR10,
         linear_is_kan=True,
@@ -383,10 +383,10 @@ if __name__ == '__main__':
                       ._replace(linear_is_kan=linear_is_kan)
                       ._replace(conv_is_kan=conv_is_kan)
                       )
-        # run_config = run_config._replace(
-        #     history_path_instead_of_evolution=get_canonical_history_dir(run_config, name_prefix=input_run_prefix,
-        #                                                                 deduplicate=False) + "/history.json"
-        # )
+        run_config = run_config._replace(
+            history_path_instead_of_evolution=get_canonical_history_dir(run_config, name_prefix=input_run_prefix,
+                                                                        deduplicate=False) + "/history.json"
+        )
 
         print(f"Running with run configuration {run_config}")
         try:
