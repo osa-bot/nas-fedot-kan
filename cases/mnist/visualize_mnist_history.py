@@ -71,5 +71,6 @@ visualise_pareto(
 
 print(history.get_leaderboard())
 # 
-chosen = history.final_choices[0].graph
-PipelineVisualizer(chosen).visualise()
+for chosen in history.final_choices:
+    cgraph = chosen.graph
+    PipelineVisualizer(cgraph).visualise()

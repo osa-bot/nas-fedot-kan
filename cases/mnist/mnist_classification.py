@@ -174,10 +174,10 @@ def build_mnist_cls(save_path, dataset_cls, conv_is_kan=False, linear_is_kan=Fal
         supplementary_pooling_prob=0.35
     )
 
-    kan_linear_requirements = nas_requirements.KANLinearRequirements(min_number_of_neurons=32,
-                                                                     max_number_of_neurons=256)
+    kan_linear_requirements = nas_requirements.KANLinearRequirements(min_number_of_neurons=8,
+                                                                     max_number_of_neurons=16)
     kan_conv_requirements = nas_requirements.KANConvRequirements(
-        min_number_of_neurons=12, max_number_of_neurons=96,
+        min_number_of_neurons=3, max_number_of_neurons=12,
         pooling_prob=0.4
     )
 

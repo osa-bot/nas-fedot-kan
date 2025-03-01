@@ -65,10 +65,12 @@ def model_has_dim_mismatch(input_shape: list):
                 try:
                     m.forward(torch.rand([2, *input_shape[::-1]]))
                 except IndexError:
+                    import traceback
+                    traceback.print_exc()
                     raise ValueError(f'{ERROR_PREFIX} graph has dimension conflict.')
         except Exception as e:
             import traceback
-            # traceback.print_exc()
+            traceback.print_exc()
             raise ValueError(f'{ERROR_PREFIX} graph has dimension conflict.')
         return True
     return validate
