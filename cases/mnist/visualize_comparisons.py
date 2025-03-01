@@ -156,12 +156,13 @@ dataset_results_dir = dir_dict_with_grid(
             # "cifar-bigger",
 
             # USED:
-            # "cifar-bigger-removed-stats",
-            # "cifar-bigger-kan-conv"
+            "cifar-bigger-removed-stats",
+            "cifar-bigger-kan-conv"
 
-            # fast-kan
-            # "cifar-thorough"
-            "fast"
+            ## fast-kan
+            # "cifar-thorough" # Unused
+
+            # "fast"
         ],
         # ("cifar10", "fast-kan"): [
         # ]
@@ -313,7 +314,7 @@ def visualise_pareto_front(front: Sequence[Individual | Tuple[float, float]],
     pareto_obj_first = tmp_pareto_obj_first
 
     print(f"{n_has_duplicates}/{total_xs} samples have duplicates")
-    has_duplicates = n_has_duplicates / total_xs > 0.5
+    has_duplicates = n_has_duplicates / total_xs >= 0.5
 
     if color is None:
         color = retrieve_next_color()
@@ -748,4 +749,4 @@ if __name__ == '__main__':
 
     # table_of_best_models_for_dataset()
 
-    plot_fitness_line()
+    # plot_fitness_line()
