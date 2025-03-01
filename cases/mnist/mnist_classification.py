@@ -318,7 +318,7 @@ def build_mnist_cls(save_path, dataset_cls, conv_is_kan=False, linear_is_kan=Fal
 
     final_results = {}
     for final_choice_i, final_choice in enumerate(final_choices):
-        if final_choice_i == 0:
+        if final_choice_i != 0:
             continue
         try:
             optimized_network = composer.optimizer.graph_generation_params.adapter.restore(final_choice.graph)
@@ -389,7 +389,7 @@ if __name__ == '__main__':
 
     for input_run_prefix in [
         "cifar-bigger-removed-stats",
-        "cifar-bigger-kan-conv"
+        # "cifar-bigger-kan-conv"
     ]:
         for (linear_is_kan, conv_is_kan) in [(True, True)]:
             run_config = (basic_config
