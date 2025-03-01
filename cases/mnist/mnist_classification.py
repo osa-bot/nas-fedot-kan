@@ -127,7 +127,7 @@ def build_mnist_cls(save_path, dataset_cls, conv_is_kan=False, linear_is_kan=Fal
     cv_folds = None
     num_classes = 10
     image_side_size = {EuroSAT: 64, CachedCIFAR10: 32, CachedMNIST: 28, CachedFashionMNIST: 28}[dataset_cls]
-    batch_size = {(False, False): 256, (True, False): 128, (True, True): 4}[linear_is_kan, conv_is_kan]
+    batch_size = {(False, False): 256, (True, False): 128, (True, True): 16}[linear_is_kan, conv_is_kan]
     epochs = 100 if dataset_cls in colored_datasets else 20
     optimization_epochs = 50 if dataset_cls in colored_datasets else 10
     num_of_generations = 25
@@ -218,9 +218,10 @@ def build_mnist_cls(save_path, dataset_cls, conv_is_kan=False, linear_is_kan=Fal
                                      loss_function=CrossEntropyLoss(), optimizer=AdamW,
                                      metrics=[lambda *args: -accuracy_score(*args)])
 
-    basic_graph_time = get_time_from_graph(generate_basic_kkan(input_channels, 4 if dataset_cls in colored_datasets else 5),
-                                           [image_side_size, image_side_size, input_channels],
-                                           num_classes, device, batch_size)
+    basic_graph_time = get_time_from_graph(
+        generate_basic_kkan(input_channels, 4 if dataset_cls in colored_datasets else 5),
+        [image_side_size, image_side_size, input_channels],
+        num_classes, device, batch_size)
     print("Basic graph time: ", basic_graph_time)
 
     def parameter_count_complexity_metric(graph: NasGraph):
@@ -319,7 +320,7 @@ def build_mnist_cls(save_path, dataset_cls, conv_is_kan=False, linear_is_kan=Fal
         for repetition in range(repetitions_for_final_choices):
             trainer = model_trainer.build([image_side_size, image_side_size, input_channels], num_classes,
                                           optimized_network)
-            trainer.fit_model(final_train_dataloader, final_val_dataloader, epochs, timeout_seconds=60 * 30)
+            trainer.fit_model(final_train_dataloader, final_val_dataloader, epochs, timeout_seconds=60 * 40)
             predictions, targets = trainer.predict(final_test_dataloader)
 
             loss = log_loss(targets, predictions)
@@ -367,33 +368,37 @@ def supported_linear_conv_configurations():
 
 if __name__ == '__main__':
     # input_run_prefix = "ltr"
-    output_run_prefix = "cifar-thorough"
+    output_run_prefix = "eval"
     basic_config = RunConfiguration(
         dataset_cls=CachedCIFAR10,
         linear_is_kan=True,
         conv_is_kan=True,
-        repetitions_for_final_choices=7,
+        repetitions_for_final_choices=4,
         history_path_instead_of_evolution=None
     )
 
-    for (linear_is_kan, conv_is_kan) in [(False, False)]:
-        run_config = (basic_config
-                      ._replace(linear_is_kan=linear_is_kan)
-                      ._replace(conv_is_kan=conv_is_kan)
-                      )
-        # run_config = run_config._replace(
-        #     history_path_instead_of_evolution=get_canonical_history_dir(run_config, name_prefix=input_run_prefix,
-        #                                                                 deduplicate=False) + "/history.json"
-        # )
+    for input_run_prefix in [
+        "cifar-bigger-removed-stats",
+        "cifar-bigger-kan-conv"
+    ]:
+        for (linear_is_kan, conv_is_kan) in [(False, False)]:
+            run_config = (basic_config
+                          ._replace(linear_is_kan=linear_is_kan)
+                          ._replace(conv_is_kan=conv_is_kan)
+                          )
+            run_config = run_config._replace(
+                history_path_instead_of_evolution=get_canonical_history_dir(run_config, name_prefix=input_run_prefix,
+                                                                            deduplicate=False) + "/history.json"
+            )
 
-        print(f"Running with run configuration {run_config}")
-        try:
-            run_with_configuration(run_config,
-                                   dir_name=get_canonical_history_dir(run_config, name_prefix=output_run_prefix,
-                                                                      deduplicate=True)
-                                   )
-        except Exception:
-            print(f"FAILED run with run configuration {run_config} with the following traceback:", file=sys.stderr)
-            # sys.stdout.flush()
-            traceback.print_exc()
-            # sys.stderr.flush()
+            print(f"Running with run configuration {run_config}")
+            try:
+                run_with_configuration(run_config,
+                                       dir_name=get_canonical_history_dir(run_config, name_prefix=output_run_prefix,
+                                                                          deduplicate=True)
+                                       )
+            except Exception:
+                print(f"FAILED run with run configuration {run_config} with the following traceback:", file=sys.stderr)
+                # sys.stdout.flush()
+                traceback.print_exc()
+                # sys.stderr.flush()
