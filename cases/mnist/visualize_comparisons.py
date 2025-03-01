@@ -160,7 +160,8 @@ dataset_results_dir = dir_dict_with_grid(
             # "cifar-bigger-kan-conv"
 
             # fast-kan
-            "cifar-thorough"
+            # "cifar-thorough"
+            "fast"
         ],
         # ("cifar10", "fast-kan"): [
         # ]
