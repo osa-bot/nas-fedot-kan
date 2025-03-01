@@ -63,7 +63,7 @@ def model_has_dim_mismatch(input_shape: list):
                 m = NeuralSearchModel(NASTorchModel).compile_model(graph, input_shape, 10).model
                 m.to('cuda')
                 try:
-                    m.forward(torch.rand([2, *input_shape[::-1]]))
+                    m.forward(torch.rand([2, *input_shape[::-1]], device='cuda'))
                 except IndexError:
                     import traceback
                     traceback.print_exc()
