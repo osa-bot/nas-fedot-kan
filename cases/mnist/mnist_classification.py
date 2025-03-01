@@ -383,7 +383,7 @@ if __name__ == '__main__':
         "cifar-bigger-removed-stats",
         "cifar-bigger-kan-conv"
     ]:
-        for (linear_is_kan, conv_is_kan) in [(False, False)]:
+        for (linear_is_kan, conv_is_kan) in [(True, True)]:
             run_config = (basic_config
                           ._replace(linear_is_kan=linear_is_kan)
                           ._replace(conv_is_kan=conv_is_kan)
