@@ -156,13 +156,16 @@ dataset_results_dir = dir_dict_with_grid(
             # "cifar-bigger",
 
             # USED:
-            "cifar-bigger-removed-stats",
-            "cifar-bigger-kan-conv"
+            # "cifar-bigger-removed-stats",
+            # "cifar-bigger-kan-conv",
 
             ## fast-kan
             # "cifar-thorough" # Unused
 
             # "fast"
+            
+            ## torch-kan
+            "torch-kan"
         ],
         # ("cifar10", "fast-kan"): [
         # ]
