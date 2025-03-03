@@ -128,7 +128,7 @@ def build_mnist_cls(save_path, dataset_cls, conv_is_kan=False, linear_is_kan=Fal
     num_classes = 1000 if dataset_cls == "ImageNet1k" else 10
     image_side_size = {EuroSAT: 64, CachedCIFAR10: 32, CachedMNIST: 28, CachedFashionMNIST: 28, "ImageNet1k": 224}[
         dataset_cls]
-    batch_size = {(False, False): 2, (True, False): 128, (True, True): 128}[linear_is_kan, conv_is_kan]
+    batch_size = {(False, False): 256, (True, False): 128, (True, True): 128}[linear_is_kan, conv_is_kan]
     epochs = 100 if dataset_cls in colored_datasets else 20
     optimization_epochs = 30 if dataset_cls in colored_datasets else 10
     num_of_generations = 25
@@ -374,8 +374,8 @@ if __name__ == '__main__':
     input_run_prefix = "cifar-thorough"
     output_run_prefix = "imagenet-eval"
     basic_config = RunConfiguration(
-        dataset_cls="ImageNet1k",
-        # dataset_cls=CachedCIFAR10,
+        # dataset_cls="ImageNet1k",
+        dataset_cls=CachedCIFAR10,
         linear_is_kan=True,
         conv_is_kan=True,
         repetitions_for_final_choices=1,
