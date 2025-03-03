@@ -370,11 +370,11 @@ def supported_linear_conv_configurations():
 
 
 if __name__ == '__main__':
-    input_run_prefix = "cifar-bigger"
+    input_run_prefix = "cifar-thorough"
     output_run_prefix = "imagenet-eval"
     basic_config = RunConfiguration(
-        # dataset_cls="ImageNet1k",
-        dataset_cls=CachedCIFAR10,
+        dataset_cls="ImageNet1k",
+        # dataset_cls=CachedCIFAR10,
         linear_is_kan=True,
         conv_is_kan=True,
         repetitions_for_final_choices=1,
