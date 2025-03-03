@@ -126,7 +126,8 @@ def build_mnist_cls(save_path, dataset_cls, conv_is_kan=False, linear_is_kan=Fal
     visualize = False
     cv_folds = None
     num_classes = 1000 if dataset_cls == "ImageNet1k" else 10
-    image_side_size = {EuroSAT: 64, CachedCIFAR10: 32, CachedMNIST: 28, CachedFashionMNIST: 28, "ImageNet1k": 224}[dataset_cls]
+    image_side_size = {EuroSAT: 64, CachedCIFAR10: 32, CachedMNIST: 28, CachedFashionMNIST: 28, "ImageNet1k": 224}[
+        dataset_cls]
     batch_size = {(False, False): 16, (True, False): 128, (True, True): 128}[linear_is_kan, conv_is_kan]
     epochs = 100 if dataset_cls in colored_datasets else 20
     optimization_epochs = 30 if dataset_cls in colored_datasets else 10
@@ -218,9 +219,10 @@ def build_mnist_cls(save_path, dataset_cls, conv_is_kan=False, linear_is_kan=Fal
                                      loss_function=CrossEntropyLoss(), optimizer=AdamW,
                                      metrics=[lambda *args: -accuracy_score(*args)])
 
-    basic_graph_time = get_time_from_graph(generate_basic_kkan(input_channels, 4 if dataset_cls in colored_datasets else 5),
-                                           [image_side_size, image_side_size, input_channels],
-                                           num_classes, device, batch_size)
+    basic_graph_time = get_time_from_graph(
+        generate_basic_kkan(input_channels, 4 if dataset_cls in colored_datasets else 5),
+        [image_side_size, image_side_size, input_channels],
+        num_classes, device, batch_size)
     print("Basic graph time: ", basic_graph_time)
 
     def parameter_count_complexity_metric(graph: NasGraph):
@@ -384,8 +386,10 @@ if __name__ == '__main__':
                       ._replace(conv_is_kan=conv_is_kan)
                       )
         run_config = run_config._replace(
-            history_path_instead_of_evolution=get_canonical_history_dir(run_config, name_prefix=input_run_prefix,
-                                                                        deduplicate=False) + "/history.json"
+            history_path_instead_of_evolution=get_canonical_history_dir(run_config._replace(
+                dataset_cls=CachedCIFAR10 if run_config.dataset_cls == "ImageNet1k" else run_config.dataset_cls),
+                name_prefix=input_run_prefix,
+                deduplicate=False) + "/history.json"
         )
 
         print(f"Running with run configuration {run_config}")
