@@ -304,7 +304,9 @@ class NASTorchModel(torch.nn.Module):
 
     def _one_epoch_train(self, train_data: DataLoader, optimizer, loss_fn, device):
         running_loss = 0
+        pbar = tqdm.trange(len(train_data), desc='Batches of epoch', leave=False, position=0)
         for batch_id, (features_batch, targets_batch) in enumerate(train_data):
+            pbar.update(batch_id)
             features_batch, targets_batch = features_batch.to(device), targets_batch.to(device)
             optimizer.zero_grad()
             outputs = self.__call__(features_batch)
@@ -312,6 +314,8 @@ class NASTorchModel(torch.nn.Module):
             loss.backward()
             optimizer.step()
             running_loss += loss.detach().cpu().item()
+            print("Running loss:", running_loss / (batch_id + 1))
+        pbar.close()
         running_loss = running_loss / len(train_data)
         return running_loss
 
