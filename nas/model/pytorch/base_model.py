@@ -302,9 +302,9 @@ class NASTorchModel(torch.nn.Module):
         del node_to_save
         return self.output_layer(out)
 
-    def _one_epoch_train(self, train_data: DataLoader, optimizer, loss_fn, device):
+    def _one_epoch_train(self, train_data: DataLoader, optimizer, loss_fn, device, epoch_index=None):
         running_loss = 0
-        pbar = tqdm.trange(len(train_data), desc='Batches of epoch', leave=False, position=0)
+        pbar = tqdm.trange(len(train_data), desc='Batches of epoch' + epoch_index, leave=False, position=0)
         for batch_id, (features_batch, targets_batch) in enumerate(train_data):
             pbar.update(batch_id)
             features_batch, targets_batch = features_batch.to(device), targets_batch.to(device)
