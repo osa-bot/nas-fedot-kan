@@ -89,6 +89,8 @@ class RunConfiguration(NamedTuple):
             dataset_name = "cifar10"
         elif self.dataset_cls in [EuroSAT]:
             dataset_name = "eurosat"
+        elif self.dataset_cls in ["ImageNet1k"]:
+            dataset_name = "imagenet-1k"
         else:
             raise ValueError("Unknown-dataset")
 
