@@ -12,7 +12,7 @@ from nas.utils.utils import project_root
 
 # path = project_root() / "_results/debug/master_2/2024-08-09_23-30-56/history.json"
 # path = r"D:\dev\aim\nas_kan_results\_results\smaller-kans-mnist\history.json"
-path = r"D:\dev\aim\nas-fedot-kan\_results\debug\master_2\2024-08-14_17-28-44\history.json"
+path = r"C:\dev\aim\nas_kan_results\_results\cifar-bigger-cnn-cifar10\history.json"
 
 history = OptHistory.load(path)
 
@@ -61,7 +61,7 @@ plt.show()
 # displot(values, log_scale=True, bins=5)
 # plt.show()
 
-# history.show(PlotTypesEnum.operations_animated_bar)
+history.show(PlotTypesEnum.operations_animated_bar)
 # history.show(PlotTypesEnum.operations_kde)
 # history.show(PlotTypesEnum.fitness_line_interactive)
 
@@ -71,5 +71,5 @@ visualise_pareto(
 
 print(history.get_leaderboard())
 # 
-# chosen = history.final_choices[0].graph
-# PipelineVisualizer(chosen).visualise()
+for chosen in history.final_choices:
+    PipelineVisualizer(chosen.graph).visualise()
