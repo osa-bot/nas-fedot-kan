@@ -178,7 +178,7 @@ class NASTorchModel(torch.nn.Module):
         graph.disconnect_nodes(last_conv, flatten)
 
         ada_pool_type = LayersPoolEnum.adaptive_pool2d
-        ada_pooling_node_params = NasNodeFactory().get_node_params(ada_pool_type, out_shape=(1, 1), mode="average")
+        ada_pooling_node_params = NasNodeFactory().get_node_params(ada_pool_type, out_shape=(4, 4), mode="average")
         adaptive_pooling_node = NasNode(content={'name': ada_pool_type.value, 'params': ada_pooling_node_params},
                                         nodes_from=[last_conv])
         graph.add_node(adaptive_pooling_node)
