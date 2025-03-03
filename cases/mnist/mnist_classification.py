@@ -121,7 +121,7 @@ def generate_basic_kkan(starting_value, factor) -> NasGraph:
 
 def build_mnist_cls(save_path, dataset_cls, conv_is_kan=False, linear_is_kan=False, repetitions_for_final_choices=1,
                     history_path_instead_of_evolution=None):
-    colored_datasets = [EuroSAT, CachedCIFAR10]
+    colored_datasets = [EuroSAT, CachedCIFAR10, "ImageNet1k"]
 
     visualize = False
     cv_folds = None
