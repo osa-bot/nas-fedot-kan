@@ -14,9 +14,11 @@ from torch.utils.data import DataLoader
 
 from nas.graph.base_graph import NasGraph
 from nas.graph.node.nas_graph_node import NasNode
+from nas.graph.node.nas_node_params import NasNodeFactory
 from nas.model.model_interface import NeuralSearchModel
 from nas.model.pytorch.layers.kan_convolutional.KANLinear import KANLinear
 from nas.model.pytorch.layers.layer_initializer import TorchLayerFactory
+from nas.repository.layer_types_enum import LayersPoolEnum
 
 # from ptflops import get_model_complexity_info
 
@@ -168,7 +170,22 @@ class NASTorchModel(torch.nn.Module):
         self.to(device)
 
     def init_model(self, in_shape: Union[Tuple[int], List[int]], out_shape: int, graph: NasGraph, **kwargs):
+        # Preprocess for ImageNet:
+        flatten = graph.root_node
+        assert flatten.name == "flatten"
+        assert len(graph.root_node.nodes_from) == 1
+        last_conv = graph.root_node.nodes_from[0]
+        graph.disconnect_nodes(last_conv, flatten)
+
+        ada_pool_type = LayersPoolEnum.adaptive_pool2d
+        ada_pooling_node_params = NasNodeFactory().get_node_params(ada_pool_type, out_shape=(1, 1), mode="average")
+        adaptive_pooling_node = NasNode(content={'name': ada_pool_type.value, 'params': ada_pooling_node_params},
+                                        nodes_from=[last_conv])
+        graph.add_node(adaptive_pooling_node)
+        graph.connect_nodes(adaptive_pooling_node, flatten)
+
         self._graph = graph
+
         visited_nodes = set()
         visited_node_outputs = {}
         out_shape = out_shape if out_shape > 2 else 1
@@ -323,7 +340,8 @@ class NASTorchModel(torch.nn.Module):
                     if metrics.get(f'val_{metric_name}') is None:
                         metrics[f'val_{metric_name}'] = 0
                     metrics[f'val_{metric_name}'] += metric_func(major_outputs.detach().cpu().numpy(),
-                                                                 torch.argmax(targets_batch, dim=-1).detach().cpu().numpy())
+                                                                 torch.argmax(targets_batch,
+                                                                              dim=-1).detach().cpu().numpy())
 
         metrics = {key: val / len(val_data) for key, val in metrics.items()}
         return metrics

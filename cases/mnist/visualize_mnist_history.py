@@ -8,11 +8,13 @@ from matplotlib import pyplot as plt
 from nas.graph.base_graph import NasGraph
 from nas.graph.node.adapter import NasNodeOperatorAdapter
 from nas.graph.node.nas_graph_node import NasNode
+from nas.graph.node.nas_node_params import NasNodeFactory
+from nas.repository.layer_types_enum import LayersPoolEnum
 from nas.utils.utils import project_root
 
 # path = project_root() / "_results/debug/master_2/2024-08-09_23-30-56/history.json"
 # path = r"D:\dev\aim\nas_kan_results\_results\smaller-kans-mnist\history.json"
-path = r"C:\dev\aim\nas_kan_results\_results\cifar-bigger-cnn-cifar10\history.json"
+path = r"C:\dev\aim\nas_kan_results\_results\cifar-thorough-cnn-cifar10\history.json"
 
 history = OptHistory.load(path)
 
@@ -61,7 +63,7 @@ plt.show()
 # displot(values, log_scale=True, bins=5)
 # plt.show()
 
-history.show(PlotTypesEnum.operations_animated_bar)
+# history.show(PlotTypesEnum.operations_animated_bar)
 # history.show(PlotTypesEnum.operations_kde)
 # history.show(PlotTypesEnum.fitness_line_interactive)
 
@@ -72,4 +74,19 @@ visualise_pareto(
 print(history.get_leaderboard())
 # 
 for chosen in history.final_choices:
+    graph = chosen.graph
+    PipelineVisualizer(chosen.graph).visualise()
+
+    flatten = graph.root_node
+    assert flatten.name == "flatten"
+    assert len(graph.root_node.nodes_from) == 1
+    last_conv = graph.root_node.nodes_from[0]
+    graph.disconnect_nodes(last_conv, flatten)
+
+    ada_pool_type = LayersPoolEnum.adaptive_pool2d
+    ada_pooling_node_params = NasNodeFactory().get_node_params(ada_pool_type, out_shape=(1, 1), mode="average")
+    adaptive_pooling_node = NasNode(content={'name': ada_pool_type.value, 'params': ada_pooling_node_params}, nodes_from=[last_conv])
+    graph.add_node(adaptive_pooling_node)
+    graph.connect_nodes(adaptive_pooling_node, flatten)
+
     PipelineVisualizer(chosen.graph).visualise()
