@@ -258,8 +258,9 @@ def build_mnist_cls(save_path, dataset_cls, conv_is_kan=False, linear_is_kan=Fal
                                                  regularization_type=RegularizationTypesEnum.none,
                                                  multi_objective=True)
 
+    adapter = DirectAdapter(base_graph_class=NasGraph, base_node_class=NasNode)
     graph_generation_parameters = GraphGenerationParams(
-        adapter=DirectAdapter(base_graph_class=NasGraph, base_node_class=NasNode),
+        adapter=adapter,
         rules_for_constraint=validation_rules, node_factory=NNNodeFactory(requirements.model_requirements,
                                                                           DefaultChangeAdvisor()))
 
@@ -270,23 +271,23 @@ def build_mnist_cls(save_path, dataset_cls, conv_is_kan=False, linear_is_kan=Fal
 
     # builder = FixedGraphGenerator(graph=generate_kkan_from_paper())
 
-    graph_generation_function = BaseGraphBuilder()
-    graph_generation_function.set_builder(builder)
-    initial_pipelines = graph_generation_function.build(
-        initial_population_size if history_path_instead_of_evolution is None else 1)
-
-    builder = ComposerBuilder(task).with_composer(NNComposer).with_optimizer(NNGraphOptimiser). \
-        with_requirements(requirements).with_metrics(
-        [objective_function, parameter_count_complexity_metric]).with_optimizer_params(optimizer_parameters). \
-        with_initial_pipelines(initial_pipelines). \
-        with_graph_generation_param(graph_generation_parameters)
-
-    composer = builder.build()
-    composer.set_trainer(model_trainer)
-    # composer.set_dataset_builder(dataset_builder)
-
-    # The actual composition #######
     if history_path_instead_of_evolution is None:
+        graph_generation_function = BaseGraphBuilder()
+        graph_generation_function.set_builder(builder)
+        initial_pipelines = graph_generation_function.build(initial_population_size)
+
+        builder = ComposerBuilder(task).with_composer(NNComposer).with_optimizer(NNGraphOptimiser). \
+            with_requirements(requirements).with_metrics(
+            [objective_function, parameter_count_complexity_metric]).with_optimizer_params(optimizer_parameters). \
+            with_initial_pipelines(initial_pipelines). \
+            with_graph_generation_param(graph_generation_parameters)
+
+        composer = builder.build()
+        composer.set_trainer(model_trainer)
+        # composer.set_dataset_builder(dataset_builder)
+
+
+        # The actual composition #######
         _optimizer_result = composer.compose_pipeline(dataset_train)
         history = composer.history
         if save_path:
@@ -319,7 +320,7 @@ def build_mnist_cls(save_path, dataset_cls, conv_is_kan=False, linear_is_kan=Fal
 
     final_results = {}
     for final_choice_i, final_choice in enumerate(final_choices):
-        optimized_network = composer.optimizer.graph_generation_params.adapter.restore(final_choice.graph)
+        optimized_network = adapter.restore(final_choice.graph)
         for repetition in range(repetitions_for_final_choices):
             trainer = model_trainer.build([image_side_size, image_side_size, input_channels], num_classes,
                                           optimized_network)
