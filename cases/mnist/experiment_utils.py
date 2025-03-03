@@ -1,18 +1,20 @@
 import datetime
 import os
-from typing import NamedTuple, Type, Union, Optional
+from typing import NamedTuple, Type, Union, Optional, Literal
 
 import torch
 from torchvision import transforms
 from torchvision.datasets import FashionMNIST, MNIST
 
 from cases.mnist.cached_datasets import EuroSAT, CachedFashionMNIST, CachedMNIST, CachedCIFAR10
+from cases.mnist.load_imagenet.imagenet_1k import get_imagenet
 from nas.utils.random_split_hack import random_split
 from nas.utils.utils import project_root
 
 
 class RunConfiguration(NamedTuple):
-    dataset_cls: Union[Type[EuroSAT], Type[CachedFashionMNIST], Type[CachedMNIST], Type[CachedCIFAR10]]
+    dataset_cls: Union[
+        Type[EuroSAT], Type[CachedFashionMNIST], Type[CachedMNIST], Type[CachedCIFAR10], Literal["ImageNet1k"]]
     linear_is_kan: bool
     conv_is_kan: bool
     repetitions_for_final_choices: int
@@ -20,6 +22,10 @@ class RunConfiguration(NamedTuple):
 
     @staticmethod
     def construct_dataset(dataset_cls):
+        if dataset_cls == "ImageNet1k":
+            train, val, test = get_imagenet()
+            return train + val, test
+
         common_transforms = [
             transforms.ToTensor(),
             transforms.Normalize((0.5,), (0.5,))

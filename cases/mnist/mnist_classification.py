@@ -125,9 +125,9 @@ def build_mnist_cls(save_path, dataset_cls, conv_is_kan=False, linear_is_kan=Fal
 
     visualize = False
     cv_folds = None
-    num_classes = 10
-    image_side_size = {EuroSAT: 64, CachedCIFAR10: 32, CachedMNIST: 28, CachedFashionMNIST: 28}[dataset_cls]
-    batch_size = {(False, False): 256, (True, False): 128, (True, True): 128}[linear_is_kan, conv_is_kan]
+    num_classes = 1000 if dataset_cls == "ImageNet1k" else 10
+    image_side_size = {EuroSAT: 64, CachedCIFAR10: 32, CachedMNIST: 28, CachedFashionMNIST: 28, "ImageNet1k": 224}[dataset_cls]
+    batch_size = {(False, False): 16, (True, False): 128, (True, True): 128}[linear_is_kan, conv_is_kan]
     epochs = 100 if dataset_cls in colored_datasets else 20
     optimization_epochs = 30 if dataset_cls in colored_datasets else 10
     num_of_generations = 25
@@ -368,25 +368,25 @@ def supported_linear_conv_configurations():
 
 
 if __name__ == '__main__':
-    # input_run_prefix = "cifar-bigger-removed-stats"
-    output_run_prefix = "torch-kan"
+    input_run_prefix = "cifar-bigger"
+    output_run_prefix = "imagenet-eval"
     basic_config = RunConfiguration(
-        dataset_cls=CachedCIFAR10,
+        dataset_cls="ImageNet1k",
         linear_is_kan=True,
         conv_is_kan=True,
-        repetitions_for_final_choices=7,
+        repetitions_for_final_choices=1,
         history_path_instead_of_evolution=None
     )
 
-    for (linear_is_kan, conv_is_kan) in [(True, True)]:
+    for (linear_is_kan, conv_is_kan) in [(False, False)]:
         run_config = (basic_config
                       ._replace(linear_is_kan=linear_is_kan)
                       ._replace(conv_is_kan=conv_is_kan)
                       )
-        # run_config = run_config._replace(
-        #     history_path_instead_of_evolution=get_canonical_history_dir(run_config, name_prefix=input_run_prefix,
-        #                                                                 deduplicate=False) + "/history.json"
-        # )
+        run_config = run_config._replace(
+            history_path_instead_of_evolution=get_canonical_history_dir(run_config, name_prefix=input_run_prefix,
+                                                                        deduplicate=False) + "/history.json"
+        )
 
         print(f"Running with run configuration {run_config}")
         try:
