@@ -90,6 +90,10 @@ def get_imagenet():
         v2.Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225]),
     ])
 
+    print(type(dataset))
+    print(type(train_data))
+    print(type(train_data[0]))
+    print(train_data[0])
     print(train_data.shape)
     print(train_data[0].shape)
     def one_hot_encode(target):
