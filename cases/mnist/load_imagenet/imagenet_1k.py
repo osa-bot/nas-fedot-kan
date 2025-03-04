@@ -91,6 +91,7 @@ def get_imagenet():
     ])
 
     def one_hot_encode(target):
+        print(target)
         return torch.nn.functional.one_hot(torch.tensor(target), num_classes=1000).float()
 
     train_dataset = Classification(train_data, transform=transforms_train, target_transform=one_hot_encode)
