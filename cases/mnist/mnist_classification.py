@@ -321,7 +321,7 @@ def build_mnist_cls(save_path, dataset_cls, conv_is_kan=False, linear_is_kan=Fal
 
 
     small_test_dataloader = DataLoader(dataset_test, batch_size=requirements.model_requirements.batch_size,
-                                       shuffle=False)
+                                       shuffle=True)
 
     final_results = {}
     for final_choice_i, final_choice in enumerate(final_choices):
