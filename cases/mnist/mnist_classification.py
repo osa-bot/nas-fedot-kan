@@ -309,7 +309,7 @@ def build_mnist_cls(save_path, dataset_cls, conv_is_kan=False, linear_is_kan=Fal
 
     # train_data, val_data = train_test_data_setup(train_data, split_ratio=.7, shuffle_flag=False)
     final_dataset_train, final_dataset_val = random_split(dataset_train, [.9, .1])
-    small_test = random_split(dataset_test, [.001, .999])[0]
+    small_test = random_split(dataset_test, [.01, .99])[0]
     print("Small test size:", len(small_test))
 
     final_train_dataloader = DataLoader(final_dataset_train, batch_size=requirements.model_requirements.batch_size,
@@ -319,7 +319,7 @@ def build_mnist_cls(save_path, dataset_cls, conv_is_kan=False, linear_is_kan=Fal
     final_test_dataloader = DataLoader(dataset_test, batch_size=requirements.model_requirements.batch_size,
                                        shuffle=False)
 
-    small_test_dataloader = DataLoader(dataset_test, batch_size=requirements.model_requirements.batch_size,
+    small_test_dataloader = DataLoader(small_test, batch_size=requirements.model_requirements.batch_size,
                                        shuffle=True)
 
     final_results = {}
