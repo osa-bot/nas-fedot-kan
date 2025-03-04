@@ -333,7 +333,7 @@ def build_mnist_cls(save_path, dataset_cls, conv_is_kan=False, linear_is_kan=Fal
             predictions, targets = trainer.predict(small_test_dataloader)
             print(predictions, targets)
 
-            loss = log_loss(targets, predictions)
+            loss = log_loss(targets, predictions, labels=list(range(num_classes)))
             roc = roc_auc_score(targets, predictions, multi_class='ovo')
             top_5_accuracy = top_k_accuracy_score(targets, predictions, k=5)
 
