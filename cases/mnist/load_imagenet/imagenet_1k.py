@@ -110,7 +110,7 @@ def get_imagenet():
 
 
 def main():
-    dataset_train, dataset_val, dataset_test = get_imagenet()
+    dataset_train, dataset_val = get_imagenet()
     # loss_func = nn.CrossEntropyLoss(label_smoothing=cfg.loss.label_smoothing)
     loss_func = FocalLoss(gamma=1.5)
 
