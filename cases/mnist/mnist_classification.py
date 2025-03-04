@@ -347,9 +347,9 @@ def build_mnist_cls(save_path, dataset_cls, conv_is_kan=False, linear_is_kan=Fal
 
             print(f'Composed ROC AUC of {final_choice.uid} is {round(roc, 3)}')
             print(f'Composed LOG LOSS of {final_choice.uid} is {round(loss, 3)}')
-            print(f'Composed F1 of {final_choice.uid} is {round(f1, 3)}')
-            print(f'Composed accuracy of {final_choice.uid} is {round(accuracy, 3)}')
-            print(f'Composed top-5 accuracy of {final_choice.uid} is {round(top_5_accuracy, 3)}')
+            print(f'Composed F1 of {final_choice.uid} is {round(f1, 5)}')
+            print(f'Composed accuracy of {final_choice.uid} is {round(accuracy, 5)}')
+            print(f'Composed top-5 accuracy of {final_choice.uid} is {round(top_5_accuracy, 5)}')
 
             repetition_results = {
                 'roc_auc': roc,
