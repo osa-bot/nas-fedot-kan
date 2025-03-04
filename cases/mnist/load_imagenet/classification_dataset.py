@@ -25,7 +25,8 @@ class Classification(data.Dataset):
             sample = self.transform(sample)
 
         if self.target_transform:
-            label = self.target_transform(label)
+            print("Label:", label)
+            # label = self.target_transform(label)
 
         return sample, label
 

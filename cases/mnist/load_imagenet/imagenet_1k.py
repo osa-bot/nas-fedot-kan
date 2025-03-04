@@ -95,7 +95,7 @@ def get_imagenet():
     print(type(train_data[0]))
     print(train_data[0])
     print(train_data.shape)
-    print(train_data[0].shape)
+    # print(train_data[0].shape)
     def one_hot_encode(target):
         print(target)
         return torch.nn.functional.one_hot(torch.tensor(target), num_classes=1000).float()
