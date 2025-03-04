@@ -23,8 +23,9 @@ class RunConfiguration(NamedTuple):
     @staticmethod
     def construct_dataset(dataset_cls):
         if dataset_cls == "ImageNet1k":
-            train, val, test = get_imagenet()
-            return train + val, test
+            # train, val, test = get_imagenet()
+            # return train + val, test
+            return get_imagenet()
 
         common_transforms = [
             transforms.ToTensor(),

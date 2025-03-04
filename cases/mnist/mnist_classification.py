@@ -308,7 +308,7 @@ def build_mnist_cls(save_path, dataset_cls, conv_is_kan=False, linear_is_kan=Fal
     # Train the final choices #######
 
     # train_data, val_data = train_test_data_setup(train_data, split_ratio=.7, shuffle_flag=False)
-    final_dataset_train, final_dataset_val = random_split(dataset_train, [.7, .3])
+    final_dataset_train, final_dataset_val = random_split(dataset_train, [.9, .1])
     small_test = random_split(dataset_test, [.01, .99])[0]
     print("Small test size:", len(small_test))
 
