@@ -333,12 +333,13 @@ def build_mnist_cls(save_path, dataset_cls, conv_is_kan=False, linear_is_kan=Fal
             predictions, targets = trainer.predict(small_test_dataloader)
             print(predictions, targets)
 
-            loss = log_loss(targets, predictions, labels=list(range(num_classes)))
-            roc = roc_auc_score(targets, predictions, multi_class='ovo')
-            top_5_accuracy = top_k_accuracy_score(targets, predictions, k=5)
+            all_labels = list(range(num_classes))
+            loss = log_loss(targets, predictions, labels=all_labels)
+            roc = roc_auc_score(targets, predictions, multi_class='ovo', labels=all_labels)
+            top_5_accuracy = top_k_accuracy_score(targets, predictions, k=5, labels=all_labels)
 
             major_predictions = np.argmax(predictions, axis=-1)
-            f1 = f1_score(targets, major_predictions, average='weighted')
+            f1 = f1_score(targets, major_predictions, average='weighted', labels=all_labels)
             accuracy = accuracy_score(targets, major_predictions)
 
             print(f"=== Trained final choice {final_choice_i + 1}/{len(final_choices)},"
