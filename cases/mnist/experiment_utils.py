@@ -47,6 +47,7 @@ class RunConfiguration(NamedTuple):
         num_classes = 10  # Holds for all of: EuroSAT, CIFAR10 and MNIST variations
 
         def one_hot_encode(target):
+            print(target)
             return torch.nn.functional.one_hot(torch.tensor(target), num_classes=num_classes).float()
 
         dataset_path = project_root() / "cases/mnist"
