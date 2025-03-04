@@ -28,7 +28,7 @@ from golem.core.optimisers.genetic.operators.inheritance import GeneticSchemeTyp
 from golem.core.optimisers.genetic.operators.mutation import MutationTypesEnum
 from golem.core.optimisers.genetic.operators.regularization import RegularizationTypesEnum
 from golem.core.optimisers.optimizer import GraphGenerationParams
-from sklearn.metrics import log_loss, roc_auc_score, f1_score, accuracy_score
+from sklearn.metrics import log_loss, roc_auc_score, f1_score, accuracy_score, top_k_accuracy_score
 from torch.nn import CrossEntropyLoss
 from torch.optim import AdamW
 from torch.utils.data import DataLoader, Dataset
@@ -309,7 +309,7 @@ def build_mnist_cls(save_path, dataset_cls, conv_is_kan=False, linear_is_kan=Fal
 
     # train_data, val_data = train_test_data_setup(train_data, split_ratio=.7, shuffle_flag=False)
     final_dataset_train, final_dataset_val = random_split(dataset_train, [.9, .1])
-    small_test = random_split(dataset_test, [.01, .99])[0]
+    small_test = random_split(dataset_test, [.001, .999])[0]
     print("Small test size:", len(small_test))
 
     final_train_dataloader = DataLoader(final_dataset_train, batch_size=requirements.model_requirements.batch_size,
@@ -318,7 +318,6 @@ def build_mnist_cls(save_path, dataset_cls, conv_is_kan=False, linear_is_kan=Fal
                                       shuffle=True)
     final_test_dataloader = DataLoader(dataset_test, batch_size=requirements.model_requirements.batch_size,
                                        shuffle=False)
-
 
     small_test_dataloader = DataLoader(dataset_test, batch_size=requirements.model_requirements.batch_size,
                                        shuffle=True)
@@ -335,6 +334,8 @@ def build_mnist_cls(save_path, dataset_cls, conv_is_kan=False, linear_is_kan=Fal
 
             loss = log_loss(targets, predictions)
             roc = roc_auc_score(targets, predictions, multi_class='ovo')
+            top_5_accuracy = top_k_accuracy_score(targets, predictions, k=5)
+
             major_predictions = np.argmax(predictions, axis=-1)
             f1 = f1_score(targets, major_predictions, average='weighted')
             accuracy = accuracy_score(targets, major_predictions)
@@ -346,12 +347,14 @@ def build_mnist_cls(save_path, dataset_cls, conv_is_kan=False, linear_is_kan=Fal
             print(f'Composed LOG LOSS of {final_choice.uid} is {round(loss, 3)}')
             print(f'Composed F1 of {final_choice.uid} is {round(f1, 3)}')
             print(f'Composed accuracy of {final_choice.uid} is {round(accuracy, 3)}')
+            print(f'Composed top-5 accuracy of {final_choice.uid} is {round(top_5_accuracy, 3)}')
 
             repetition_results = {
                 'roc_auc': roc,
                 'log_loss': loss,
                 'f1': f1,
-                'accuracy': accuracy
+                'accuracy': accuracy,
+                'top_5_accuracy': top_5_accuracy
             }
             if final_choice.uid in final_results:
                 final_results[final_choice.uid].append(repetition_results)
@@ -388,7 +391,7 @@ if __name__ == '__main__':
         history_path_instead_of_evolution=None
     )
 
-    for (linear_is_kan, conv_is_kan) in [(True, True)]:
+    for (linear_is_kan, conv_is_kan) in [(False, False)]:
         run_config = (basic_config
                       ._replace(linear_is_kan=linear_is_kan)
                       ._replace(conv_is_kan=conv_is_kan)
