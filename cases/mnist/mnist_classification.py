@@ -330,6 +330,8 @@ def build_mnist_cls(save_path, dataset_cls, conv_is_kan=False, linear_is_kan=Fal
                                           optimized_network)
             # trainer.fit_model(final_train_dataloader, final_val_dataloader, epochs, timeout_seconds=60 * 60 * 8)
             # predictions, targets = trainer.predict(final_test_dataloader)
+
+            trainer.fit_model(small_test_dataloader, small_test_dataloader, epochs, timeout_seconds=60 * 60 * 8)
             predictions, targets = trainer.predict(small_test_dataloader)
             print(predictions, targets)
 
