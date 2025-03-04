@@ -311,6 +311,7 @@ class NASTorchModel(torch.nn.Module):
         # for b in range():
         #     pass
         # print(train_data.[0].shape)
+        losses = []
         for batch_id, (features_batch, targets_batch) in enumerate(train_data):
             pbar.update()
             features_batch, targets_batch = features_batch.to(device), targets_batch.to(device)
@@ -319,9 +320,12 @@ class NASTorchModel(torch.nn.Module):
             loss = loss_fn(outputs, targets_batch)
             loss.backward()
             optimizer.step()
-            running_loss += loss.detach().cpu().item()
+            l = loss.detach().cpu().item()
+            running_loss += l
+            losses.append(l)
             if not disable_debug_info and batch_id % 10 == 0:
-                print("Running loss:", running_loss / (batch_id + 1))
+                to_compute_loss = losses[-40:]
+                print("Running loss:", torch.tensor(to_compute_loss).mean().item())
         pbar.close()
         running_loss = running_loss / len(train_data)
         return running_loss
