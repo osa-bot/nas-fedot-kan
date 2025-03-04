@@ -331,6 +331,7 @@ def build_mnist_cls(save_path, dataset_cls, conv_is_kan=False, linear_is_kan=Fal
             # trainer.fit_model(final_train_dataloader, final_val_dataloader, epochs, timeout_seconds=60 * 60 * 8)
             # predictions, targets = trainer.predict(final_test_dataloader)
             predictions, targets = trainer.predict(small_test_dataloader)
+            print(predictions, targets)
 
             loss = log_loss(targets, predictions)
             roc = roc_auc_score(targets, predictions, multi_class='ovo')
