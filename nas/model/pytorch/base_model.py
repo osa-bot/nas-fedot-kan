@@ -312,7 +312,7 @@ class NASTorchModel(torch.nn.Module):
         #     pass
         # print(train_data.[0].shape)
         for batch_id, (features_batch, targets_batch) in enumerate(train_data):
-            pbar.update(batch_id)
+            pbar.update()
             features_batch, targets_batch = features_batch.to(device), targets_batch.to(device)
             optimizer.zero_grad()
             outputs = self.__call__(features_batch)
