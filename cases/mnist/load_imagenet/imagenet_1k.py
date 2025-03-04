@@ -90,10 +90,13 @@ def get_imagenet():
         v2.Normalize(mean=[0.485, 0.456, 0.406], std=[0.229, 0.224, 0.225]),
     ])
 
-    train_dataset = Classification(train_data, transform=transforms_train)
-    # train_dataset = Classification(dataset['validation'], transform=transforms_train)
-    val_dataset = Classification(validation_data, transform=transforms_val)
-    test_dataset = Classification(test_data, transform=transforms_val)
+    def one_hot_encode(target):
+        return torch.nn.functional.one_hot(torch.tensor(target), num_classes=1000).float()
+
+    train_dataset = Classification(train_data, transform=transforms_train, target_transform=one_hot_encode)
+    # train_dataset = Classification(dataset['validation'], transform=transforms_train, target_transform=one_hot_encode)
+    val_dataset = Classification(validation_data, transform=transforms_val, target_transform=one_hot_encode)
+    test_dataset = Classification(test_data, transform=transforms_val, target_transform=one_hot_encode)
 
     return train_dataset, val_dataset, test_dataset
 

@@ -309,6 +309,8 @@ def build_mnist_cls(save_path, dataset_cls, conv_is_kan=False, linear_is_kan=Fal
 
     # train_data, val_data = train_test_data_setup(train_data, split_ratio=.7, shuffle_flag=False)
     final_dataset_train, final_dataset_val = random_split(dataset_train, [.7, .3])
+    small_test = random_split(dataset_test, [.01, .99])[0]
+    print("Small test size:", len(small_test))
 
     final_train_dataloader = DataLoader(final_dataset_train, batch_size=requirements.model_requirements.batch_size,
                                         shuffle=True)
@@ -317,14 +319,19 @@ def build_mnist_cls(save_path, dataset_cls, conv_is_kan=False, linear_is_kan=Fal
     final_test_dataloader = DataLoader(dataset_test, batch_size=requirements.model_requirements.batch_size,
                                        shuffle=False)
 
+
+    small_test_dataloader = DataLoader(dataset_test, batch_size=requirements.model_requirements.batch_size,
+                                       shuffle=False)
+
     final_results = {}
     for final_choice_i, final_choice in enumerate(final_choices):
         optimized_network = adapter.restore(final_choice.graph)
         for repetition in range(repetitions_for_final_choices):
             trainer = model_trainer.build([image_side_size, image_side_size, input_channels], num_classes,
                                           optimized_network)
-            trainer.fit_model(final_train_dataloader, final_val_dataloader, epochs, timeout_seconds=60 * 60 * 8)
-            predictions, targets = trainer.predict(final_test_dataloader)
+            # trainer.fit_model(final_train_dataloader, final_val_dataloader, epochs, timeout_seconds=60 * 60 * 8)
+            # predictions, targets = trainer.predict(final_test_dataloader)
+            predictions, targets = trainer.predict(small_test_dataloader)
 
             loss = log_loss(targets, predictions)
             roc = roc_auc_score(targets, predictions, multi_class='ovo')

@@ -5,11 +5,12 @@ from typing import Tuple, Any
 
 class Classification(data.Dataset):
 
-    def __init__(self, dataset, transform=None) -> None:
+    def __init__(self, dataset, transform=None, target_transform=None) -> None:
         super().__init__()
 
         self.dataset = dataset
         self.transform = transform
+        self.target_transform = target_transform
         self.length = len(self.dataset)
 
     def __getitem__(self, index: int) -> Tuple[Any, Any]:
@@ -22,6 +23,9 @@ class Classification(data.Dataset):
 
         if self.transform:
             sample = self.transform(sample)
+
+        if self.target_transform:
+            label = self.target_transform(label)
 
         return sample, label
 

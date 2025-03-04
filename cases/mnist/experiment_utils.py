@@ -130,7 +130,7 @@ def get_canonical_history_dir(cfg: RunConfiguration, full_name: Optional[str] = 
 
 
 MODEL_NAMES = ["cnn", "kan", "dense-kan", "cnn-kan"]
-DATASET_NAMES = ["mnist", "fashion-mnist", "eurosat", "cifar10"]
+DATASET_NAMES = ["mnist", "fashion-mnist", "eurosat", "cifar10", "imagenet-1k"]
 
 
 def parse_run_name(run_name: str) -> (str, str, str):
